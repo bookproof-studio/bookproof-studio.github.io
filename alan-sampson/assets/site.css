@@ -380,3 +380,6 @@ body.cart-open .drawer{transform:none;visibility:visible;transition:transform .3
   .cartbtn .t{display:none}
   .ribbon .wrap{gap:14px 30px}
 }
+
+.fmts .stock{font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.6)}
+.fmts .stock.low{color:#ffcf7a}.fmts .stock.out{color:#ff9c8f}

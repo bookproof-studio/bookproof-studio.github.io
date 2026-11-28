@@ -10,8 +10,38 @@
   var KEY = "as_cart_v1";
   window.AS = {BOOKS:BOOKS, FMT:FMT};
 
-  function money(n){ return "A$" + n.toFixed(2); }
+  function money(n){ return "A$" + (+n).toFixed(2); }
   AS.money = money;
+
+  /* ---- shared store data: catalog (price/stock), shipping rates, orders.
+     Demo: kept in this browser. Live site: same shape, served from the database. ---- */
+  function get(k, d){ try{ var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d; } }
+  function put(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  var DEF_STOCK = {gc:{pb:40,hc:15}, sof:{pb:25,hc:10}, pc:{pb:30,hc:12}, nbb:{pb:35,hc:4}};
+  AS.catalog = function(){
+    var c = get("as_catalog_v1", null) || {};
+    Object.keys(BOOKS).forEach(function(b){ c[b] = c[b] || {}; ["pb","hc"].forEach(function(f){
+      var x = c[b][f] || {}; c[b][f] = {price: x.price != null ? +x.price : BOOKS[b]["_"+f] || BOOKS[b][f], stock: x.stock != null ? +x.stock : DEF_STOCK[b][f], active: x.active !== false};
+    }); });
+    return c;
+  };
+  AS.saveCatalog = function(c){ put("as_catalog_v1", c); applyCatalog(); render(); };
+  function applyCatalog(){ var c = AS.catalog(); Object.keys(BOOKS).forEach(function(b){ ["pb","hc"].forEach(function(f){ if(BOOKS[b]["_"+f] == null) BOOKS[b]["_"+f] = BOOKS[b][f]; BOOKS[b][f] = c[b][f].price; }); }); }
+  AS.avail = function(b,f){ var x = AS.catalog()[b][f]; return x.active ? x.stock : 0; };
+  AS.DEF_SHIP = {
+    AU:[{id:"au-std",t:"Australia Post standard",eta:"3–8 business days",base:9.95,extra:2.00,freeOver:80},{id:"au-exp",t:"Australia Post express",eta:"1–3 business days",base:16.95,extra:3.00}],
+    NZ:[{id:"nz-std",t:"International standard",eta:"6–12 business days",base:22.00,extra:6.00}],
+    XX:[{id:"int-std",t:"International standard",eta:"7–20 business days",base:32.00,extra:10.00},{id:"int-exp",t:"International express (tracked)",eta:"4–8 business days",base:55.00,extra:12.00}]
+  };
+  AS.ship = function(){ return get("as_ship_v1", null) || JSON.parse(JSON.stringify(AS.DEF_SHIP)); };
+  AS.saveShip = function(v){ put("as_ship_v1", v); };
+  AS.orders = function(){ return get("as_orders_v1", []); };
+  AS.saveOrders = function(o){ put("as_orders_v1", o); };
+  AS.addOrder = function(o){
+    var all = AS.orders(); all.unshift(o); AS.saveOrders(all);
+    var c = AS.catalog(); o.items.forEach(function(i){ c[i.b][i.f].stock = Math.max(0, c[i.b][i.f].stock - i.q); }); put("as_catalog_v1", c);
+  };
+  applyCatalog();
 
   /* ---- cart store (per browser; works without storage too) ---- */
   var mem = [];
@@ -22,13 +52,15 @@
   AS.count = function(){ return load().reduce(function(s,i){return s+i.q;},0); };
   AS.subtotal = function(c){ return (c||load()).reduce(function(s,i){return s + BOOKS[i.b][i.f]*i.q;},0); };
   AS.add = function(b,f,q){
-    var c = load(), hit = c.filter(function(i){return i.b===b && i.f===f;})[0];
-    if(hit){ hit.q = Math.min(20, hit.q + q); } else { c.push({b:b,f:f,q:q}); }
+    var c = load(), hit = c.filter(function(i){return i.b===b && i.f===f;})[0], have = hit ? hit.q : 0, max = AS.avail(b,f);
+    if(max <= 0){ toast(BOOKS[b].t + " (" + FMT[f] + ") is sold out right now"); return; }
+    if(have + q > max){ q = max - have; if(q <= 0){ toast("Only " + max + " in stock, and they're all in your cart"); return; } }
+    if(hit){ hit.q = hit.q + q; } else { c.push({b:b,f:f,q:q}); }
     save(c);
     toast(q + " × " + BOOKS[b].t + " (" + FMT[f] + ") added to your cart");
   };
   function setQty(b,f,q){
-    var c = load().map(function(i){ if(i.b===b && i.f===f){ i.q = Math.max(0, Math.min(20,q)); } return i; }).filter(function(i){return i.q>0;});
+    var c = load().map(function(i){ if(i.b===b && i.f===f){ i.q = Math.max(0, Math.min(AS.avail(b,f),q)); } return i; }).filter(function(i){return i.q>0;});
     save(c);
   }
 
@@ -67,7 +99,22 @@
   }
   AS.itemHTML = itemHTML;
 
+  function prices(){
+    document.querySelectorAll("[data-price]").forEach(function(x){ var p = x.dataset.price.split(":"); x.textContent = money(BOOKS[p[0]][p[1]]); });
+    document.querySelectorAll("[data-from]").forEach(function(x){ var b = x.dataset.from; x.textContent = money(Math.min(BOOKS[b].pb, BOOKS[b].hc)); });
+    document.querySelectorAll(".buybox").forEach(function(box){
+      var b = box.dataset.book;
+      box.querySelectorAll(".fmts label").forEach(function(l){
+        var f = l.querySelector("input").value, n = AS.avail(b,f), s = l.querySelector(".stock");
+        if(!s){ s = document.createElement("small"); s.className = "stock"; l.appendChild(s); }
+        s.textContent = n <= 0 ? "Sold out" : (n <= 5 ? "Only " + n + " left" : "In stock");
+        s.classList.toggle("low", n > 0 && n <= 5); s.classList.toggle("out", n <= 0);
+      });
+    });
+  }
+  AS.prices = prices;
   function render(){
+    prices();
     var c = load(), n = c.reduce(function(s,i){return s+i.q;},0);
     document.querySelectorAll(".cartbtn .n").forEach(function(x){ x.textContent = n; });
     if(!drawer) return;

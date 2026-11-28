@@ -7,19 +7,12 @@
   function cname(c){ try { return names ? names.of(c) : c; } catch(e){ return c; } }
 
   /* ---- shipping rules (A$) ---- */
-  var RATES = {
-    AU: [ {id:"au-std", t:"Australia Post standard", eta:"3–8 business days", base:9.95, extra:2.00, freeOver:80},
-          {id:"au-exp", t:"Australia Post express", eta:"1–3 business days", base:16.95, extra:3.00} ],
-    NZ: [ {id:"nz-std", t:"International standard", eta:"6–12 business days", base:22.00, extra:6.00} ],
-    XX: [ {id:"int-std", t:"International standard", eta:"7–20 business days", base:32.00, extra:10.00},
-          {id:"int-exp", t:"International express (tracked)", eta:"4–8 business days", base:55.00, extra:12.00} ]
-  };
   var STATE = {AU:"State",US:"State",CA:"Province",GB:"County",IE:"County",IN:"State",MX:"State",BR:"State",MY:"State",NG:"State",ZA:"Province",PH:"Province",AR:"Province",CN:"Province",IT:"Province",ES:"Province",JP:"Prefecture"};
   var POST = {US:"ZIP code",CA:"Postal code",GB:"Postcode",IE:"Eircode",IN:"PIN code",AU:"Postcode",NZ:"Postcode"};
   var NOPOST = ["HK","AE","QA","FJ","SA"];
 
   var state = {step:1, ship:null, addr:null};
-  function rates(){ var c = $("country").value; return RATES[c] || RATES.XX; }
+  function rates(){ var R = AS.ship(), c = $("country").value; return (R[c] && R[c].length ? R[c] : R.XX); }
   function shipCost(r){
     var cart = AS.cart(), n = cart.reduce(function(s,i){return s+i.q;},0), sub = AS.subtotal(cart);
     if(!n) return 0;
@@ -108,6 +101,8 @@
     var mm = +ex.slice(0,2), yy = +ex.slice(2,4), now = new Date(), cy = now.getFullYear() % 100, cm = now.getMonth() + 1;
     if(ex.length !== 4 || mm < 1 || mm > 12 || yy < cy || (yy === cy && mm < cm)){ err("Please enter a valid expiry date in the future (MM / YY)."); $("ce").focus(); return; }
     if(cv.length < 3){ err("Please enter the 3 or 4 digit security code."); $("cc").focus(); return; }
+    var short = AS.cart().filter(function(i){ return i.q > AS.avail(i.b,i.f); })[0];
+    if(short){ err("Sorry, " + AS.BOOKS[short.b].t + " (" + AS.FMT[short.f] + ") only has " + AS.avail(short.b,short.f) + " left. Please update your cart."); return; }
     if(!TEST_OK[n] && !TEST_DECLINE[n]){ err("This preview is in test mode, so real cards can't be used. Please use the test card 4242 4242 4242 4242."); $("cn").focus(); return; }
     var btn = $("payBtn"); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Processing…';
     setTimeout(function(){
@@ -119,8 +114,15 @@
 
   function success(cardBrand){
     var cart = AS.cart(), sub = AS.subtotal(cart), r = rates().filter(function(x){return x.id===state.ship;})[0], sc = shipCost(r), a = state.addr;
-    var no = "AS-" + Math.random().toString(36).slice(2,8).toUpperCase();
+    var no = "AS-" + (1000 + AS.orders().length + 1) + "-" + Math.random().toString(36).slice(2,5).toUpperCase();
     var last4 = digits($("cn").value).slice(-4);
+    AS.addOrder({no:no, date:new Date().toISOString(), status:"new", test:true,
+      customer:{email:a.email, fn:a.fn, ln:a.ln, phone:$("ph").value.trim()},
+      address:{a1:a.a1, a2:a.a2, city:a.city, state:a.state, pc:a.pc, country:a.country, countryName:cname(a.country)},
+      items:cart.map(function(i){ return {b:i.b, f:i.f, q:i.q, price:AS.BOOKS[i.b][i.f]}; }),
+      subtotal:sub, ship:{id:r.id, t:r.t, eta:r.eta, cost:sc}, total:sub+sc,
+      payment:{status:"paid", method:cardBrand + " •••• " + last4, test:true},
+      history:[{at:new Date().toISOString(), s:"Order placed and paid"}]});
     $("coMain").hidden = true;
     var d = $("coDone");
     d.innerHTML = '<div class="done">'+
