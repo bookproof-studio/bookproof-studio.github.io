@@ -12,7 +12,7 @@
   var NOPOST = ["HK","AE","QA","FJ","SA"];
 
   var state = {step:1, ship:null, addr:null};
-  function rates(){ var R = AS.ship(), c = $("country").value; return (R[c] && R[c].length ? R[c] : R.XX); }
+  function rates(){ var R = AS.ship(); return R[AS.zoneOf($("country").value)] || R.XX; }
   function shipCost(r){
     var cart = AS.cart(), n = cart.reduce(function(s,i){return s+i.q;},0), sub = AS.subtotal(cart);
     if(!n) return 0;

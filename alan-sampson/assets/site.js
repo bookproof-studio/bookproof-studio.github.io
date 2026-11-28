@@ -28,13 +28,22 @@
   AS.saveCatalog = function(c){ put("as_catalog_v1", c); applyCatalog(); render(); };
   function applyCatalog(){ var c = AS.catalog(); Object.keys(BOOKS).forEach(function(b){ ["pb","hc"].forEach(function(f){ if(BOOKS[b]["_"+f] == null) BOOKS[b]["_"+f] = BOOKS[b][f]; BOOKS[b][f] = c[b][f].price; }); }); }
   AS.avail = function(b,f){ var x = AS.catalog()[b][f]; return x.active ? x.stock : 0; };
+  /* Australia Post retail prices from 1 July 2026 (auspost.com.au). First book = one paperback;
+     each extra = the step up to the next satchel / weight band. */
   AS.DEF_SHIP = {
-    AU:[{id:"au-std",t:"Australia Post standard",eta:"3–8 business days",base:9.95,extra:2.00,freeOver:80},{id:"au-exp",t:"Australia Post express",eta:"1–3 business days",base:16.95,extra:3.00}],
-    NZ:[{id:"nz-std",t:"International standard",eta:"6–12 business days",base:22.00,extra:6.00}],
-    XX:[{id:"int-std",t:"International standard",eta:"7–20 business days",base:32.00,extra:10.00},{id:"int-exp",t:"International express (tracked)",eta:"4–8 business days",base:55.00,extra:12.00}]
+    AU:[{id:"au-std",t:"Australia Post Parcel Post",eta:"2–6 business days",base:12.05,extra:4.35},{id:"au-exp",t:"Australia Post Express Post",eta:"1–3 business days",base:15.55,extra:4.85}],
+    NZ:[{id:"nz-std",t:"International Standard (tracked)",eta:"6–10 business days",base:21.60,extra:7.40}],
+    AP:[{id:"ap-std",t:"International Standard (tracked)",eta:"6–12 business days",base:26.85,extra:12.55}],
+    NA:[{id:"na-std",t:"International Standard (tracked)",eta:"6–12 business days",base:29.95,extra:13.65}],
+    EU:[{id:"eu-std",t:"International Standard (tracked)",eta:"6–12 business days",base:35.55,extra:14.35}],
+    XX:[{id:"int-std",t:"International Standard (tracked)",eta:"8–15 business days",base:43.80,extra:18.70}]
   };
-  AS.ship = function(){ return get("as_ship_v1", null) || JSON.parse(JSON.stringify(AS.DEF_SHIP)); };
-  AS.saveShip = function(v){ put("as_ship_v1", v); };
+  AS.ZONES = {AU:"Australia", NZ:"New Zealand", AP:"Asia Pacific", NA:"USA and Canada", EU:"UK and Europe", XX:"Rest of the world"};
+  var ZMAP = {AU:"AU",NZ:"NZ",US:"NA",CA:"NA",GB:"EU",IE:"EU",DE:"EU",FR:"EU",NL:"EU",BE:"EU",CH:"EU",AT:"EU",IT:"EU",ES:"EU",PT:"EU",SE:"EU",NO:"EU",DK:"EU",FI:"EU",PL:"EU",CZ:"EU",GR:"EU",
+              SG:"AP",MY:"AP",HK:"AP",JP:"AP",KR:"AP",ID:"AP",PH:"AP",TH:"AP",VN:"AP",FJ:"AP",PG:"AP",IN:"AP"};
+  AS.zoneOf = function(c){ return ZMAP[c] || "XX"; };
+  AS.ship = function(){ var v = get("as_ship_v2", null) || {}, d = JSON.parse(JSON.stringify(AS.DEF_SHIP)); Object.keys(d).forEach(function(z){ if(v[z] && v[z].length) d[z] = v[z]; }); return d; };
+  AS.saveShip = function(v){ put("as_ship_v2", v); };
   AS.orders = function(){ return get("as_orders_v1", []); };
   AS.saveOrders = function(o){ put("as_orders_v1", o); };
   AS.addOrder = function(o){

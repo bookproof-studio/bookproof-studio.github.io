@@ -21,7 +21,7 @@
 
   /* ---- sample orders so the demo isn't empty ---- */
   function seed(){
-    try{ if(localStorage.getItem("as_seeded_v1")) return; }catch(e){ return; }
+    try{ if(localStorage.getItem("as_seeded_v2")) return; }catch(e){ return; }
     var now = Date.now(), H = 3600e3;
     function mk(no, hoursAgo, status, c, addr, items, shipId, shipT, eta, shipCost, extra){
       var sub = items.reduce(function(s,i){return s + B[i.b][i.f]*i.q;},0), at = new Date(now - hoursAgo*H).toISOString();
@@ -33,24 +33,24 @@
     }
     var o = [
       mk("AS-1006-KDQ", 3, "new", {email:"jenny.moore@example.com",fn:"Jenny",ln:"Moore",phone:""}, {a1:"14 Esplanade",a2:"",city:"Cairns",state:"QLD",pc:"4870",country:"AU",countryName:"Australia"},
-         [{b:"nbb",f:"pb",q:1},{b:"pc",f:"pb",q:1}], "au-std","Australia Post standard","3–8 business days",0),
+         [{b:"nbb",f:"pb",q:1},{b:"pc",f:"pb",q:1}], "au-std","Australia Post Parcel Post","2–6 business days",16.40),
       mk("AS-1005-TRW", 9, "new", {email:"d.harris@example.co.uk",fn:"David",ln:"Harris",phone:""}, {a1:"22 Mill Lane",a2:"",city:"Bristol",state:"",pc:"BS1 4QA",country:"GB",countryName:"United Kingdom"},
-         [{b:"gc",f:"hc",q:1}], "int-std","International standard","7–20 business days",32),
+         [{b:"gc",f:"hc",q:1}], "eu-std","International Standard (tracked)","6–12 business days",35.55),
       mk("AS-1004-PLM", 30, "packed", {email:"sarah.k@example.com",fn:"Sarah",ln:"Kaur",phone:""}, {a1:"8/120 Beach Rd",a2:"",city:"Margaret River",state:"WA",pc:"6285",country:"AU",countryName:"Australia"},
-         [{b:"sof",f:"pb",q:1},{b:"gc",f:"pb",q:1}], "au-exp","Australia Post express","1–3 business days",19.95,
+         [{b:"sof",f:"pb",q:1},{b:"gc",f:"pb",q:1}], "au-exp","Australia Post Express Post","1–3 business days",20.40,
          function(o){ o.history.push({at:new Date(now-26*H).toISOString(), s:"Marked as packed"}); }),
       mk("AS-1003-BZN", 76, "dispatched", {email:"mike.t@example.com",fn:"Mike",ln:"Turner",phone:""}, {a1:"410 Oak Street",a2:"Apt 3",city:"Portland",state:"OR",pc:"97204",country:"US",countryName:"United States"},
-         [{b:"pc",f:"hc",q:1},{b:"nbb",f:"hc",q:1}], "int-exp","International express (tracked)","4–8 business days",67,
+         [{b:"pc",f:"hc",q:1},{b:"nbb",f:"hc",q:1}], "na-std","International Standard (tracked)","6–12 business days",43.60,
          function(o){ o.tracking={carrier:"auspost", no:"LX123456789AU"}; o.history.push({at:new Date(now-70*H).toISOString(), s:"Marked as packed"},{at:new Date(now-50*H).toISOString(), s:"Dispatched with Australia Post · LX123456789AU"},{at:new Date(now-50*H).toISOString(), s:"Shipping email sent to customer"}); }),
       mk("AS-1002-HQF", 150, "delivered", {email:"anne.w@example.co.nz",fn:"Anne",ln:"Walker",phone:""}, {a1:"5 Harbour View",a2:"",city:"Nelson",state:"",pc:"7010",country:"NZ",countryName:"New Zealand"},
-         [{b:"sof",f:"hc",q:1}], "nz-std","International standard","6–12 business days",22,
+         [{b:"sof",f:"hc",q:1}], "nz-std","International Standard (tracked)","6–10 business days",21.60,
          function(o){ o.tracking={carrier:"auspost", no:"LX987654321AU"}; o.history.push({at:new Date(now-140*H).toISOString(), s:"Dispatched with Australia Post · LX987654321AU"},{at:new Date(now-20*H).toISOString(), s:"Marked as delivered"}); }),
       mk("AS-1001-VGA", 220, "delivered", {email:"ben.r@example.com",fn:"Ben",ln:"Ross",phone:""}, {a1:"2 Surf Parade",a2:"",city:"Noosa Heads",state:"QLD",pc:"4567",country:"AU",countryName:"Australia"},
-         [{b:"gc",f:"pb",q:2}], "au-std","Australia Post standard","3–8 business days",11.95,
+         [{b:"gc",f:"pb",q:2}], "au-std","Australia Post Parcel Post","2–6 business days",16.40,
          function(o){ o.tracking={carrier:"auspost", no:"33XYZ0012345"}; o.history.push({at:new Date(now-200*H).toISOString(), s:"Dispatched with Australia Post · 33XYZ0012345"},{at:new Date(now-150*H).toISOString(), s:"Marked as delivered"}); })
     ];
-    AS.saveOrders(AS.orders().concat(o));
-    try{ localStorage.setItem("as_seeded_v1","1"); }catch(e){}
+    AS.saveOrders(AS.orders().filter(function(x){return !x.sample;}).concat(o));
+    try{ localStorage.setItem("as_seeded_v2","1"); }catch(e){}
   }
 
   /* ---- router ---- */
@@ -249,13 +249,13 @@
 
   /* ---- shipping ---- */
   function shipping(){
-    var S = AS.ship(), Z = {AU:"Australia", NZ:"New Zealand", XX:"Rest of the world"};
+    var S = AS.ship(), Z = AS.ZONES;
     view.innerHTML = '<div class="ph"><div><h1>Shipping</h1><p>Set what readers pay for postage. Checkout uses these rates straight away.</p></div><div class="btns"><button class="btn" type="button" id="def">Restore defaults</button><button class="btn dark" type="button" id="save">Save rates</button></div></div>'+
       Object.keys(Z).map(function(z){ return '<div class="card zone"><h2>'+Z[z]+'</h2>'+S[z].map(function(r,i){
         return '<div class="rate" data-z="'+z+'" data-i="'+i+'"><div class="f"><label>Method name</label><input data-f="t" value="'+esc(r.t)+'"></div><div class="f"><label>Delivery time</label><input data-f="eta" value="'+esc(r.eta)+'"></div>'+
           '<div class="f"><label>First book A$</label><input data-f="base" type="number" step="0.05" min="0" value="'+r.base.toFixed(2)+'"></div><div class="f"><label>Each extra A$</label><input data-f="extra" type="number" step="0.05" min="0" value="'+r.extra.toFixed(2)+'"></div>'+
           '<div class="f"><label>Free over A$</label><input data-f="freeOver" type="number" step="1" min="0" placeholder="Never" value="'+(r.freeOver||"")+'"></div></div>'; }).join("")+'</div>'; }).join("")+
-      '<p class="hint">Example: with "first book A$9.95" and "each extra A$2.00", an order of three books pays A$13.95 postage.</p>';
+      '<p class="hint">Starting rates are Australia Post retail prices from 1 July 2026, set for one paperback, with each extra book stepping up to the next satchel or weight band. A hardcover weighs more, so a single hardcover overseas can cost Alan a band more. Example: with "first book A$12.05" and "each extra A$4.35", an order of three books pays A$20.75 postage.</p>';
     document.getElementById("save").addEventListener("click", function(){
       var S = AS.ship();
       view.querySelectorAll(".rate").forEach(function(r){ var x = S[r.dataset.z][+r.dataset.i];
@@ -267,7 +267,7 @@
 
   document.getElementById("resetDemo").addEventListener("click", function(){
     if(!window.confirm("Reset the demo? This clears test orders, prices, stock and shipping changes in this browser.")) return;
-    ["as_orders_v1","as_catalog_v1","as_ship_v1","as_seeded_v1","as_cart_v1"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+    ["as_orders_v1","as_catalog_v1","as_ship_v1","as_ship_v2","as_seeded_v1","as_seeded_v2","as_cart_v1"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
     location.hash = "#overview"; location.reload();
   });
 
