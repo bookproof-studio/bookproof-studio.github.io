@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Checkout | Alan Sampson</title>
+<meta name="description" content="Secure checkout">
+<link rel="preload" href="fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body>
+<nav class="nav light solid"><div class="wrap">
+  <a class="brand" href="index.html">Alan Sampson</a>
+  <ul><li><a href="index.html#books">Books</a></li><li><a href="schools-of-fish.html">Schools of Fish</a></li><li><a href="gypsy-chase.html">Gypsy Chase</a></li><li><a href="about.html">About</a></li><li><a href="index.html#faq">FAQ</a></li></ul>
+  <div style="display:flex;align-items:center;gap:6px"><button class="cartbtn" type="button" aria-label="Open cart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="t">Cart</span><span class="n">0</span></button><button class="menu" type="button" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></nav>
+<main class="co">
+  <div class="wrap">
+    <div id="coMain">
+      <div class="label" style="color:var(--gold2)">Checkout</div>
+      <div class="steps" aria-hidden="true"><span class="st on" data-s="1"><i>1</i>Delivery</span><b class="sep"></b><span class="st" data-s="2"><i>2</i>Shipping</span><b class="sep"></b><span class="st" data-s="3"><i>3</i>Payment</span></div>
+      <div class="grid">
+        <div>
+          <!-- STEP 1 -->
+          <form class="panel" id="s1" novalidate>
+            <h3>Delivery details</h3>
+            <div class="fields">
+              <div class="f full"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><div class="e">Please enter a valid email.</div></div>
+              <div class="f"><label for="fn">First name</label><input id="fn" autocomplete="given-name" required><div class="e">Required</div></div>
+              <div class="f"><label for="ln">Last name</label><input id="ln" autocomplete="family-name" required><div class="e">Required</div></div>
+              <div class="f full"><label for="country">Country</label><select id="country" autocomplete="country" required></select></div>
+              <div class="f full"><label for="a1">Address</label><input id="a1" autocomplete="address-line1" required><div class="e">Required</div></div>
+              <div class="f full"><label for="a2">Apartment, suite, etc. (optional)</label><input id="a2" autocomplete="address-line2"></div>
+              <div class="f"><label for="city">City / Town</label><input id="city" autocomplete="address-level2" required><div class="e">Required</div></div>
+              <div class="f"><label for="state" id="stateL">State</label><input id="state" autocomplete="address-level1"></div>
+              <div class="f"><label for="pc" id="pcL">Postcode</label><input id="pc" autocomplete="postal-code" required><div class="e">Required</div></div>
+              <div class="f"><label for="ph">Phone (for delivery)</label><input id="ph" type="tel" autocomplete="tel"></div>
+            </div>
+            <div class="navbtns" style="margin-top:24px"><a class="back" href="index.html#books">← Continue shopping</a><button class="btn ink" type="submit">Continue to shipping</button></div>
+          </form>
+          <!-- STEP 2 -->
+          <div class="panel" id="s2" hidden>
+            <h3>Shipping method</h3>
+            <p class="small" id="shipTo" style="margin-top:-8px"></p>
+            <div class="opts" id="opts"></div>
+            <div class="navbtns" style="margin-top:24px"><button class="back" type="button" data-go="1">← Edit delivery details</button><button class="btn ink" type="button" data-go="3">Continue to payment</button></div>
+          </div>
+          <!-- STEP 3 -->
+          <form class="panel" id="s3" hidden novalidate autocomplete="off">
+            <h3>Payment</h3>
+            <div class="testbar"><b>Test mode.</b> No real payment is taken on this preview. Use the test card <code data-fill="4242 4242 4242 4242">4242 4242 4242 4242</code>, any future expiry date (for example <code data-fillexp="12 / 30">12 / 30</code>) and any 3 digits for the security code. To see a declined payment, use <code data-fill="4000 0000 0000 0002">4000 0000 0000 0002</code>.</div>
+            <div class="cardbox">
+              <div class="top f"><label for="cn">Card number</label><input id="cn" inputmode="numeric" autocomplete="off" placeholder="Card number" maxlength="23"><span class="brandtag" id="brand"></span></div>
+              <div class="bot"><div class="f"><label for="ce">Expiry</label><input id="ce" inputmode="numeric" autocomplete="off" placeholder="MM / YY" maxlength="7"></div><div class="f"><label for="cc">Security code</label><input id="cc" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4"></div></div>
+            </div>
+            <div class="f" style="margin-top:14px"><label for="cname">Name on card</label><input id="cname" autocomplete="off"></div>
+            <div class="payerr" id="payErr" role="alert"></div>
+            <button class="btn solid block" id="payBtn" type="submit" style="margin-top:20px;height:56px;font-size:14px"></button>
+            <div class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Card details stay in your browser and are never sent anywhere in test mode.</div>
+            <div class="navbtns" style="margin-top:16px"><button class="back" type="button" data-go="2">← Back to shipping</button></div>
+          </form>
+        </div>
+        <aside class="summary" aria-label="Order summary">
+          <h3>Your order</h3>
+          <div id="sumItems"></div>
+          <div style="margin-top:16px">
+            <div class="row"><span>Subtotal</span><span id="sSub"></span></div>
+            <div class="row"><span>Shipping</span><span id="sShip">Calculated next</span></div>
+            <div class="row total"><span>Total</span><span id="sTot"></span></div>
+            <p class="small" style="margin-bottom:0">All prices in Australian dollars (AUD).</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div id="coDone" hidden></div>
+  </div>
+</main>
+<script>window.AS_COUNTRIES=["AU", "NZ", "US", "GB", "CA", "IE", "DE", "FR", "NL", "BE", "CH", "AT", "IT", "ES", "PT", "SE", "NO", "DK", "FI", "PL", "CZ", "GR", "SG", "MY", "HK", "JP", "KR", "IN", "ID", "PH", "TH", "VN", "AE", "SA", "QA", "IL", "ZA", "NG", "KE", "EG", "BR", "MX", "AR", "CL", "CO", "PE", "FJ", "PG"];</script>
+<script src="assets/checkout.js" defer></script>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html">Alan Sampson</a><p style="max-width:340px;line-height:1.7">True stories of a father and son, and novels set in the wild corners of Australia. Ordered direct from the author, or on Amazon.</p></div>
+    <div><h4>The books</h4><a href="schools-of-fish.html">Schools of Fish</a><a href="gypsy-chase.html">Gypsy Chase</a><a href="pelsaert-crossing.html">Pelsaert Crossing</a><a href="no-boat-back.html">No Boat Back</a></div>
+    <div><h4>More</h4><a href="about.html">About Alan</a><a href="index.html#faq">FAQ</a><a href="no-boat-back.html#club">Book club questions</a><a href="checkout.html">Checkout</a></div>
+  </div>
+  <div class="bot"><span>© Alan Sampson. All rights reserved.</span><span>Prices in Australian dollars</span></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
