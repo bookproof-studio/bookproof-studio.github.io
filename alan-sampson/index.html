@@ -141,6 +141,22 @@ h2{font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1.12;margin-bottom
 .card h3{font-weight:400;font-size:30px;line-height:1.1;margin-bottom:10px}
 .card p{color:var(--muted);font-size:17px;margin-bottom:20px}
 
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:54px}
+.bk{background:#fff;box-shadow:0 26px 50px -36px rgba(0,0,0,.5);display:flex;flex-direction:column}
+.bk .shot{background:#c2b7a5;aspect-ratio:1/1;overflow:hidden}
+.bk .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.bk:hover .shot img{transform:scale(1.04)}
+.bk .body{padding:24px 22px 26px;display:flex;flex-direction:column;flex:1}
+.bk .tag{font-family:"Poppins",sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
+.bk h3{font-weight:400;font-size:26px;line-height:1.1;margin-bottom:10px}
+.bk p{color:var(--muted);font-size:16px;line-height:1.55;margin-bottom:20px;flex:1}
+.bk .acts{display:flex;flex-direction:column;gap:10px}
+.bk .btn{justify-content:center;text-align:center;padding:12px 16px;font-size:11.5px}
+.bk.feature{outline:2px solid var(--gold);outline-offset:-2px}
+.direct{display:block;text-align:center;font-family:"Poppins",sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1100px){.shelf{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.shelf{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto}}
+
 /* AUTHOR */
 .author{background:var(--paper2)}
 .author .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
@@ -179,7 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <nav><div class="wrap">
   <a class="brand" href="#">Alan Sampson</a>
-  <ul><li><a href="#story">The Story</a></li><li><a href="#journey">The Journey</a></li><li><a href="#inside">Look Inside</a></li><li><a href="#author">Author</a></li><li><a href="#buy">Buy</a></li></ul>
+  <ul><li><a href="#story">The Story</a></li><li><a href="#journey">The Journey</a></li><li><a href="#inside">Look Inside</a></li><li><a href="#books">Books</a></li><li><a href="#author">Author</a></li><li><a href="#buy">Buy</a></li></ul>
 </div></nav>
 
 <header class="hero">
@@ -277,25 +293,44 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="center">
       <div class="label">The books</div>
-      <h2>Read the whole story</h2>
+      <h2>More from Alan Sampson</h2>
+      <p class="intro">Two true stories of a father and son, and two novels set in the wild corners of Australia.</p>
     </div>
-    <div class="two">
-      <article class="card">
-        <div class="ph"><small>A TRUE STORY</small><div class="title">Schools<br>of Fish</div><small>ALAN SAMPSON</small></div>
-        <div>
-          <div class="tag">Book 1 · Finch Memoir Prize winner</div>
-          <h3>Schools of Fish</h3>
-          <p>The prize-winning first book, where the Sampson family's story begins.</p>
-          <a class="btn line" href="https://www.amazon.com/stores/author/B07CWPJT72" target="_blank" rel="noopener">See on Amazon</a>
+    <div class="shelf">
+      <article class="bk feature">
+        <div class="shot"><img src="img/shelf-gc.jpg" alt="Gypsy Chase by Alan Sampson" loading="lazy"></div>
+        <div class="body">
+          <div class="tag">Memoir · Edition 2</div>
+          <h3>Gypsy Chase</h3>
+          <p>A school principal and his dyslexic son. When Greg vanishes into the Yukon, the South Pacific and Papua New Guinea, Alan crosses the world to bring him home.</p>
+          <div class="acts"><a class="btn gold" href="https://www.amazon.com/dp/1984326600" target="_blank" rel="noopener">Buy on Amazon</a><a class="btn line" href="#inside">Look inside</a><a class="direct" href="https://sampsonreads.com/product/gypsy-chase-paperback/" target="_blank" rel="noopener">or order direct from Alan</a></div>
         </div>
       </article>
-      <article class="card">
-        <img src="img/cover-gypsy-chase.jpg" alt="Gypsy Chase cover" loading="lazy">
-        <div>
-          <div class="tag">Book 2 · Edition 2</div>
-          <h3>Gypsy Chase</h3>
-          <p>The sequel. A father, a runaway son, and a chase from the Yukon to Australia. Now in paperback and hardcover.</p>
-          <a class="btn dark" href="https://www.amazon.com/dp/1984326600" target="_blank" rel="noopener">Buy on Amazon</a>
+      <article class="bk">
+        <div class="shot"><img src="img/shelf-sof.jpg" alt="Schools of Fish by Alan Sampson" loading="lazy"></div>
+        <div class="body">
+          <div class="tag">Memoir · Finch Memoir Prize</div>
+          <h3>Schools of Fish</h3>
+          <p>A strict high school principal is handed a struggling school, and one of its most troublesome students is his own son, Greg. Where the story begins.</p>
+          <div class="acts"><a class="btn dark" href="https://www.amazon.com/stores/author/B07CWPJT72" target="_blank" rel="noopener">Buy on Amazon</a><a class="direct" href="https://sampsonreads.com/product/schools-of-fish-paperback/" target="_blank" rel="noopener">or order direct from Alan</a></div>
+        </div>
+      </article>
+      <article class="bk">
+        <div class="shot"><img src="img/shelf-pc.jpg" alt="Pelsaert Crossing by Alan Sampson" loading="lazy"></div>
+        <div class="body">
+          <div class="tag">Fiction · Outback mystery</div>
+          <h3>Pelsaert Crossing</h3>
+          <p>Toby Jackson came to the Kimberley to outrun a failed marriage. He didn't plan on finding a body in a cave, right under the lease he staked his last dollar on.</p>
+          <div class="acts"><a class="btn dark" href="https://www.amazon.com/stores/author/B07CWPJT72" target="_blank" rel="noopener">Buy on Amazon</a><a class="direct" href="https://sampsonreads.com/product/pelsaert-crossing-paperback/" target="_blank" rel="noopener">or order direct from Alan</a></div>
+        </div>
+      </article>
+      <article class="bk">
+        <div class="shot"><img src="img/shelf-nbb.jpg" alt="No Boat Back by Alan Sampson" loading="lazy"></div>
+        <div class="body">
+          <div class="tag">Fiction · Torres Strait</div>
+          <h3>No Boat Back</h3>
+          <p>On a remote island in the Torres Strait, a teacher, a mother and her daughter find peace, until the past arrives on the island's shores.</p>
+          <div class="acts"><a class="btn dark" href="https://www.amazon.com/stores/author/B07CWPJT72" target="_blank" rel="noopener">Buy on Amazon</a><a class="direct" href="https://sampsonreads.com/product/no-boat-back-paperback/" target="_blank" rel="noopener">or order direct from Alan</a></div>
         </div>
       </article>
     </div>
@@ -308,7 +343,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div>
       <div class="label">About the author</div>
       <h2>Alan Sampson</h2>
-      <p class="intro">Alan Sampson is an Australian writer whose books come straight from real life. His first book, <em>Schools of Fish</em>, won the Finch Memoir Prize, and <em>Gypsy Chase</em> carries the family's story on, from the Yukon to the Queensland coast. First and foremost, Alan is a proud father.</p>
+      <p class="intro">Alan Sampson spent decades in education, from classroom teacher to high school principal to senior supervisor of schools. Now happily retired, he fills his days with travel and writing.</p>
+      <p class="intro" style="margin-top:16px">He has called North Queensland, the Torres Strait and Margaret River home, and each place has left its mark on his stories. A waterman at heart, he surfs, spearfishes, kayaks and rows, and holds an Australian title in still-water rowing. His memoir <em>Schools of Fish</em> won the Finch Memoir Prize at the Sydney Writers' Festival. He is the proud father of four.</p>
     </div>
   </div>
 </section>
@@ -317,11 +353,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="label">Get your copy</div>
     <h2>Start the chase</h2>
-    <p class="intro">Gypsy Chase, Edition 2 is available on Amazon.</p>
+    <p class="intro">Gypsy Chase, Edition 2 is available on Amazon in paperback and hardcover, or you can order a copy direct from Alan.</p>
     <div class="btns">
       <a class="btn gold" href="https://www.amazon.com/dp/1984326600" target="_blank" rel="noopener">Amazon US</a>
       <a class="btn ghost" href="https://www.amazon.com.au/s?k=Gypsy+Chase+Alan+Sampson" target="_blank" rel="noopener">Amazon Australia</a>
-      <a class="btn ghost" href="https://www.amazon.com/stores/author/B07CWPJT72" target="_blank" rel="noopener">All books by Alan</a>
+      <a class="btn ghost" href="https://sampsonreads.com/" target="_blank" rel="noopener">Order direct from Alan</a>
     </div>
     <div class="formats">Paperback · Hardcover</div>
   </div>
@@ -329,7 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <footer><div class="wrap">
   <span>© Alan Sampson. All rights reserved.</span>
-  <span>Gypsy Chase · Schools of Fish</span>
+  <span>Gypsy Chase · Schools of Fish · Pelsaert Crossing · No Boat Back</span>
 </div></footer>
 
 </body>
