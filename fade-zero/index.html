@@ -494,8 +494,8 @@ body.fsopen{overflow:hidden}
     <div class="holder" id="holder"></div>
     <button class="nav" id="next" aria-label="Next">›</button>
     <div class="wrapview" id="wrapview">
-      <div class="wrap"><img alt=""><div class="sp" title="Spine"></div><img alt=""></div>
-      <div class="dims"><div><b>6 × 9 in</b><span>trim size</span></div><div><b>≈ 2.1 mm</b><span>spine</span></div><div><b>3.2 mm</b><span>bleed all round</span></div><div><b>No spine text</b><span>under 79 pages</span></div></div>
+      <div class="wrap"><img src="img/wrap.jpg" alt="Full wrap cover: back, spine and front" style="width:100%;aspect-ratio:auto;object-fit:contain"></div>
+      <div class="dims"><div><b>6 × 9 in</b><span>trim size</span></div><div><b>0.860 in</b><span>spine · 382 pages, white paper</span></div><div><b>0.125 in</b><span>bleed all round</span></div><div><b>Spine text</b><span>title, volume and author</span></div></div>
     </div>
   </div>
   <div class="tools">
@@ -526,8 +526,8 @@ const BOOK={
   trim:'6 × 9 in · 152 × 229 mm', interior:'Black & white interior', binding:'Paperback',
   pages:381,
   blank:[2,6,10,14,16,34,42,48,50,68,84,98,108,120,126,150,174,176,186,214,228,230,232,244,256,272,274,282,284,296,338,356,380],
-  coverInOrder:false,
-  front:'', back:'',
+  coverInOrder:true,
+  front:'img/front.jpg', back:'img/back.jpg',
   page:i=>`img/p${String(i).padStart(3,'0')}.jpg`
 };
 
@@ -666,7 +666,7 @@ const BOOK={
     bi.innerHTML=`<b>Why are some pages blank?</b> Every chapter and every full-page artwork in your book opens on a right-hand page. When the page before it would fall on the right, the page behind it is left blank on purpose, the same idea as the blank pages in your manuscript. Look for the red notes in the preview (they are not printed).`;}
   function setInfo(){
     const i=$('info'); i.className='info';
-    if(mode==='flat') i.textContent='The full wrap as it goes to print: back cover, spine and front cover in one piece. At 36 pages the spine is very slim, so it carries no text.';
+    if(mode==='flat') i.textContent='The full wrap as it goes to print: back cover, spine and front cover in one piece. The spine is sized for 382 pages on white paper.';
     else if(!BOOK.coverInOrder && mode==='book'){ i.className='info warn'; i.innerHTML='<b>Your order covers the interior only</b>, so the book is shown with a plain stand-in cover. Your own cover design will wrap around these pages when you upload it.'; }
     else if(mode==='book') i.textContent='Drag a page corner to turn it, like a real book, or tap › ‹. Pages are shown at true 6 × 9 inch proportions.';
     else i.textContent='The interior pages on their own, spread by spread, exactly as they are laid out for print. Drag a corner to turn.';
