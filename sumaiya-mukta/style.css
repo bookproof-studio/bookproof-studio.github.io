@@ -268,8 +268,9 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);paddin
 .wrapfig img{max-width:100%;max-height:calc(100% - 34px);width:auto;height:auto;object-fit:contain;box-shadow:0 16px 40px rgba(0,0,0,.55)}
 .wrapfig figcaption{display:flex;justify-content:space-between;width:min(100%,620px);font-size:12.5px;color:#b9bfe4;text-transform:uppercase;letter-spacing:.08em}
 .erow{display:flex;gap:22px;align-items:center;justify-content:safe center;height:calc(100% - 30px);width:100%;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px}
-.phone{flex:0 0 auto;height:100%;max-height:640px;aspect-ratio:9/17.5;background:#0a0a0f;border-radius:30px;padding:12px 9px;box-shadow:0 0 0 2px #3a3f63,0 18px 40px rgba(0,0,0,.5);scroll-snap-align:center;display:flex}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px;background:#fff;display:block}
+.phone{flex:0 0 auto;height:100%;max-height:640px;aspect-ratio:9/16.6;background:#0a0a0f;border-radius:30px;padding:12px 9px;box-shadow:0 0 0 2px #3a3f63,0 18px 40px rgba(0,0,0,.5);scroll-snap-align:center;display:flex}
+.phone .scr{flex:1;min-width:0;background:#fff;border-radius:20px;padding:18px 14px 14px;overflow:hidden;display:flex}.phone img{width:100%;height:100%;object-fit:contain;object-position:top center;background:#fff;display:block}
+.erow.fixed .phone .scr{padding:0;background:none;border-radius:8px}
 .erow.fixed .phone{aspect-ratio:auto;height:auto;max-height:100%;border-radius:18px;padding:10px}.erow.fixed .phone img{width:auto;height:auto;max-height:calc(min(96dvh,980px) - 250px);max-width:min(80vw,520px);object-fit:contain;border-radius:8px}
 .enote{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:12.5px;color:#b9bfe4;margin:0}
 .vnav{display:flex;justify-content:center;align-items:center;gap:18px;padding:8px 10px 12px}.vnav[hidden]{display:none}.vnav span{min-width:70px;text-align:center;font-size:14px;color:#dfe2f7}.vnav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-size:20px;cursor:pointer}

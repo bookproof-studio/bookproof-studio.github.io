@@ -54,7 +54,7 @@
   function ebook() {
     killFlip(); stage.innerHTML = ''; nav.hidden = true;
     const e = book.ebook, row = el('div', 'erow' + (e.fixed ? ' fixed' : ''));
-    e.pages.forEach((p, i) => { const ph = el('div', 'phone'); ph.appendChild(img(p, 'eBook screen ' + (i + 1) + ' of ' + book.title)); row.appendChild(ph); });
+    e.pages.forEach((p, i) => { const ph = el('div', 'phone'), sc = el('div', 'scr'); sc.appendChild(img(p, 'eBook screen ' + (i + 1) + ' of ' + book.title)); ph.appendChild(sc); row.appendChild(ph); });
     stage.appendChild(row);
     stage.appendChild(el('p', 'enote', e.fixed ? 'Fixed-layout Kindle eBook: every page keeps its artwork and text placement.' : 'Reflowable Kindle / EPUB eBook, shown on a phone screen. Text resizes on any device.'));
   }
