@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The Winds of Exile: from Siberia to Salvation</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at top,#3b2f25 0%,#1c1612 70%);color:#f1e6d6;font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;min-height:100%}
+header{text-align:center;padding:18px 16px 6px}
+h1{margin:0;font-size:clamp(20px,3vw,32px);font-weight:bold;letter-spacing:.3px}
+.sub{margin:4px 0 0;font-style:italic;color:#d8c3a5;font-size:clamp(14px,1.8vw,18px)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 12px;min-height:0}
+#book{box-shadow:0 18px 50px rgba(0,0,0,.55);background:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 12px 16px}
+button,select{font-family:inherit;font-size:16px;border:1px solid #b89b74;background:#f6ecdc;color:#2b2119;border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover,select:hover{background:#fff7ea}
+button:disabled{opacity:.45;cursor:default}
+select{max-width:min(420px,90vw)}
+#count{min-width:120px;text-align:center;font-size:16px}
+.tip{text-align:center;color:#c9b597;font-size:14px;padding:0 16px 6px}
+footer{text-align:center;color:#a8957a;font-size:13px;padding:6px 16px 18px}
+@media (orientation:landscape) and (max-height:520px){header,.tip,footer{display:none} .bar{padding:4px} button,select{padding:6px 12px;min-height:36px}}
+</style></head><body>
+<header><h1>The Winds of Exile: from Siberia to Salvation</h1>
+<p class="sub">Leokadia&#8217;s Journey through a World in Turmoil</p></header>
+<p class="tip" id="tip">Tap the arrows, swipe, or drag a page corner to turn the pages.</p>
+<main><div id="book"></div></main>
+<div class="bar">
+ <button id="prev" aria-label="Previous page">&#9664; Previous</button>
+ <span id="count">Page 1 of 79</span>
+ <button id="next" aria-label="Next page">Next &#9654;</button>
+ <select id="toc" aria-label="Go to a section"><option value="">Go to a chapter&#8230;</option><option value="0">Cover</option><option value="1">Title Page</option><option value="2">Table of Contents</option><option value="3">A Brief Introduction into Polish History</option><option value="5">Editor's Note</option><option value="6">Leokadia's Introduction</option><option value="7">Map – Poland 1939</option><option value="8">Map – Poland 1945 – present</option><option value="9">Chapter 1 – The Family, the Village and the Town</option><option value="10">&nbsp;&nbsp;&nbsp;Map – Region of the Zyszkowski Family</option><option value="11">&nbsp;&nbsp;&nbsp;The Zyszkowski Family Tree</option><option value="12">&nbsp;&nbsp;&nbsp;The Klicki Family Tree</option><option value="13">&nbsp;&nbsp;&nbsp;The Zyszkowskis in Downary</option><option value="16">&nbsp;&nbsp;&nbsp;The Klickis in Goniadz</option><option value="22">Chapter 2 – WWII comes to Downary</option><option value="26">&nbsp;&nbsp;&nbsp;Map – Journey to Omsk, USSR</option><option value="27">Chapter 3 – The Journey to Siberia</option><option value="28">&nbsp;&nbsp;&nbsp;The Sentence: Hard Labor in Russia</option><option value="29">Chapter 4 – Amnesty: The Polish Diaspora</option><option value="30">&nbsp;&nbsp;&nbsp;Map – Omsk to Samarkand, Uzbekistan</option><option value="32">Chapter 5 – Uzbekistan</option><option value="36">&nbsp;&nbsp;&nbsp;Map – Uzbekistan to Persia (Iran)</option><option value="37">Chapter 6 – Next Phase: Persia</option><option value="42">Chapter 7 – Safe Haven – India</option><option value="43">&nbsp;&nbsp;&nbsp;Map – Lake Baikal, Persia – Valivade, India</option><option value="46">&nbsp;&nbsp;&nbsp;Map – Lodzia's Barracks – Valivade, India</option><option value="48">Chapter 8 – Friends and Their Families – India</option><option value="49">&nbsp;&nbsp;&nbsp;Schematic – NKVD Execution Camps</option><option value="51">Chapter 9 – Our Family, the Army and Leopold</option><option value="53">Chapter 10 – England and a New Family</option><option value="56">Chapter 11 – Our Families in Poland and England</option><option value="60">Epilogues</option><option value="61">&nbsp;&nbsp;&nbsp;Antoni Jankowski</option><option value="64">&nbsp;&nbsp;&nbsp;Ksawery Zyszkowski</option><option value="65">&nbsp;&nbsp;&nbsp;Stefania Klicka</option><option value="66">&nbsp;&nbsp;&nbsp;Aleksander Zyszkowski</option><option value="68">&nbsp;&nbsp;&nbsp;Historical Timelines</option><option value="76">&nbsp;&nbsp;&nbsp;Celebrities of 1924</option><option value="77">Acknowledgements &amp; Thanks</option><option value="78">In Memory – Leokadia Jankowska</option></select>
+ <button id="fs">&#x26F6; Full screen</button>
+</div>
+<footer>A private family edition &#183; Copyright &#169; 2025 Christine Jankowski &#183; All Rights Reserved</footer>
+<script src="page-flip.browser.js"></script>
+<script>
+const PAGES=["img/p001.jpg", "img/p002.jpg", "img/p003.jpg", "img/p004.jpg", "img/p005.jpg", "img/p006.jpg", "img/p007.jpg", "img/p008.jpg", "img/p009.jpg", "img/p010.jpg", "img/p011.jpg", "img/p012.jpg", "img/p013.jpg", "img/p014.jpg", "img/p015.jpg", "img/p016.jpg", "img/p017.jpg", "img/p018.jpg", "img/p019.jpg", "img/p020.jpg", "img/p021.jpg", "img/p022.jpg", "img/p023.jpg", "img/p024.jpg", "img/p025.jpg", "img/p026.jpg", "img/p027.jpg", "img/p028.jpg", "img/p029.jpg", "img/p030.jpg", "img/p031.jpg", "img/p032.jpg", "img/p033.jpg", "img/p034.jpg", "img/p035.jpg", "img/p036.jpg", "img/p037.jpg", "img/p038.jpg", "img/p039.jpg", "img/p040.jpg", "img/p041.jpg", "img/p042.jpg", "img/p043.jpg", "img/p044.jpg", "img/p045.jpg", "img/p046.jpg", "img/p047.jpg", "img/p048.jpg", "img/p049.jpg", "img/p050.jpg", "img/p051.jpg", "img/p052.jpg", "img/p053.jpg", "img/p054.jpg", "img/p055.jpg", "img/p056.jpg", "img/p057.jpg", "img/p058.jpg", "img/p059.jpg", "img/p060.jpg", "img/p061.jpg", "img/p062.jpg", "img/p063.jpg", "img/p064.jpg", "img/p065.jpg", "img/p066.jpg", "img/p067.jpg", "img/p068.jpg", "img/p069.jpg", "img/p070.jpg", "img/p071.jpg", "img/p072.jpg", "img/p073.jpg", "img/p074.jpg", "img/p075.jpg", "img/p076.jpg", "img/p077.jpg", "img/p078.jpg", "img/p079.jpg"];
+const RATIO=612/792;
+let pf=null,cur=0;
+function size(){
+  const mainEl=document.querySelector('main');
+  const availW=Math.min(window.innerWidth-24,1400);
+  const availH=Math.max(mainEl.clientHeight-20,220);
+  let w=availW,h=w*RATIO;
+  if(h>availH){h=availH;w=h/RATIO;}
+  return [Math.floor(w),Math.floor(h)];
+}
+function build(){
+  const [w,h]=size();
+  const old=document.getElementById('book');
+  const el=document.createElement('div');el.id='book';old.replaceWith(el);
+  if(pf){try{pf.destroy()}catch(e){}}
+  pf=new St.PageFlip(el,{width:w,height:h,size:'fixed',usePortrait:true,showCover:false,
+    maxShadowOpacity:.4,mobileScrollSupport:true,flippingTime:700,startPage:cur,autoSize:false});
+  pf.loadFromImages(PAGES);
+  pf.on('flip',e=>{cur=e.data;upd()});
+  upd();
+}
+function upd(){
+  document.getElementById('count').textContent='Page '+(cur+1)+' of '+PAGES.length;
+  document.getElementById('prev').disabled=cur<=0;
+  document.getElementById('next').disabled=cur>=PAGES.length-1;
+}
+document.getElementById('prev').onclick=()=>pf.flipPrev();
+document.getElementById('next').onclick=()=>pf.flipNext();
+document.getElementById('toc').onchange=e=>{if(e.target.value!==''){cur=+e.target.value;pf.turnToPage(cur);upd();}e.target.value='';};
+document.getElementById('fs').onclick=()=>{const d=document.documentElement;
+  if(document.fullscreenElement){document.exitFullscreen()}else if(d.requestFullscreen){d.requestFullscreen()}else if(d.webkitRequestFullscreen){d.webkitRequestFullscreen()}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
+let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(build,250)});
+document.addEventListener('fullscreenchange',()=>setTimeout(build,200));
+if(window.innerWidth<700)document.getElementById('tip').textContent='Tip: turn your phone sideways for a bigger page. Swipe or tap the arrows to turn pages.';
+build();
+</script>
+</body></html>
