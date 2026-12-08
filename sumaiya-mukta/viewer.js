@@ -26,11 +26,26 @@
     const pg = (child, cls) => { const d = el('div', 'fpage ' + (cls || '')); d.appendChild(child); pages.push(d); return d; };
     const cov = pg(img({ src: w.cover, w: w.cw, h: w.ch }, 'Cover of ' + w.title), 'hard');
     cov.dataset.density = 'hard';
-    w.pages.forEach((p, i) => pg(img(p, 'Sample page ' + (i + 1) + ' of ' + w.title)));
-    const end = el('div', 'fend', '<b>End of sample</b><span>' + w.pages.length + ' sample pages shown. The full book is the author’s.</span>');
+    // Real book order: cover alone on the right, inside cover on the left, odd pages on the right, even pages on the left.
+    const gap = t => el('div', 'fgap', t ? '<span>' + t + '</span>' : '');
+    if (!narrow) pg(gap(''), 'inside');
+    let prev = 0;
+    w.pages.forEach((p, i) => {
+      const m = /p(\d+)\.\w+$/.exec(p.src), n = m ? +m[1] : prev + 1;
+      if (!narrow) {
+        const wantRight = n % 2 === 1, isRight = pages.length % 2 === 0;
+        if (wantRight !== isRight) pg(gap(n - prev > 1 && prev ? '\u2026 pages skipped in this sample \u2026' : ''), 'filler');
+      }
+      pg(img(p, 'Page ' + n + ' of ' + w.title));
+      prev = n;
+    });
+    const end = el('div', 'fend', '<b>End of sample</b><span>' + w.pages.length + ' sample pages shown. The full book belongs to its author.</span>');
     pg(end, 'endpg');
-    if (pages.length % 2) pg(el('div', 'fend', ''), 'endpg');
-    const back = pg(el('div', 'fend', '<b>' + w.title.replace(/</g, '&lt;') + '</b><span>' + (w.formats || []).join(' · ') + '</span>'), 'hard backc');
+    if (!narrow && pages.length % 2 === 0) pg(gap(''), 'inside');
+    let bk;
+    if (w.wrap) { bk = el('div', 'fbackimg'); bk.style.backgroundImage = 'url(' + w.wrap.src + ')'; bk.setAttribute('role', 'img'); bk.setAttribute('aria-label', 'Back cover of ' + w.title); }
+    else bk = el('div', 'fend', '<b>' + w.title.replace(/</g, '&lt;') + '</b><span>' + (w.formats || []).join(' \u00b7 ') + '</span>');
+    const back = pg(bk, 'hard backc');
     back.dataset.density = 'hard';
     if (!window.St || !St.PageFlip) { // library not loaded: simple fallback
       holder.className = 'flipfallback'; pages.forEach(p => holder.appendChild(p)); host.remove(); nav.hidden = true; return;
