@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aloha on a Budget · Kindle eBook Sample</title>
+<style>
+/* ---------- book styles (same CSS as the EPUB) ---------- */
+@font-face{font-family:"Poppins";font-weight:300;src:url(fonts/Poppins-Light.ttf)}
+@font-face{font-family:"Poppins";font-weight:500;src:url(fonts/Poppins-Medium.ttf)}
+@font-face{font-family:"Poppins";font-weight:600;src:url(fonts/Poppins-Bold.ttf)}
+body{margin:0;padding:0}
+p{margin:0;line-height:1.45}
+p.tx{text-indent:1.3em}
+p.first{text-indent:0;margin-top:.2em}
+.wk{margin-top:2.4em;page-break-after:avoid;page-break-inside:avoid}
+.wk-title{font-family:"Poppins",sans-serif;font-weight:600;font-size:1.35em;letter-spacing:.02em;margin:0;line-height:1.2;color:#0e7c8c;page-break-after:avoid;hyphens:manual;-webkit-hyphens:manual}
+.wk-date{font-family:"Poppins",sans-serif;font-weight:300;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;margin:.25em 0 .9em 0;text-indent:0;padding-bottom:.55em;border-bottom:1px solid #9fc9cf;page-break-after:avoid}
+.photo{text-align:center;margin:1.1em 0;text-indent:0;page-break-inside:avoid}
+.photo img{max-width:100%;height:auto;display:inline-block}
+.opener{text-align:center;margin-top:3em;page-break-before:always}
+.opener .kick{font-family:"Poppins",sans-serif;font-weight:300;font-size:.8em;letter-spacing:.3em;text-transform:uppercase;margin:0;text-indent:0}
+.opener h1{font-family:"Poppins",sans-serif;font-weight:600;font-size:1.9em;line-height:1.2;margin:.4em 0 .5em 0;color:#0e7c8c;hyphens:manual;-webkit-hyphens:manual}
+.opener .orn{font-size:1em;letter-spacing:.6em;margin:0 0 2.4em 0;text-indent:0;color:#0e7c8c}
+.tp{text-align:center;margin-top:28%}
+.tp h1{font-family:"Poppins",sans-serif;font-weight:600;font-size:2.1em;line-height:1.15;letter-spacing:.04em;margin:0;color:#0e7c8c;hyphens:manual;-webkit-hyphens:manual}
+.tp .sub{font-family:"Poppins",sans-serif;font-weight:300;font-size:1.05em;letter-spacing:.08em;margin:.8em 0 0 0;text-indent:0}
+.tp .orn{margin:1.4em 0;letter-spacing:.6em;color:#0e7c8c;text-indent:0}
+
+/* ---------- preview shell ---------- */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:#e9eef0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2b30;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.bar{position:fixed;left:0;right:0;top:0;height:58px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;background:#fff;border-bottom:1px solid #d5dfe2;z-index:20;flex-wrap:nowrap}
+.bar .name{font-weight:600;font-size:15px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .name small{display:block;font-weight:400;font-size:12px;color:#5c6f75}
+.grp{display:flex;background:#eef3f4;border-radius:10px;padding:3px}
+.grp button{border:0;background:transparent;font:inherit;font-size:13px;padding:7px 11px;border-radius:8px;cursor:pointer;color:#2d4248}
+.grp button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);font-weight:600}
+.stage{position:fixed;left:0;right:0;top:58px;bottom:56px;display:flex;align-items:center;justify-content:center}
+.device{position:relative;background:#16191b;border-radius:28px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.device.kindle{padding:22px 22px 46px;border-radius:22px}
+.screen{position:relative;overflow:hidden;background:#fff;border-radius:6px;transition:background .2s}
+.flow{position:absolute;top:0;left:0;height:100%;column-fill:auto;transition:transform .28s ease;font-family:Georgia,"Bookerly","Times New Roman",serif;color:#111}
+.flow p{orphans:2;widows:2}
+.flow .photo img{max-height:var(--imgmax);object-fit:contain}
+.flow .wk{break-inside:avoid;break-after:avoid}
+.flow .photo{break-inside:avoid}
+.flow .tp,.flow .opener{break-before:column}
+.flow .opener{margin-top:2.2em}
+.screen.sepia{background:#f6efdf}.screen.sepia .flow{color:#3b2f1e}
+.screen.dark{background:#000}.screen.dark .flow{color:#dcdcdc}
+.screen.dark .wk-title,.screen.dark .opener h1,.screen.dark .tp h1,.screen.dark .orn{color:#62c6d2}
+.screen.dark .wk-date{border-color:#2e5a60}
+.wm{position:absolute;inset:0;pointer-events:none;z-index:5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wm span{font:700 64px/1 system-ui,sans-serif;letter-spacing:.2em;color:rgba(14,124,140,.13);transform:rotate(-35deg);white-space:nowrap}
+.screen.dark .wm span{color:rgba(120,200,210,.16)}
+.tap{position:absolute;top:0;bottom:0;width:35%;z-index:6;cursor:pointer}
+.tap.l{left:0}.tap.r{right:0}
+.foot{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;background:#fff;border-top:1px solid #d5dfe2;z-index:20;font-size:14px}
+.foot button{border:1px solid #c8d6da;background:#fff;border-radius:22px;padding:8px 18px;font:inherit;cursor:pointer}
+.foot button:disabled{opacity:.35;cursor:default}
+.hint{position:fixed;bottom:66px;left:50%;transform:translateX(-50%);background:rgba(20,40,45,.85);color:#fff;font-size:13px;padding:7px 14px;border-radius:16px;z-index:30;transition:opacity .6s;pointer-events:none}
+@media (max-width:760px){
+  .bar{height:auto;min-height:58px;flex-wrap:wrap;padding:8px}
+  .bar .name{width:100%;text-align:center;margin:0 0 4px}
+  .dev{display:none}
+  .stage{top:var(--bar-h,98px)}
+  .device{padding:0;border-radius:0;box-shadow:none;background:transparent}
+  .device.kindle{padding:0}
+  .screen{border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <div class="name">Aloha on a Budget<small>Kindle eBook sample · swipe or tap to turn pages</small></div>
+  <div class="grp dev" id="dev">
+    <button data-d="kindle" class="on">Kindle</button><button data-d="phone">Phone</button><button data-d="tablet">Tablet</button>
+  </div>
+  <div class="grp" id="fs">
+    <button data-f="-1" aria-label="Smaller text">A−</button><button data-f="1" aria-label="Larger text">A+</button>
+  </div>
+  <div class="grp" id="th">
+    <button data-t="" class="on">White</button><button data-t="sepia">Sepia</button><button data-t="dark">Dark</button>
+  </div>
+</div>
+<div class="stage" id="stage">
+  <div class="device kindle" id="device">
+    <div class="screen" id="screen">
+      <div class="flow" id="flow">
+<section class="tp" epub:type="titlepage">
+<h1>Aloha on a Budget</h1>
+<p class="orn">~ ~ ~</p>
+<p class="sub">Building Small in Paradise</p>
+</section>
+<div class="opener"><p class="kick">Sample Chapter</p>
+<h1>The Construction Phase</h1><p class="orn">~ ~ ~</p></div>
+<div class="wk">
+<h2 class="wk-title">Week 26</h2>
+<p class="wk-date">May 18 – 24</p>
+</div>
+<p class="first">The exterior painting was started. This blue is called Surf Blue 2056-30 by Benjamin Moore. I wanted a shade of blue that is bright. It rains a lot in my area and I wanted to have a blue color that pops out even when the weather is gloomy.</p>
+<div class="photo land"><img src="img/photo01.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="photo land"><img src="img/photo02.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="wk">
+<h2 class="wk-title">Weeks 27 &amp; 28</h2>
+<p class="wk-date">May 25 – June 7</p>
+</div>
+<p class="first">My husband and I took a vacation to Europe for two weeks and when we came back, the following work was completed: the gutters, downspouts, water pump, bathroom mirror, toilet, recessed lighting dimmers, and the lock on the front door. It’s almost ready!</p>
+<p class="tx">That said, my contractor told me that the appliances can now be delivered anytime (and we don’t have to wait until the end of June), so I scheduled the delivery for next week. My contractor also confirmed that the gas tank for the hot water and the gas range can now be installed. I called the gas company to schedule an appointment. Everything is coming along!</p>
+<p class="tx">Further, I received a “rejected” inspection email from the County regarding the electrical. The comment was verbatim “Dwelling final unapproved. Closet light within 6″ of shelf per nec 410.16.” When I provided the specifications to my contractor at the beginning of the project, I originally wanted to have a light in my closet. He installed one for me. However, because the distance of the closet light to the closet shelf is so close, it would pose a safety issue and won’t pass the inspection. It’s not a deal breaker for me. I asked my contractor to remove the closet light so we can pass the electrical inspection.</p>
+<div class="photo land"><img src="img/photo03.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="photo land"><img src="img/photo04.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="wk">
+<h2 class="wk-title">Week 29</h2>
+<p class="wk-date">June 8 – 14</p>
+</div>
+<p class="first">This is the week when the appliances from Home Depot were delivered. However, there were complications. Two out of the six appliances, specifically the refrigerator and the dryer, were damaged. I had to reject them. The refrigerator will have to be reordered from the mainland so that will take time. However, Home Depot has inventory on the dryer. They delivered for the second time but it was damaged again. I had to reject it again. Well, the third time is the charm they say. When they delivered for the third time, there was a little dent in the back. At this point, I did not want to be a perfectionist. I received the dryer and approved the delivery without even asking for a credit.</p>
+<p class="tx">One thing I learned from this experience is that being a perfectionist takes a lot of work and it could be mentally draining. I will try to embrace imperfections.</p>
+<div class="wk">
+<h2 class="wk-title">Week 30</h2>
+<p class="wk-date">June 15 – 21</p>
+</div>
+<p class="first">I had the house blessed this week. I don’t consider myself a religious person, but I feel happy and at peace that I did it. We also passed the electrical inspection this week. Yay!</p>
+<p class="tx">Further, the fence guy that I chose a few weeks ago confirmed that he is ready to install the fence next week.</p>
+<p class="tx">One more week and hopefully, the house will be finished. This is getting down to the wire. It is really important to track the progress of the house and plan on what’s needed next. Coordination, communication, and a good checklist is key.</p>
+<div class="wk">
+<h2 class="wk-title">Week 31</h2>
+<p class="wk-date">June 22 – 28</p>
+</div>
+<p class="first">My contractor informed me that I need to reschedule my fence guy as they will be grading this week. Luckily, my fence guy is flexible with his schedule. It seems that the house will not be fully finished by the end of June as first projected, but that is fine. Aside from grading, the County also passed my waste water inspection this week.</p>
+<p class="tx">I checked my EPIC account with the County and I’m at 76% completion when it comes to inspections. Two more inspections and I am done: plumbing and the overall inspection.</p>
+<p class="tx">The gas company will come next week to install the gas tank. My water heater and gas range will then be connected to the gas tank. After that, the County can perform the plumbing inspection.</p>
+<p class="tx">Further, my contractor installed the cabinet handles, closet doors, wall mount for the TVs, and blinds. Hot tip for blinds: when measuring, measure both the top and bottom panels of the window. All my blinds fit perfectly except for one window because the top panel is half inch shorter in width compared to the bottom panel. So, I have to get the right size and I have to reorder. Patience is a virtue. I’m almost there.</p>
+<div class="photo land"><img src="img/photo05.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="photo land"><img src="img/photo06.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="photo land"><img src="img/photo07.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="photo land"><img src="img/photo08.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="photo land"><img src="img/photo09.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="photo land"><img src="img/photo10.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="photo land"><img src="img/photo11.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="wk">
+<h2 class="wk-title">Week 32</h2>
+<p class="wk-date">June 29 – July 5</p>
+</div>
+<p class="first">My gas tank was installed this week. The hot water and gas range is now working. This means that I am now ready for my plumbing inspection. The only negative thing that happened this week was when the gas tank installers moved my gas range to connect the gas, they scratched my brand new floors! At first I was really upset. I had a major panic and OCD meltdown. I have not even moved in yet and there’s already a scratch on my brand new floors? I wanted to file a claim with the gas company, but I didn’t. Instead, I did a DIY fix, and it concealed the scratch. It is there, but it is not easily noticeable. I told myself that everything will eventually get scratched and broken at some point. Hot tip: buy felt pads before you install any appliance or bring in furniture. The felt pads will protect your floors from scratches. I thought of it too late. That’s just the way it is sometimes.</p>
+<p class="tx">Also, I got my fiber internet connection this week. The house is almost move-in ready.</p>
+<div class="photo land"><img src="img/photo12.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="photo land"><img src="img/photo13.jpg" alt="Construction progress photo" width="1200" height="900" style="width:26.67em"/></div>
+<div class="wk">
+<h2 class="wk-title">Week 33</h2>
+<p class="wk-date">July 6 – 12</p>
+</div>
+<p class="first">My contractor installed the window screens this week. My replacement refrigerator also arrived. This time, no dent and no damage. Hallelujah.</p>
+<p class="tx">My contractor and I tested the gas range, refrigerator, washer, and dryer and they’re all working fine.</p>
+<p class="tx">My contractor also asked me to do a walk through inside and outside the house and mark anything I want cosmetic touch ups on. I found a few. I asked my husband to help me with this as two sets of eyes are better than one.</p>
+<p class="tx">I’ve set my move-in date to July 28. Why the 28th? According to my mom, 8 is a lucky number because it means infinity.</p>
+<div class="wk">
+<h2 class="wk-title">Week 34</h2>
+<p class="wk-date">July 13 – 19</p>
+</div>
+<p class="first">My glass shower door was installed this week. My contractor also addressed the touch ups from last week. He also sent his cleaners to clean and polish the house. It’s ALMOST ready. I did the 2nd walk through to double check if he addressed the touch ups that needed to be done and he did. That said, my contractor gave me the green light to move in. Yay!</p>
+<p class="tx">This set a lot of things in motion. I got super busy. I literally had to shop the whole weekend for additional appliances, groceries, and other household stuff. I had to move some of my stuff from my husband’s house to my house. My husband and I also had to assemble the dining and bed frame. It was crazy, but it was such a rewarding experience!</p>
+<p class="tx">Further, I’ve set up my online accounts this week with the utility companies (water, internet, and gas). This is getting REAL and I like it! I feel like a homeowner now because I have utility bills to pay, lol. The gas company also came and filled my gas tank to 80% capacity.</p>
+<div class="photo port"><img src="img/photo14.jpg" alt="Construction progress photo" width="900" height="1200" style="width:15.0em"/></div>
+<div class="wk">
+<h2 class="wk-title">Week 35</h2>
+<p class="wk-date">July 20 – 26</p>
+</div>
+<p class="first">This is the week before the official move in. It’s not as crazy as last week but it will still be busy. We would need to assemble the couch and work on the internet connection.</p>
+<p class="tx">My contractor will finalize the set-up of the catchment water filtration system by installing the filter and UV light. Additionally, he installed the blind that was the wrong size.</p>
+<p class="tx">For due diligence, I hired an independent inspector. Yes, we have County inspections and passed all of them. However, it’s always a good practice to “double check.” This would give me peace of mind. I had to pay an additional $425 for this service, but you cannot put a price to peace of mind. The inspector was very detailed with his inspection. It took him almost two hours to check the entire house. The inspection results were very good. The structure, plumbing, and electric are all in good operating condition. My inspector had a few notes, but minor. My contractor should be very proud and pleased with his work. I am, too.</p>
+<div class="wk">
+<h2 class="wk-title">Week 36</h2>
+<p class="wk-date">July 27 – Aug 2<br/>The Final Week</p>
+</div>
+<p class="first">After a long journey, my house is finally complete. I moved in on the 28th of July and I am grateful and blessed to have my own home. I DID IT!</p>
+      </div>
+      <div class="wm"><span>SAMPLE</span></div>
+      <div class="tap l" id="tl"></div><div class="tap r" id="tr"></div>
+    </div>
+  </div>
+</div>
+<div class="foot"><button id="prev" aria-label="Previous page">‹ Back</button><span id="pg">Page 1</span><button id="next" aria-label="Next page">Next ›</button></div>
+<div class="hint" id="hint">Tap the right side to turn the page</div>
+<script>
+(function(){
+  var devices={kindle:[430,574],phone:[372,760],tablet:[620,860]};
+  var dev='kindle', fsz=17, page=0, pages=1, pad=26, gap=52;
+  var stage=document.getElementById('stage'), device=document.getElementById('device'),
+      screen=document.getElementById('screen'), flow=document.getElementById('flow');
+  function small(){return window.innerWidth<=760}
+  function layout(keepRatio){
+    var ratio = pages>1 ? page/(pages-1) : 0;
+    var bar=document.getElementById('bar').offsetHeight;
+    document.documentElement.style.setProperty('--bar-h',bar+'px');
+    var sw=stage.clientWidth, sh=stage.clientHeight, w, h;
+    if(small()){ w=sw; h=sh; pad=20; }
+    else{
+      var d=devices[dev], chrome = dev==='kindle' ? [44,68] : [36,36];
+      var s=Math.min(1,(sh-24-chrome[1])/d[1],(sw-24-chrome[0])/d[0]);
+      w=Math.round(d[0]*s); h=Math.round(d[1]*s); pad = dev==='tablet'?40:26;
+    }
+    screen.style.width=w+'px'; screen.style.height=h+'px';
+    gap=pad*2;
+    var iw=w-pad*2, ih=h-pad*2;
+    flow.style.fontSize=fsz+'px';
+    flow.style.top=pad+'px'; flow.style.left=pad+'px';
+    flow.style.width=iw+'px'; flow.style.height=ih+'px';
+    flow.style.columnWidth=iw+'px'; flow.style.columnGap=gap+'px';
+    flow.style.setProperty('--imgmax',Math.floor(ih*0.92)+'px');
+    flow.style.transition='none';
+    pages=Math.max(1,Math.round((flow.scrollWidth+gap)/(iw+gap)));
+    page = keepRatio ? Math.round(ratio*(pages-1)) : Math.min(page,pages-1);
+    go(page,true);
+  }
+  function go(n,instant){
+    page=Math.max(0,Math.min(pages-1,n));
+    var iw=parseFloat(flow.style.width);
+    flow.style.transition=instant?'none':'transform .28s ease';
+    flow.style.transform='translateX('+(-page*(iw+gap))+'px)';
+    document.getElementById('pg').textContent='Page '+(page+1)+' of '+pages;
+    document.getElementById('prev').disabled=page===0;
+    document.getElementById('next').disabled=page===pages-1;
+  }
+  function sel(groupId,btn){var b=document.querySelectorAll('#'+groupId+' button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i]===btn);}
+  document.getElementById('dev').onclick=function(e){var b=e.target.closest('button');if(!b)return;dev=b.dataset.d;sel('dev',b);device.className='device '+dev;page=0;layout(false);};
+  document.getElementById('fs').onclick=function(e){var b=e.target.closest('button');if(!b)return;fsz=Math.max(13,Math.min(26,fsz+2*(+b.dataset.f)));layout(true);};
+  document.getElementById('th').onclick=function(e){var b=e.target.closest('button');if(!b)return;sel('th',b);screen.className='screen '+b.dataset.t;};
+  document.getElementById('prev').onclick=function(){go(page-1)};
+  document.getElementById('next').onclick=function(){go(page+1)};
+  document.getElementById('tl').onclick=function(){go(page-1)};
+  document.getElementById('tr').onclick=function(){go(page+1)};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' ')go(page+1);if(e.key==='ArrowLeft')go(page-1);});
+  var sx=null;
+  screen.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  screen.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(page+(dx<0?1:-1));sx=null;},{passive:true});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){layout(true)},120)});
+  var imgs=flow.querySelectorAll('img'),left=imgs.length;
+  function done(){if(--left<=0)layout(false)}
+  for(var i=0;i<imgs.length;i++){if(imgs[i].complete)done();else{imgs[i].onload=done;imgs[i].onerror=done;}}
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){layout(false)});
+  layout(false);
+  setTimeout(function(){document.getElementById('hint').style.opacity=0},3500);
+})();
+</script>
+</body>
+</html>
