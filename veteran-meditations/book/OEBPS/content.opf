@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+<dc:identifier id="bookid">urn:uuid:b5a6bfa6-523f-517e-8a9a-e3feebd5e183</dc:identifier>
+<dc:title id="t1">365 Days of Veteran Meditations (Sample)</dc:title>
+<meta refines="#t1" property="title-type">main</meta>
+<dc:title id="t2">Daily Lessons for Life After the Military</dc:title>
+<meta refines="#t2" property="title-type">subtitle</meta>
+<dc:creator id="c1">John H. Davis</dc:creator>
+<meta refines="#c1" property="file-as">Davis, John H.</meta>
+<meta refines="#c1" property="role" scheme="marc:relators">aut</meta>
+<dc:language>en</dc:language>
+<dc:publisher>John H. Davis</dc:publisher>
+<dc:rights>Copyright © 2026 by John H. Davis. All rights reserved.</dc:rights>
+<dc:date>2026</dc:date>
+<meta property="dcterms:modified">2026-12-09T12:46:28Z</meta>
+<meta name="cover" content="cover-image"/>
+</metadata>
+<manifest>
+<item id="nav" href="Text/nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+<item id="css" href="Styles/style.css" media-type="text/css"/>
+<item id="cover-image" href="Images/cover.jpg" media-type="image/jpeg" properties="cover-image"/>
+<item id="img-divider" href="Images/divider.png" media-type="image/png"/>
+<item id="img-diamonds" href="Images/diamonds.png" media-type="image/png"/>
+<item id="font-EBGaramond-Regular" href="Fonts/EBGaramond-Regular.ttf" media-type="font/ttf"/>
+<item id="font-EBGaramond-Italic" href="Fonts/EBGaramond-Italic.ttf" media-type="font/ttf"/>
+<item id="font-EBGaramond-Bold" href="Fonts/EBGaramond-Bold.ttf" media-type="font/ttf"/>
+<item id="font-PlayfairDisplay-Bold" href="Fonts/PlayfairDisplay-Bold.ttf" media-type="font/ttf"/>
+<item id="font-PlayfairDisplay-Italic" href="Fonts/PlayfairDisplay-Italic.ttf" media-type="font/ttf"/>
+<item id="font-Cinzel-Regular" href="Fonts/Cinzel-Regular.ttf" media-type="font/ttf"/>
+<item id="font-Cinzel-SemiBold" href="Fonts/Cinzel-SemiBold.ttf" media-type="font/ttf"/>
+<item id="font-Montserrat-Regular" href="Fonts/Montserrat-Regular.ttf" media-type="font/ttf"/>
+<item id="x-cover" href="Text/cover.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-title" href="Text/title.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-copyright" href="Text/copyright.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-toc" href="Text/toc.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-why" href="Text/why.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-domains" href="Text/domains.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-yearahead" href="Text/yearahead.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day001" href="Text/day001.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day002" href="Text/day002.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day003" href="Text/day003.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day004" href="Text/day004.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day005" href="Text/day005.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day006" href="Text/day006.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day007" href="Text/day007.xhtml" media-type="application/xhtml+xml"/>
+</manifest>
+<spine>
+<itemref idref="x-cover" linear="yes"/>
+<itemref idref="x-title" linear="yes"/>
+<itemref idref="x-copyright" linear="yes"/>
+<itemref idref="x-toc" linear="yes"/>
+<itemref idref="x-why" linear="yes"/>
+<itemref idref="x-domains" linear="yes"/>
+<itemref idref="x-yearahead" linear="yes"/>
+<itemref idref="x-day001" linear="yes"/>
+<itemref idref="x-day002" linear="yes"/>
+<itemref idref="x-day003" linear="yes"/>
+<itemref idref="x-day004" linear="yes"/>
+<itemref idref="x-day005" linear="yes"/>
+<itemref idref="x-day006" linear="yes"/>
+<itemref idref="x-day007" linear="yes"/>
+</spine>
+<guide><reference type="cover" title="Cover" href="Text/cover.xhtml"/><reference type="toc" title="Contents" href="Text/toc.xhtml"/><reference type="text" title="Start Reading" href="Text/why.xhtml"/></guide>
+</package>

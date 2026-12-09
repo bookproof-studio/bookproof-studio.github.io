@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Kindle eBook Sample · 365 Days of Veteran Meditations</title>
+<style>
+  :root { --navy:#0d1424; --gold:#c9a24a; --gold2:#e2c27a; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; height:100%; }
+  body { background: radial-gradient(ellipse at 30% 20%, #1b2a4a 0%, var(--navy) 55%, #07090f 100%); color:#e9e4d8;
+         font-family: Georgia, "Times New Roman", serif; display:flex; flex-direction:column; min-height:100%; }
+  header { text-align:center; padding:14px 12px 6px; }
+  header .k { font: 600 11px/1.2 Arial, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); }
+  header h1 { font-weight:normal; font-size:clamp(18px,3.2vw,26px); letter-spacing:.06em; margin:6px 0 2px; color:#f3ead6; }
+  header p { margin:0; font-size:13px; color:#b9b3a6; }
+  .tabs { display:flex; justify-content:center; gap:8px; margin:10px 0 8px; }
+  .tabs button { background:transparent; color:#e9e4d8; border:1px solid #4b5568; border-radius:20px; padding:7px 16px; font:14px Arial, sans-serif; cursor:pointer; }
+  .tabs button.on { background:var(--gold); color:#14120d; border-color:var(--gold); font-weight:bold; }
+  main { flex:1; display:flex; justify-content:center; align-items:flex-start; padding:4px 10px 18px; }
+  .device { position:relative; width:min(96vw, 540px); height:min(calc(100vh - 210px), 860px); min-height:420px; background:#1d1f23; border-radius:26px; padding:20px 16px 16px;
+            box-shadow:0 18px 50px rgba(0,0,0,.55), inset 0 0 0 2px #34373d; }
+  .screen { position:relative; width:100%; height:calc(100% - 46px); border-radius:6px; overflow:hidden; background:#fff; transition:background .2s; }
+  .screen.sepia { background:#f6eedb; } .screen.dark { background:#111; }
+  #viewer { width:100%; height:100%; }
+  .wm { position:absolute; inset:0; pointer-events:none; display:flex; align-items:center; justify-content:center; z-index:5; overflow:hidden; }
+  .wm span { transform:rotate(-35deg); font:bold clamp(56px,16vw,96px) Arial, sans-serif; letter-spacing:.12em; color:rgba(150,150,150,.20); white-space:nowrap; }
+  .bar { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:10px; }
+  .bar button, .bar select { background:#2c3036; color:#eee; border:1px solid #474b53; border-radius:10px; height:34px; min-width:38px; font:14px Arial, sans-serif; cursor:pointer; padding:0 10px; }
+  .bar select { max-width:44%; }
+  .bar .nav { font-size:20px; min-width:52px; }
+  .bar .grp { display:flex; gap:5px; }
+  .theme-w { background:#fff !important; color:#222 !important; } .theme-s { background:#f6eedb !important; color:#4a3b22 !important; } .theme-d { background:#000 !important; color:#ddd !important; }
+  .bar .sel { outline:2px solid var(--gold); }
+  .cover-wrap { display:none; position:relative; width:min(92vw, 430px); }
+  .cover-wrap img { width:100%; display:block; border-radius:4px; box-shadow:0 18px 50px rgba(0,0,0,.6); }
+  .cover-wrap .wm span { color:rgba(255,255,255,.22); }
+  .cover-wrap p { text-align:center; font-size:13px; color:#b9b3a6; margin:10px 0 0; }
+  .hint { text-align:center; font:12px Arial, sans-serif; color:#8f96a3; padding:0 10px 14px; }
+  footer { text-align:center; font:11px Arial, sans-serif; color:#6f7584; padding-bottom:12px; }
+  @media (max-width:520px){ .device{ border-radius:18px; padding:12px 8px 10px; height:calc(100vh - 190px);} header h1{font-size:18px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="k">Kindle eBook · Sample</div>
+  <h1>365 Days of Veteran Meditations</h1>
+  <p>John H. Davis</p>
+</header>
+<div class="tabs">
+  <button id="tRead" class="on">Read the eBook</button>
+  <button id="tCover">Kindle Cover</button>
+</div>
+<main>
+  <div class="device" id="device">
+    <div class="screen" id="screen">
+      <div id="viewer"></div>
+      <div class="wm"><span>SAMPLE</span></div>
+    </div>
+    <div class="bar">
+      <button class="nav" id="prev" aria-label="Previous page">‹</button>
+      <select id="toc" aria-label="Contents"><option>Contents</option></select>
+      <div class="grp">
+        <button id="fminus" aria-label="Smaller text">A−</button>
+        <button id="fplus" aria-label="Larger text">A+</button>
+      </div>
+      <div class="grp">
+        <button class="theme-w sel" data-t="light" aria-label="White">●</button>
+        <button class="theme-s" data-t="sepia" aria-label="Sepia">●</button>
+        <button class="theme-d" data-t="dark" aria-label="Dark">●</button>
+      </div>
+      <button class="nav" id="next" aria-label="Next page">›</button>
+    </div>
+  </div>
+  <div class="cover-wrap" id="coverwrap">
+    <img src="book/OEBPS/Images/cover.jpg" alt="Kindle cover">
+    <div class="wm"><span>SAMPLE</span></div>
+    <p>Kindle cover · 1600 × 2560 px (Amazon's recommended size)</p>
+  </div>
+</main>
+<div class="hint" id="hint">Tap the arrows or swipe to turn pages · change text size and White / Sepia / Dark mode below the screen</div>
+<footer>Sample includes the front pages and Days 1–7. Watermark appears only on this preview.</footer>
+
+<script src="lib/jszip.min.js"></script>
+<script src="lib/epub.min.js"></script>
+<script>
+(function(){
+  var book = ePub("book/");
+  var rendition = book.renderTo("viewer", { width:"100%", height:"100%", flow:"paginated", spread:"none", allowScriptedContent:false });
+  var base = { "body": { "padding": "18px 20px !important" }, "a": { "color": "inherit !important" } };
+  rendition.themes.register("light", Object.assign({}, base, { "body": { "background":"#fff", "color":"#1b1b1b", "padding":"18px 20px !important" } }));
+  rendition.themes.register("sepia", Object.assign({}, base, { "body": { "background":"#f6eedb", "color":"#3d3020", "padding":"18px 20px !important" } }));
+  rendition.themes.register("dark",  Object.assign({}, base, { "body": { "background":"#111", "color":"#e2ded5", "padding":"18px 20px !important" } }));
+  rendition.themes.select("light");
+  var size = 100;
+  rendition.display();
+  book.loaded.navigation.then(function(nav){
+    var sel = document.getElementById("toc");
+    function add(items, depth){ items.forEach(function(it){ var o=document.createElement("option"); o.value=it.href; o.textContent=(depth?"   ":"")+it.label.trim(); sel.appendChild(o); if(it.subitems&&it.subitems.length) add(it.subitems, depth+1); }); }
+    add(nav.toc, 0);
+    sel.onchange = function(){ if(sel.value && sel.value!=="Contents") rendition.display(sel.value); sel.selectedIndex=0; };
+  });
+  document.getElementById("prev").onclick = function(){ rendition.prev(); };
+  document.getElementById("next").onclick = function(){ rendition.next(); };
+  document.getElementById("fplus").onclick = function(){ size=Math.min(150,size+10); rendition.themes.fontSize(size+"%"); };
+  document.getElementById("fminus").onclick = function(){ size=Math.max(80,size-10); rendition.themes.fontSize(size+"%"); };
+  document.querySelectorAll("[data-t]").forEach(function(b){ b.onclick=function(){
+    document.querySelectorAll("[data-t]").forEach(function(x){x.classList.remove("sel")}); b.classList.add("sel");
+    rendition.themes.select(b.dataset.t); var s=document.getElementById("screen"); s.className="screen "+(b.dataset.t==="light"?"":b.dataset.t); }; });
+  document.addEventListener("keyup", function(e){ if(e.key==="ArrowLeft") rendition.prev(); if(e.key==="ArrowRight") rendition.next(); });
+  rendition.on("keyup", function(e){ if(e.key==="ArrowLeft") rendition.prev(); if(e.key==="ArrowRight") rendition.next(); });
+  var sx=null;
+  rendition.on("touchstart", function(e){ sx=e.changedTouches[0].screenX; });
+  rendition.on("touchend", function(e){ if(sx===null) return; var dx=e.changedTouches[0].screenX-sx; if(Math.abs(dx)>40){ dx<0?rendition.next():rendition.prev(); } sx=null; });
+  var tR=document.getElementById("tRead"), tC=document.getElementById("tCover");
+  tR.onclick=function(){ tR.classList.add("on"); tC.classList.remove("on"); document.getElementById("device").style.display=""; document.getElementById("coverwrap").style.display="none"; document.getElementById("hint").style.display=""; };
+  tC.onclick=function(){ tC.classList.add("on"); tR.classList.remove("on"); document.getElementById("device").style.display="none"; document.getElementById("coverwrap").style.display="block"; document.getElementById("hint").style.display="none"; };
+  window.addEventListener("resize", function(){ rendition.resize(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+@font-face { font-family: "EB Garamond"; font-weight: normal; font-style: normal; src: url(../Fonts/EBGaramond-Regular.ttf); }
+@font-face { font-family: "EB Garamond"; font-weight: normal; font-style: italic; src: url(../Fonts/EBGaramond-Italic.ttf); }
+@font-face { font-family: "EB Garamond"; font-weight: bold; font-style: normal; src: url(../Fonts/EBGaramond-Bold.ttf); }
+@font-face { font-family: "Playfair Display"; font-weight: bold; font-style: normal; src: url(../Fonts/PlayfairDisplay-Bold.ttf); }
+@font-face { font-family: "Playfair Display"; font-weight: normal; font-style: italic; src: url(../Fonts/PlayfairDisplay-Italic.ttf); }
+@font-face { font-family: "Cinzel"; font-weight: normal; font-style: normal; src: url(../Fonts/Cinzel-Regular.ttf); }
+@font-face { font-family: "Cinzel"; font-weight: bold; font-style: normal; src: url(../Fonts/Cinzel-SemiBold.ttf); }
+@font-face { font-family: "Montserrat"; font-weight: normal; font-style: normal; src: url(../Fonts/Montserrat-Regular.ttf); }
+
+body { font-family: "EB Garamond", Georgia, serif; margin: 0; padding: 0; line-height: 1.45; }
+p { margin: 0 0 0.85em 0; text-indent: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; adobe-hyphenate: auto; }
+a { text-decoration: none; }
+.center { text-align: center; text-indent: 0; }
+
+/* cover */
+body.coverpage { margin: 0; padding: 0; text-align: center; }
+.cover { text-align: center; margin: 0; padding: 0; }
+.cover img { height: 97%; max-width: 100%; }
+
+/* title page (live text so it follows the reader's colour theme) */
+.titlepage { text-align: center; padding-top: 18%; }
+.titlepage p { text-align: center; margin: 0; hyphens: none; -webkit-hyphens: none; }
+.tp1, .tp3 { font-family: "Cinzel", serif; font-size: 1.9em; line-height: 1.15; letter-spacing: 0.02em; }
+.tp2 { font-family: "Cinzel", serif; font-size: 3.3em; line-height: 1.05; }
+.titlepage .tpsub { font-family: "Montserrat", sans-serif; font-size: 0.72em; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 1.6em; }
+.titlepage .tpauthor { font-family: "Cinzel", serif; font-size: 1.35em; margin-top: 5em; }
+
+/* copyright */
+.copyright { padding-top: 20%; }
+.copyright p { text-align: center; font-size: 0.8em; line-height: 1.4; margin-bottom: 1.1em; hyphens: none; -webkit-hyphens: none; }
+
+/* section heads */
+h1, h2 { hyphens: none; -webkit-hyphens: none; page-break-after: avoid; }
+h1.sechead { font-family: "Playfair Display", serif; font-weight: bold; font-size: 1.55em; text-align: center; margin: 1.2em 0 1.5em 0; line-height: 1.25; }
+h2.domain { font-family: "Cinzel", serif; font-weight: bold; font-size: 1.0em; letter-spacing: 0.03em; text-align: left; margin: 1.5em 0 0.4em 0; }
+.signoff { margin-top: 1.2em; }
+.signname { margin-top: 1em; }
+
+/* contents */
+ul.toc { list-style: none; margin: 0 0 1em 0; padding: 0; }
+ul.toc li { hyphens: none; -webkit-hyphens: none; margin: 0 0 0.4em 0; line-height: 1.3; text-align: left; }
+.tocmonth { font-family: "Cinzel", serif; font-weight: bold; font-size: 1.05em; letter-spacing: 0.05em; text-align: left; margin: 1.4em 0 0.6em 0; page-break-after: avoid; }
+.tocnum { font-weight: bold; font-size: 0.85em; letter-spacing: 0.06em; margin-right: 0.35em; }
+.tocfront { font-weight: bold; }
+.tocoff { opacity: 0.5; }
+
+/* day opener */
+.dayhead { text-align: center; margin-top: 1.2em; page-break-inside: avoid; }
+p.daylabel { font-weight: bold; font-size: 1.05em; letter-spacing: 0.32em; text-transform: uppercase; text-align: center; margin: 0 0 0.35em 0; }
+.divider { text-align: center; margin: 0 0 0.9em 0; }
+.divider img { width: 58%; max-width: 15em; }
+h1.daytitle { font-family: "Playfair Display", serif; font-weight: bold; font-size: 1.5em; line-height: 1.25; text-align: center; margin: 0 0 1.4em 0; }
+
+/* affirmation */
+.affirmblock { page-break-inside: avoid; margin-top: 1.6em; }
+.diamonds { text-align: center; margin: 0 0 1em 0; }
+.diamonds img { width: 3.6em; }
+p.affirm { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.12em; line-height: 1.4; text-align: center; hyphens: none; -webkit-hyphens: none; margin: 0 0.5em 1em 0.5em; }
+
+nav ol { list-style: none; }
