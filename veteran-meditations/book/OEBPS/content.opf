@@ -2,7 +2,7 @@
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="bookid">urn:uuid:b5a6bfa6-523f-517e-8a9a-e3feebd5e183</dc:identifier>
-<dc:title id="t1">365 Days of Veteran Meditations (Sample)</dc:title>
+<dc:title id="t1">365 Days of Veteran Meditations</dc:title>
 <meta refines="#t1" property="title-type">main</meta>
 <dc:title id="t2">Daily Lessons for Life After the Military</dc:title>
 <meta refines="#t2" property="title-type">subtitle</meta>
@@ -13,7 +13,7 @@
 <dc:publisher>John H. Davis</dc:publisher>
 <dc:rights>Copyright © 2026 by John H. Davis. All rights reserved.</dc:rights>
 <dc:date>2026</dc:date>
-<meta property="dcterms:modified">2026-12-09T12:46:28Z</meta>
+<meta property="dcterms:modified">2026-12-11T23:26:41Z</meta>
 <meta name="cover" content="cover-image"/>
 </metadata>
 <manifest>
@@ -22,6 +22,7 @@
 <item id="cover-image" href="Images/cover.jpg" media-type="image/jpeg" properties="cover-image"/>
 <item id="img-divider" href="Images/divider.png" media-type="image/png"/>
 <item id="img-diamonds" href="Images/diamonds.png" media-type="image/png"/>
+<item id="img-author" href="Images/author.jpg" media-type="image/jpeg"/>
 <item id="font-EBGaramond-Regular" href="Fonts/EBGaramond-Regular.ttf" media-type="font/ttf"/>
 <item id="font-EBGaramond-Italic" href="Fonts/EBGaramond-Italic.ttf" media-type="font/ttf"/>
 <item id="font-EBGaramond-Bold" href="Fonts/EBGaramond-Bold.ttf" media-type="font/ttf"/>
@@ -44,6 +45,370 @@
 <item id="x-day005" href="Text/day005.xhtml" media-type="application/xhtml+xml"/>
 <item id="x-day006" href="Text/day006.xhtml" media-type="application/xhtml+xml"/>
 <item id="x-day007" href="Text/day007.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day008" href="Text/day008.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day009" href="Text/day009.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day010" href="Text/day010.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day011" href="Text/day011.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day012" href="Text/day012.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day013" href="Text/day013.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day014" href="Text/day014.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day015" href="Text/day015.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day016" href="Text/day016.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day017" href="Text/day017.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day018" href="Text/day018.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day019" href="Text/day019.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day020" href="Text/day020.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day021" href="Text/day021.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day022" href="Text/day022.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day023" href="Text/day023.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day024" href="Text/day024.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day025" href="Text/day025.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day026" href="Text/day026.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day027" href="Text/day027.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day028" href="Text/day028.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day029" href="Text/day029.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day030" href="Text/day030.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day031" href="Text/day031.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day032" href="Text/day032.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day033" href="Text/day033.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day034" href="Text/day034.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day035" href="Text/day035.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day036" href="Text/day036.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day037" href="Text/day037.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day038" href="Text/day038.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day039" href="Text/day039.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day040" href="Text/day040.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day041" href="Text/day041.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day042" href="Text/day042.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day043" href="Text/day043.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day044" href="Text/day044.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day045" href="Text/day045.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day046" href="Text/day046.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day047" href="Text/day047.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day048" href="Text/day048.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day049" href="Text/day049.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day050" href="Text/day050.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day051" href="Text/day051.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day052" href="Text/day052.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day053" href="Text/day053.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day054" href="Text/day054.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day055" href="Text/day055.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day056" href="Text/day056.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day057" href="Text/day057.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day058" href="Text/day058.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day059" href="Text/day059.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day060" href="Text/day060.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day061" href="Text/day061.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day062" href="Text/day062.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day063" href="Text/day063.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day064" href="Text/day064.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day065" href="Text/day065.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day066" href="Text/day066.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day067" href="Text/day067.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day068" href="Text/day068.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day069" href="Text/day069.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day070" href="Text/day070.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day071" href="Text/day071.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day072" href="Text/day072.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day073" href="Text/day073.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day074" href="Text/day074.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day075" href="Text/day075.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day076" href="Text/day076.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day077" href="Text/day077.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day078" href="Text/day078.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day079" href="Text/day079.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day080" href="Text/day080.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day081" href="Text/day081.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day082" href="Text/day082.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day083" href="Text/day083.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day084" href="Text/day084.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day085" href="Text/day085.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day086" href="Text/day086.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day087" href="Text/day087.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day088" href="Text/day088.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day089" href="Text/day089.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day090" href="Text/day090.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day091" href="Text/day091.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day092" href="Text/day092.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day093" href="Text/day093.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day094" href="Text/day094.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day095" href="Text/day095.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day096" href="Text/day096.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day097" href="Text/day097.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day098" href="Text/day098.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day099" href="Text/day099.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day100" href="Text/day100.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day101" href="Text/day101.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day102" href="Text/day102.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day103" href="Text/day103.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day104" href="Text/day104.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day105" href="Text/day105.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day106" href="Text/day106.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day107" href="Text/day107.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day108" href="Text/day108.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day109" href="Text/day109.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day110" href="Text/day110.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day111" href="Text/day111.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day112" href="Text/day112.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day113" href="Text/day113.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day114" href="Text/day114.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day115" href="Text/day115.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day116" href="Text/day116.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day117" href="Text/day117.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day118" href="Text/day118.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day119" href="Text/day119.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day120" href="Text/day120.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day121" href="Text/day121.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day122" href="Text/day122.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day123" href="Text/day123.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day124" href="Text/day124.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day125" href="Text/day125.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day126" href="Text/day126.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day127" href="Text/day127.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day128" href="Text/day128.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day129" href="Text/day129.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day130" href="Text/day130.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day131" href="Text/day131.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day132" href="Text/day132.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day133" href="Text/day133.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day134" href="Text/day134.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day135" href="Text/day135.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day136" href="Text/day136.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day137" href="Text/day137.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day138" href="Text/day138.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day139" href="Text/day139.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day140" href="Text/day140.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day141" href="Text/day141.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day142" href="Text/day142.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day143" href="Text/day143.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day144" href="Text/day144.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day145" href="Text/day145.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day146" href="Text/day146.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day147" href="Text/day147.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day148" href="Text/day148.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day149" href="Text/day149.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day150" href="Text/day150.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day151" href="Text/day151.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day152" href="Text/day152.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day153" href="Text/day153.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day154" href="Text/day154.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day155" href="Text/day155.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day156" href="Text/day156.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day157" href="Text/day157.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day158" href="Text/day158.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day159" href="Text/day159.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day160" href="Text/day160.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day161" href="Text/day161.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day162" href="Text/day162.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day163" href="Text/day163.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day164" href="Text/day164.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day165" href="Text/day165.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day166" href="Text/day166.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day167" href="Text/day167.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day168" href="Text/day168.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day169" href="Text/day169.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day170" href="Text/day170.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day171" href="Text/day171.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day172" href="Text/day172.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day173" href="Text/day173.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day174" href="Text/day174.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day175" href="Text/day175.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day176" href="Text/day176.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day177" href="Text/day177.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day178" href="Text/day178.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day179" href="Text/day179.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day180" href="Text/day180.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day181" href="Text/day181.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day182" href="Text/day182.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day183" href="Text/day183.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day184" href="Text/day184.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day185" href="Text/day185.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day186" href="Text/day186.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day187" href="Text/day187.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day188" href="Text/day188.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day189" href="Text/day189.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day190" href="Text/day190.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day191" href="Text/day191.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day192" href="Text/day192.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day193" href="Text/day193.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day194" href="Text/day194.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day195" href="Text/day195.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day196" href="Text/day196.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day197" href="Text/day197.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day198" href="Text/day198.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day199" href="Text/day199.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day200" href="Text/day200.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day201" href="Text/day201.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day202" href="Text/day202.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day203" href="Text/day203.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day204" href="Text/day204.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day205" href="Text/day205.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day206" href="Text/day206.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day207" href="Text/day207.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day208" href="Text/day208.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day209" href="Text/day209.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day210" href="Text/day210.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day211" href="Text/day211.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day212" href="Text/day212.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day213" href="Text/day213.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day214" href="Text/day214.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day215" href="Text/day215.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day216" href="Text/day216.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day217" href="Text/day217.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day218" href="Text/day218.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day219" href="Text/day219.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day220" href="Text/day220.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day221" href="Text/day221.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day222" href="Text/day222.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day223" href="Text/day223.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day224" href="Text/day224.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day225" href="Text/day225.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day226" href="Text/day226.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day227" href="Text/day227.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day228" href="Text/day228.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day229" href="Text/day229.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day230" href="Text/day230.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day231" href="Text/day231.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day232" href="Text/day232.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day233" href="Text/day233.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day234" href="Text/day234.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day235" href="Text/day235.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day236" href="Text/day236.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day237" href="Text/day237.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day238" href="Text/day238.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day239" href="Text/day239.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day240" href="Text/day240.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day241" href="Text/day241.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day242" href="Text/day242.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day243" href="Text/day243.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day244" href="Text/day244.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day245" href="Text/day245.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day246" href="Text/day246.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day247" href="Text/day247.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day248" href="Text/day248.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day249" href="Text/day249.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day250" href="Text/day250.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day251" href="Text/day251.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day252" href="Text/day252.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day253" href="Text/day253.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day254" href="Text/day254.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day255" href="Text/day255.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day256" href="Text/day256.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day257" href="Text/day257.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day258" href="Text/day258.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day259" href="Text/day259.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day260" href="Text/day260.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day261" href="Text/day261.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day262" href="Text/day262.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day263" href="Text/day263.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day264" href="Text/day264.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day265" href="Text/day265.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day266" href="Text/day266.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day267" href="Text/day267.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day268" href="Text/day268.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day269" href="Text/day269.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day270" href="Text/day270.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day271" href="Text/day271.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day272" href="Text/day272.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day273" href="Text/day273.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day274" href="Text/day274.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day275" href="Text/day275.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day276" href="Text/day276.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day277" href="Text/day277.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day278" href="Text/day278.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day279" href="Text/day279.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day280" href="Text/day280.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day281" href="Text/day281.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day282" href="Text/day282.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day283" href="Text/day283.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day284" href="Text/day284.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day285" href="Text/day285.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day286" href="Text/day286.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day287" href="Text/day287.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day288" href="Text/day288.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day289" href="Text/day289.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day290" href="Text/day290.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day291" href="Text/day291.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day292" href="Text/day292.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day293" href="Text/day293.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day294" href="Text/day294.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day295" href="Text/day295.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day296" href="Text/day296.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day297" href="Text/day297.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day298" href="Text/day298.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day299" href="Text/day299.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day300" href="Text/day300.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day301" href="Text/day301.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day302" href="Text/day302.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day303" href="Text/day303.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day304" href="Text/day304.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day305" href="Text/day305.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day306" href="Text/day306.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day307" href="Text/day307.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day308" href="Text/day308.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day309" href="Text/day309.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day310" href="Text/day310.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day311" href="Text/day311.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day312" href="Text/day312.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day313" href="Text/day313.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day314" href="Text/day314.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day315" href="Text/day315.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day316" href="Text/day316.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day317" href="Text/day317.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day318" href="Text/day318.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day319" href="Text/day319.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day320" href="Text/day320.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day321" href="Text/day321.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day322" href="Text/day322.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day323" href="Text/day323.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day324" href="Text/day324.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day325" href="Text/day325.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day326" href="Text/day326.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day327" href="Text/day327.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day328" href="Text/day328.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day329" href="Text/day329.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day330" href="Text/day330.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day331" href="Text/day331.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day332" href="Text/day332.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day333" href="Text/day333.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day334" href="Text/day334.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day335" href="Text/day335.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day336" href="Text/day336.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day337" href="Text/day337.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day338" href="Text/day338.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day339" href="Text/day339.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day340" href="Text/day340.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day341" href="Text/day341.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day342" href="Text/day342.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day343" href="Text/day343.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day344" href="Text/day344.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day345" href="Text/day345.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day346" href="Text/day346.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day347" href="Text/day347.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day348" href="Text/day348.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day349" href="Text/day349.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day350" href="Text/day350.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day351" href="Text/day351.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day352" href="Text/day352.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day353" href="Text/day353.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day354" href="Text/day354.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day355" href="Text/day355.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day356" href="Text/day356.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day357" href="Text/day357.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day358" href="Text/day358.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day359" href="Text/day359.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day360" href="Text/day360.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day361" href="Text/day361.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day362" href="Text/day362.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day363" href="Text/day363.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day364" href="Text/day364.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-day365" href="Text/day365.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-wherewego" href="Text/wherewego.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-connect" href="Text/connect.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-author" href="Text/author.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-alsoby" href="Text/alsoby.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-review" href="Text/review.xhtml" media-type="application/xhtml+xml"/>
+<item id="x-notes" href="Text/notes.xhtml" media-type="application/xhtml+xml"/>
 </manifest>
 <spine>
 <itemref idref="x-cover" linear="yes"/>
@@ -60,6 +425,370 @@
 <itemref idref="x-day005" linear="yes"/>
 <itemref idref="x-day006" linear="yes"/>
 <itemref idref="x-day007" linear="yes"/>
+<itemref idref="x-day008" linear="yes"/>
+<itemref idref="x-day009" linear="yes"/>
+<itemref idref="x-day010" linear="yes"/>
+<itemref idref="x-day011" linear="yes"/>
+<itemref idref="x-day012" linear="yes"/>
+<itemref idref="x-day013" linear="yes"/>
+<itemref idref="x-day014" linear="yes"/>
+<itemref idref="x-day015" linear="yes"/>
+<itemref idref="x-day016" linear="yes"/>
+<itemref idref="x-day017" linear="yes"/>
+<itemref idref="x-day018" linear="yes"/>
+<itemref idref="x-day019" linear="yes"/>
+<itemref idref="x-day020" linear="yes"/>
+<itemref idref="x-day021" linear="yes"/>
+<itemref idref="x-day022" linear="yes"/>
+<itemref idref="x-day023" linear="yes"/>
+<itemref idref="x-day024" linear="yes"/>
+<itemref idref="x-day025" linear="yes"/>
+<itemref idref="x-day026" linear="yes"/>
+<itemref idref="x-day027" linear="yes"/>
+<itemref idref="x-day028" linear="yes"/>
+<itemref idref="x-day029" linear="yes"/>
+<itemref idref="x-day030" linear="yes"/>
+<itemref idref="x-day031" linear="yes"/>
+<itemref idref="x-day032" linear="yes"/>
+<itemref idref="x-day033" linear="yes"/>
+<itemref idref="x-day034" linear="yes"/>
+<itemref idref="x-day035" linear="yes"/>
+<itemref idref="x-day036" linear="yes"/>
+<itemref idref="x-day037" linear="yes"/>
+<itemref idref="x-day038" linear="yes"/>
+<itemref idref="x-day039" linear="yes"/>
+<itemref idref="x-day040" linear="yes"/>
+<itemref idref="x-day041" linear="yes"/>
+<itemref idref="x-day042" linear="yes"/>
+<itemref idref="x-day043" linear="yes"/>
+<itemref idref="x-day044" linear="yes"/>
+<itemref idref="x-day045" linear="yes"/>
+<itemref idref="x-day046" linear="yes"/>
+<itemref idref="x-day047" linear="yes"/>
+<itemref idref="x-day048" linear="yes"/>
+<itemref idref="x-day049" linear="yes"/>
+<itemref idref="x-day050" linear="yes"/>
+<itemref idref="x-day051" linear="yes"/>
+<itemref idref="x-day052" linear="yes"/>
+<itemref idref="x-day053" linear="yes"/>
+<itemref idref="x-day054" linear="yes"/>
+<itemref idref="x-day055" linear="yes"/>
+<itemref idref="x-day056" linear="yes"/>
+<itemref idref="x-day057" linear="yes"/>
+<itemref idref="x-day058" linear="yes"/>
+<itemref idref="x-day059" linear="yes"/>
+<itemref idref="x-day060" linear="yes"/>
+<itemref idref="x-day061" linear="yes"/>
+<itemref idref="x-day062" linear="yes"/>
+<itemref idref="x-day063" linear="yes"/>
+<itemref idref="x-day064" linear="yes"/>
+<itemref idref="x-day065" linear="yes"/>
+<itemref idref="x-day066" linear="yes"/>
+<itemref idref="x-day067" linear="yes"/>
+<itemref idref="x-day068" linear="yes"/>
+<itemref idref="x-day069" linear="yes"/>
+<itemref idref="x-day070" linear="yes"/>
+<itemref idref="x-day071" linear="yes"/>
+<itemref idref="x-day072" linear="yes"/>
+<itemref idref="x-day073" linear="yes"/>
+<itemref idref="x-day074" linear="yes"/>
+<itemref idref="x-day075" linear="yes"/>
+<itemref idref="x-day076" linear="yes"/>
+<itemref idref="x-day077" linear="yes"/>
+<itemref idref="x-day078" linear="yes"/>
+<itemref idref="x-day079" linear="yes"/>
+<itemref idref="x-day080" linear="yes"/>
+<itemref idref="x-day081" linear="yes"/>
+<itemref idref="x-day082" linear="yes"/>
+<itemref idref="x-day083" linear="yes"/>
+<itemref idref="x-day084" linear="yes"/>
+<itemref idref="x-day085" linear="yes"/>
+<itemref idref="x-day086" linear="yes"/>
+<itemref idref="x-day087" linear="yes"/>
+<itemref idref="x-day088" linear="yes"/>
+<itemref idref="x-day089" linear="yes"/>
+<itemref idref="x-day090" linear="yes"/>
+<itemref idref="x-day091" linear="yes"/>
+<itemref idref="x-day092" linear="yes"/>
+<itemref idref="x-day093" linear="yes"/>
+<itemref idref="x-day094" linear="yes"/>
+<itemref idref="x-day095" linear="yes"/>
+<itemref idref="x-day096" linear="yes"/>
+<itemref idref="x-day097" linear="yes"/>
+<itemref idref="x-day098" linear="yes"/>
+<itemref idref="x-day099" linear="yes"/>
+<itemref idref="x-day100" linear="yes"/>
+<itemref idref="x-day101" linear="yes"/>
+<itemref idref="x-day102" linear="yes"/>
+<itemref idref="x-day103" linear="yes"/>
+<itemref idref="x-day104" linear="yes"/>
+<itemref idref="x-day105" linear="yes"/>
+<itemref idref="x-day106" linear="yes"/>
+<itemref idref="x-day107" linear="yes"/>
+<itemref idref="x-day108" linear="yes"/>
+<itemref idref="x-day109" linear="yes"/>
+<itemref idref="x-day110" linear="yes"/>
+<itemref idref="x-day111" linear="yes"/>
+<itemref idref="x-day112" linear="yes"/>
+<itemref idref="x-day113" linear="yes"/>
+<itemref idref="x-day114" linear="yes"/>
+<itemref idref="x-day115" linear="yes"/>
+<itemref idref="x-day116" linear="yes"/>
+<itemref idref="x-day117" linear="yes"/>
+<itemref idref="x-day118" linear="yes"/>
+<itemref idref="x-day119" linear="yes"/>
+<itemref idref="x-day120" linear="yes"/>
+<itemref idref="x-day121" linear="yes"/>
+<itemref idref="x-day122" linear="yes"/>
+<itemref idref="x-day123" linear="yes"/>
+<itemref idref="x-day124" linear="yes"/>
+<itemref idref="x-day125" linear="yes"/>
+<itemref idref="x-day126" linear="yes"/>
+<itemref idref="x-day127" linear="yes"/>
+<itemref idref="x-day128" linear="yes"/>
+<itemref idref="x-day129" linear="yes"/>
+<itemref idref="x-day130" linear="yes"/>
+<itemref idref="x-day131" linear="yes"/>
+<itemref idref="x-day132" linear="yes"/>
+<itemref idref="x-day133" linear="yes"/>
+<itemref idref="x-day134" linear="yes"/>
+<itemref idref="x-day135" linear="yes"/>
+<itemref idref="x-day136" linear="yes"/>
+<itemref idref="x-day137" linear="yes"/>
+<itemref idref="x-day138" linear="yes"/>
+<itemref idref="x-day139" linear="yes"/>
+<itemref idref="x-day140" linear="yes"/>
+<itemref idref="x-day141" linear="yes"/>
+<itemref idref="x-day142" linear="yes"/>
+<itemref idref="x-day143" linear="yes"/>
+<itemref idref="x-day144" linear="yes"/>
+<itemref idref="x-day145" linear="yes"/>
+<itemref idref="x-day146" linear="yes"/>
+<itemref idref="x-day147" linear="yes"/>
+<itemref idref="x-day148" linear="yes"/>
+<itemref idref="x-day149" linear="yes"/>
+<itemref idref="x-day150" linear="yes"/>
+<itemref idref="x-day151" linear="yes"/>
+<itemref idref="x-day152" linear="yes"/>
+<itemref idref="x-day153" linear="yes"/>
+<itemref idref="x-day154" linear="yes"/>
+<itemref idref="x-day155" linear="yes"/>
+<itemref idref="x-day156" linear="yes"/>
+<itemref idref="x-day157" linear="yes"/>
+<itemref idref="x-day158" linear="yes"/>
+<itemref idref="x-day159" linear="yes"/>
+<itemref idref="x-day160" linear="yes"/>
+<itemref idref="x-day161" linear="yes"/>
+<itemref idref="x-day162" linear="yes"/>
+<itemref idref="x-day163" linear="yes"/>
+<itemref idref="x-day164" linear="yes"/>
+<itemref idref="x-day165" linear="yes"/>
+<itemref idref="x-day166" linear="yes"/>
+<itemref idref="x-day167" linear="yes"/>
+<itemref idref="x-day168" linear="yes"/>
+<itemref idref="x-day169" linear="yes"/>
+<itemref idref="x-day170" linear="yes"/>
+<itemref idref="x-day171" linear="yes"/>
+<itemref idref="x-day172" linear="yes"/>
+<itemref idref="x-day173" linear="yes"/>
+<itemref idref="x-day174" linear="yes"/>
+<itemref idref="x-day175" linear="yes"/>
+<itemref idref="x-day176" linear="yes"/>
+<itemref idref="x-day177" linear="yes"/>
+<itemref idref="x-day178" linear="yes"/>
+<itemref idref="x-day179" linear="yes"/>
+<itemref idref="x-day180" linear="yes"/>
+<itemref idref="x-day181" linear="yes"/>
+<itemref idref="x-day182" linear="yes"/>
+<itemref idref="x-day183" linear="yes"/>
+<itemref idref="x-day184" linear="yes"/>
+<itemref idref="x-day185" linear="yes"/>
+<itemref idref="x-day186" linear="yes"/>
+<itemref idref="x-day187" linear="yes"/>
+<itemref idref="x-day188" linear="yes"/>
+<itemref idref="x-day189" linear="yes"/>
+<itemref idref="x-day190" linear="yes"/>
+<itemref idref="x-day191" linear="yes"/>
+<itemref idref="x-day192" linear="yes"/>
+<itemref idref="x-day193" linear="yes"/>
+<itemref idref="x-day194" linear="yes"/>
+<itemref idref="x-day195" linear="yes"/>
+<itemref idref="x-day196" linear="yes"/>
+<itemref idref="x-day197" linear="yes"/>
+<itemref idref="x-day198" linear="yes"/>
+<itemref idref="x-day199" linear="yes"/>
+<itemref idref="x-day200" linear="yes"/>
+<itemref idref="x-day201" linear="yes"/>
+<itemref idref="x-day202" linear="yes"/>
+<itemref idref="x-day203" linear="yes"/>
+<itemref idref="x-day204" linear="yes"/>
+<itemref idref="x-day205" linear="yes"/>
+<itemref idref="x-day206" linear="yes"/>
+<itemref idref="x-day207" linear="yes"/>
+<itemref idref="x-day208" linear="yes"/>
+<itemref idref="x-day209" linear="yes"/>
+<itemref idref="x-day210" linear="yes"/>
+<itemref idref="x-day211" linear="yes"/>
+<itemref idref="x-day212" linear="yes"/>
+<itemref idref="x-day213" linear="yes"/>
+<itemref idref="x-day214" linear="yes"/>
+<itemref idref="x-day215" linear="yes"/>
+<itemref idref="x-day216" linear="yes"/>
+<itemref idref="x-day217" linear="yes"/>
+<itemref idref="x-day218" linear="yes"/>
+<itemref idref="x-day219" linear="yes"/>
+<itemref idref="x-day220" linear="yes"/>
+<itemref idref="x-day221" linear="yes"/>
+<itemref idref="x-day222" linear="yes"/>
+<itemref idref="x-day223" linear="yes"/>
+<itemref idref="x-day224" linear="yes"/>
+<itemref idref="x-day225" linear="yes"/>
+<itemref idref="x-day226" linear="yes"/>
+<itemref idref="x-day227" linear="yes"/>
+<itemref idref="x-day228" linear="yes"/>
+<itemref idref="x-day229" linear="yes"/>
+<itemref idref="x-day230" linear="yes"/>
+<itemref idref="x-day231" linear="yes"/>
+<itemref idref="x-day232" linear="yes"/>
+<itemref idref="x-day233" linear="yes"/>
+<itemref idref="x-day234" linear="yes"/>
+<itemref idref="x-day235" linear="yes"/>
+<itemref idref="x-day236" linear="yes"/>
+<itemref idref="x-day237" linear="yes"/>
+<itemref idref="x-day238" linear="yes"/>
+<itemref idref="x-day239" linear="yes"/>
+<itemref idref="x-day240" linear="yes"/>
+<itemref idref="x-day241" linear="yes"/>
+<itemref idref="x-day242" linear="yes"/>
+<itemref idref="x-day243" linear="yes"/>
+<itemref idref="x-day244" linear="yes"/>
+<itemref idref="x-day245" linear="yes"/>
+<itemref idref="x-day246" linear="yes"/>
+<itemref idref="x-day247" linear="yes"/>
+<itemref idref="x-day248" linear="yes"/>
+<itemref idref="x-day249" linear="yes"/>
+<itemref idref="x-day250" linear="yes"/>
+<itemref idref="x-day251" linear="yes"/>
+<itemref idref="x-day252" linear="yes"/>
+<itemref idref="x-day253" linear="yes"/>
+<itemref idref="x-day254" linear="yes"/>
+<itemref idref="x-day255" linear="yes"/>
+<itemref idref="x-day256" linear="yes"/>
+<itemref idref="x-day257" linear="yes"/>
+<itemref idref="x-day258" linear="yes"/>
+<itemref idref="x-day259" linear="yes"/>
+<itemref idref="x-day260" linear="yes"/>
+<itemref idref="x-day261" linear="yes"/>
+<itemref idref="x-day262" linear="yes"/>
+<itemref idref="x-day263" linear="yes"/>
+<itemref idref="x-day264" linear="yes"/>
+<itemref idref="x-day265" linear="yes"/>
+<itemref idref="x-day266" linear="yes"/>
+<itemref idref="x-day267" linear="yes"/>
+<itemref idref="x-day268" linear="yes"/>
+<itemref idref="x-day269" linear="yes"/>
+<itemref idref="x-day270" linear="yes"/>
+<itemref idref="x-day271" linear="yes"/>
+<itemref idref="x-day272" linear="yes"/>
+<itemref idref="x-day273" linear="yes"/>
+<itemref idref="x-day274" linear="yes"/>
+<itemref idref="x-day275" linear="yes"/>
+<itemref idref="x-day276" linear="yes"/>
+<itemref idref="x-day277" linear="yes"/>
+<itemref idref="x-day278" linear="yes"/>
+<itemref idref="x-day279" linear="yes"/>
+<itemref idref="x-day280" linear="yes"/>
+<itemref idref="x-day281" linear="yes"/>
+<itemref idref="x-day282" linear="yes"/>
+<itemref idref="x-day283" linear="yes"/>
+<itemref idref="x-day284" linear="yes"/>
+<itemref idref="x-day285" linear="yes"/>
+<itemref idref="x-day286" linear="yes"/>
+<itemref idref="x-day287" linear="yes"/>
+<itemref idref="x-day288" linear="yes"/>
+<itemref idref="x-day289" linear="yes"/>
+<itemref idref="x-day290" linear="yes"/>
+<itemref idref="x-day291" linear="yes"/>
+<itemref idref="x-day292" linear="yes"/>
+<itemref idref="x-day293" linear="yes"/>
+<itemref idref="x-day294" linear="yes"/>
+<itemref idref="x-day295" linear="yes"/>
+<itemref idref="x-day296" linear="yes"/>
+<itemref idref="x-day297" linear="yes"/>
+<itemref idref="x-day298" linear="yes"/>
+<itemref idref="x-day299" linear="yes"/>
+<itemref idref="x-day300" linear="yes"/>
+<itemref idref="x-day301" linear="yes"/>
+<itemref idref="x-day302" linear="yes"/>
+<itemref idref="x-day303" linear="yes"/>
+<itemref idref="x-day304" linear="yes"/>
+<itemref idref="x-day305" linear="yes"/>
+<itemref idref="x-day306" linear="yes"/>
+<itemref idref="x-day307" linear="yes"/>
+<itemref idref="x-day308" linear="yes"/>
+<itemref idref="x-day309" linear="yes"/>
+<itemref idref="x-day310" linear="yes"/>
+<itemref idref="x-day311" linear="yes"/>
+<itemref idref="x-day312" linear="yes"/>
+<itemref idref="x-day313" linear="yes"/>
+<itemref idref="x-day314" linear="yes"/>
+<itemref idref="x-day315" linear="yes"/>
+<itemref idref="x-day316" linear="yes"/>
+<itemref idref="x-day317" linear="yes"/>
+<itemref idref="x-day318" linear="yes"/>
+<itemref idref="x-day319" linear="yes"/>
+<itemref idref="x-day320" linear="yes"/>
+<itemref idref="x-day321" linear="yes"/>
+<itemref idref="x-day322" linear="yes"/>
+<itemref idref="x-day323" linear="yes"/>
+<itemref idref="x-day324" linear="yes"/>
+<itemref idref="x-day325" linear="yes"/>
+<itemref idref="x-day326" linear="yes"/>
+<itemref idref="x-day327" linear="yes"/>
+<itemref idref="x-day328" linear="yes"/>
+<itemref idref="x-day329" linear="yes"/>
+<itemref idref="x-day330" linear="yes"/>
+<itemref idref="x-day331" linear="yes"/>
+<itemref idref="x-day332" linear="yes"/>
+<itemref idref="x-day333" linear="yes"/>
+<itemref idref="x-day334" linear="yes"/>
+<itemref idref="x-day335" linear="yes"/>
+<itemref idref="x-day336" linear="yes"/>
+<itemref idref="x-day337" linear="yes"/>
+<itemref idref="x-day338" linear="yes"/>
+<itemref idref="x-day339" linear="yes"/>
+<itemref idref="x-day340" linear="yes"/>
+<itemref idref="x-day341" linear="yes"/>
+<itemref idref="x-day342" linear="yes"/>
+<itemref idref="x-day343" linear="yes"/>
+<itemref idref="x-day344" linear="yes"/>
+<itemref idref="x-day345" linear="yes"/>
+<itemref idref="x-day346" linear="yes"/>
+<itemref idref="x-day347" linear="yes"/>
+<itemref idref="x-day348" linear="yes"/>
+<itemref idref="x-day349" linear="yes"/>
+<itemref idref="x-day350" linear="yes"/>
+<itemref idref="x-day351" linear="yes"/>
+<itemref idref="x-day352" linear="yes"/>
+<itemref idref="x-day353" linear="yes"/>
+<itemref idref="x-day354" linear="yes"/>
+<itemref idref="x-day355" linear="yes"/>
+<itemref idref="x-day356" linear="yes"/>
+<itemref idref="x-day357" linear="yes"/>
+<itemref idref="x-day358" linear="yes"/>
+<itemref idref="x-day359" linear="yes"/>
+<itemref idref="x-day360" linear="yes"/>
+<itemref idref="x-day361" linear="yes"/>
+<itemref idref="x-day362" linear="yes"/>
+<itemref idref="x-day363" linear="yes"/>
+<itemref idref="x-day364" linear="yes"/>
+<itemref idref="x-day365" linear="yes"/>
+<itemref idref="x-wherewego" linear="yes"/>
+<itemref idref="x-connect" linear="yes"/>
+<itemref idref="x-author" linear="yes"/>
+<itemref idref="x-alsoby" linear="yes"/>
+<itemref idref="x-review" linear="yes"/>
+<itemref idref="x-notes" linear="yes"/>
 </spine>
 <guide><reference type="cover" title="Cover" href="Text/cover.xhtml"/><reference type="toc" title="Contents" href="Text/toc.xhtml"/><reference type="text" title="Start Reading" href="Text/why.xhtml"/></guide>
 </package>

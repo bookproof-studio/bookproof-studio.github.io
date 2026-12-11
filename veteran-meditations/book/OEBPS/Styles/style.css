@@ -7,8 +7,8 @@
 @font-face { font-family: "Cinzel"; font-weight: bold; font-style: normal; src: url(../Fonts/Cinzel-SemiBold.ttf); }
 @font-face { font-family: "Montserrat"; font-weight: normal; font-style: normal; src: url(../Fonts/Montserrat-Regular.ttf); }
 
-body { font-family: "EB Garamond", Georgia, serif; margin: 0; padding: 0; line-height: 1.45; }
-p { margin: 0 0 0.85em 0; text-indent: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; adobe-hyphenate: auto; }
+body { font-family: "EB Garamond", Georgia, serif; margin: 0; padding: 0; line-height: 1.38; }
+p { margin: 0 0 0.55em 0; text-indent: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; adobe-hyphenate: auto; }
 a { text-decoration: none; }
 .center { text-align: center; text-indent: 0; }
 
@@ -45,16 +45,47 @@ ul.toc li { hyphens: none; -webkit-hyphens: none; margin: 0 0 0.4em 0; line-heig
 .tocoff { opacity: 0.5; }
 
 /* day opener */
-.dayhead { text-align: center; margin-top: 1.2em; page-break-inside: avoid; }
-p.daylabel { font-weight: bold; font-size: 1.05em; letter-spacing: 0.32em; text-transform: uppercase; text-align: center; margin: 0 0 0.35em 0; }
-.divider { text-align: center; margin: 0 0 0.9em 0; }
-.divider img { width: 58%; max-width: 15em; }
-h1.daytitle { font-family: "Playfair Display", serif; font-weight: bold; font-size: 1.5em; line-height: 1.25; text-align: center; margin: 0 0 1.4em 0; }
+.dayhead { text-align: center; margin-top: 0; page-break-inside: avoid; }
+p.daylabel { font-weight: bold; font-size: 1.05em; letter-spacing: 0.32em; text-transform: uppercase; text-align: center; margin: 0 0 0.2em 0; }
+.divider { text-align: center; margin: 0 0 0.45em 0; }
+.divider img { width: 44%; max-width: 11em; }
+h1.daytitle { font-family: "Playfair Display", serif; font-weight: bold; font-size: 1.38em; line-height: 1.2; text-align: center; margin: 0 0 0.75em 0; }
 
 /* affirmation */
-.affirmblock { page-break-inside: avoid; margin-top: 1.6em; }
-.diamonds { text-align: center; margin: 0 0 1em 0; }
+.affirmblock { page-break-inside: avoid; margin-top: 0.9em; }
+.diamonds { text-align: center; margin: 0 0 0.45em 0; }
 .diamonds img { width: 3.6em; }
-p.affirm { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.12em; line-height: 1.4; text-align: center; hyphens: none; -webkit-hyphens: none; margin: 0 0.5em 1em 0.5em; }
+p.affirm { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.06em; line-height: 1.35; text-align: center; hyphens: none; -webkit-hyphens: none; margin: 0 0.5em 0.4em 0.5em; }
 
 nav ol { list-style: none; }
+
+/* end-of-day links */
+p.daynav { text-align: center; font-size: 0.78em; letter-spacing: 0.12em; text-transform: uppercase; margin: 0.8em 0 0 0; }
+p.daynav .sep { margin: 0 0.4em; }
+
+/* YouTube spotlight */
+.spot { border-top: 1px solid #b8933f; border-bottom: 1px solid #b8933f; padding: 1em 0.5em 0.6em 0.5em; margin: 2em 0 1.5em 0; text-align: center; page-break-inside: avoid; }
+.spot p { text-align: center; hyphens: none; -webkit-hyphens: none; }
+p.spothead { font-family: "Cinzel", serif; font-weight: bold; font-size: 1.05em; letter-spacing: 0.06em; margin: 0 0 0.5em 0; }
+p.spottext { font-family: "Playfair Display", serif; font-style: italic; margin: 0 0 0.7em 0; line-height: 1.4; }
+p.spotlink { font-weight: bold; font-size: 1.05em; text-align: center; margin: 0 0 0.25em 0; }
+p.spotlink a { text-decoration: underline; }
+p.spoturl { font-size: 0.85em; margin: 0; }
+
+/* back matter */
+p.questions { text-align: left; line-height: 1.6; }
+p.lines { text-align: left; }
+p.connect { text-align: center; line-height: 1.8; margin: 1.2em 0; }
+.authorphoto { text-align: center; margin: 0 0 1.4em 0; page-break-inside: avoid; }
+.authorphoto img { width: 45%; max-width: 12em; }
+p.book { text-align: center; margin: 0 0 1.1em 0; line-height: 1.35; hyphens: none; -webkit-hyphens: none; }
+p.book a { font-size: 1.08em; }
+.bookdesc { font-size: 0.88em; }
+p.bookfoot { margin-top: 2em; }
+p.note { text-align: left; margin: 0 0 0.7em 0; font-size: 0.92em; line-height: 1.4; hyphens: none; -webkit-hyphens: none; }
+p.note a { font-weight: bold; margin-right: 0.2em; }
+
+/* slightly tighter spacing on longer days so they still fit one screen */
+body.compact p { margin-bottom: 0.32em; }
+body.compact h1.daytitle { margin-bottom: 0.5em; }
+body.compact .affirmblock { margin-top: 0.6em; }

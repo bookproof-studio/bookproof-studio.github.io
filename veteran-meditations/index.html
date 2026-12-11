@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Kindle eBook Sample · 365 Days of Veteran Meditations</title>
+<title>Kindle eBook Preview · 365 Days of Veteran Meditations</title>
 <style>
   :root { --navy:#0d1424; --gold:#c9a24a; --gold2:#e2c27a; }
   * { box-sizing: border-box; }
@@ -44,19 +44,20 @@
 </head>
 <body>
 <header>
-  <div class="k">Kindle eBook · Sample</div>
+  <div class="k">Kindle eBook · Final Preview</div>
   <h1>365 Days of Veteran Meditations</h1>
   <p>John H. Davis</p>
 </header>
 <div class="tabs">
   <button id="tRead" class="on">Read the eBook</button>
   <button id="tCover">Kindle Cover</button>
+  <button id="tSite">Book Website ✦</button>
 </div>
 <main>
   <div class="device" id="device">
     <div class="screen" id="screen">
       <div id="viewer"></div>
-      <div class="wm"><span>SAMPLE</span></div>
+      
     </div>
     <div class="bar">
       <button class="nav" id="prev" aria-label="Previous page">‹</button>
@@ -75,12 +76,12 @@
   </div>
   <div class="cover-wrap" id="coverwrap">
     <img src="book/OEBPS/Images/cover.jpg" alt="Kindle cover">
-    <div class="wm"><span>SAMPLE</span></div>
+    
     <p>Kindle cover · 1600 × 2560 px (Amazon's recommended size)</p>
   </div>
 </main>
 <div class="hint" id="hint">Tap the arrows or swipe to turn pages · change text size and White / Sepia / Dark mode below the screen</div>
-<footer>Sample includes the front pages and Days 1–7. Watermark appears only on this preview.</footer>
+<footer>Preview only · your final files are delivered with the order</footer>
 
 <script src="lib/jszip.min.js"></script>
 <script src="lib/epub.min.js"></script>
@@ -118,6 +119,20 @@
   tC.onclick=function(){ tC.classList.add("on"); tR.classList.remove("on"); document.getElementById("device").style.display="none"; document.getElementById("coverwrap").style.display="block"; document.getElementById("hint").style.display="none"; };
   window.addEventListener("resize", function(){ rendition.resize(); });
 })();
+</script>
+
+<div id="siteov" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(5,8,15,.92)">
+  <div style="position:absolute;inset:0;display:flex;justify-content:center">
+    <iframe id="siteframe" title="Book website sample" style="width:100%;max-width:1280px;height:100%;border:0;background:#fff"></iframe>
+  </div>
+  <div style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#c9a24a;color:#14120d;font:bold 12px Arial,sans-serif;letter-spacing:.08em;padding:6px 14px;border-radius:20px;z-index:102;white-space:nowrap">SAMPLE BOOK WEBSITE · OPTIONAL</div>
+  <button id="siteclose" aria-label="Close" style="position:fixed;top:10px;right:14px;z-index:102;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font:28px/44px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)">×</button>
+</div>
+<script>
+(function(){var ov=document.getElementById("siteov"),fr=document.getElementById("siteframe");
+document.getElementById("tSite").onclick=function(){if(!fr.src)fr.src="website/";ov.style.display="block";document.body.style.overflow="hidden";};
+document.getElementById("siteclose").onclick=function(){ov.style.display="none";document.body.style.overflow="";};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){ov.style.display="none";document.body.style.overflow="";}});})();
 </script>
 </body>
 </html>
