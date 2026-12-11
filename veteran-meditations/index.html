@@ -1,138 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>Kindle eBook Preview · 365 Days of Veteran Meditations</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>John H. Davis · 365 Days of Veteran Meditations</title>
 <style>
-  :root { --navy:#0d1424; --gold:#c9a24a; --gold2:#e2c27a; }
-  * { box-sizing: border-box; }
-  html, body { margin:0; padding:0; height:100%; }
-  body { background: radial-gradient(ellipse at 30% 20%, #1b2a4a 0%, var(--navy) 55%, #07090f 100%); color:#e9e4d8;
-         font-family: Georgia, "Times New Roman", serif; display:flex; flex-direction:column; min-height:100%; }
-  header { text-align:center; padding:14px 12px 6px; }
-  header .k { font: 600 11px/1.2 Arial, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); }
-  header h1 { font-weight:normal; font-size:clamp(18px,3.2vw,26px); letter-spacing:.06em; margin:6px 0 2px; color:#f3ead6; }
-  header p { margin:0; font-size:13px; color:#b9b3a6; }
-  .tabs { display:flex; justify-content:center; gap:8px; margin:10px 0 8px; }
-  .tabs button { background:transparent; color:#e9e4d8; border:1px solid #4b5568; border-radius:20px; padding:7px 16px; font:14px Arial, sans-serif; cursor:pointer; }
-  .tabs button.on { background:var(--gold); color:#14120d; border-color:var(--gold); font-weight:bold; }
-  main { flex:1; display:flex; justify-content:center; align-items:flex-start; padding:4px 10px 18px; }
-  .device { position:relative; width:min(96vw, 540px); height:min(calc(100vh - 210px), 860px); min-height:420px; background:#1d1f23; border-radius:26px; padding:20px 16px 16px;
-            box-shadow:0 18px 50px rgba(0,0,0,.55), inset 0 0 0 2px #34373d; }
-  .screen { position:relative; width:100%; height:calc(100% - 46px); border-radius:6px; overflow:hidden; background:#fff; transition:background .2s; }
-  .screen.sepia { background:#f6eedb; } .screen.dark { background:#111; }
-  #viewer { width:100%; height:100%; }
-  .wm { position:absolute; inset:0; pointer-events:none; display:flex; align-items:center; justify-content:center; z-index:5; overflow:hidden; }
-  .wm span { transform:rotate(-35deg); font:bold clamp(56px,16vw,96px) Arial, sans-serif; letter-spacing:.12em; color:rgba(150,150,150,.20); white-space:nowrap; }
-  .bar { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:10px; }
-  .bar button, .bar select { background:#2c3036; color:#eee; border:1px solid #474b53; border-radius:10px; height:34px; min-width:38px; font:14px Arial, sans-serif; cursor:pointer; padding:0 10px; }
-  .bar select { max-width:44%; }
-  .bar .nav { font-size:20px; min-width:52px; }
-  .bar .grp { display:flex; gap:5px; }
-  .theme-w { background:#fff !important; color:#222 !important; } .theme-s { background:#f6eedb !important; color:#4a3b22 !important; } .theme-d { background:#000 !important; color:#ddd !important; }
-  .bar .sel { outline:2px solid var(--gold); }
-  .cover-wrap { display:none; position:relative; width:min(92vw, 430px); }
-  .cover-wrap img { width:100%; display:block; border-radius:4px; box-shadow:0 18px 50px rgba(0,0,0,.6); }
-  .cover-wrap .wm span { color:rgba(255,255,255,.22); }
-  .cover-wrap p { text-align:center; font-size:13px; color:#b9b3a6; margin:10px 0 0; }
-  .hint { text-align:center; font:12px Arial, sans-serif; color:#8f96a3; padding:0 10px 14px; }
-  footer { text-align:center; font:11px Arial, sans-serif; color:#6f7584; padding-bottom:12px; }
-  @media (max-width:520px){ .device{ border-radius:18px; padding:12px 8px 10px; height:calc(100vh - 190px);} header h1{font-size:18px} }
-</style>
-</head>
-<body>
-<header>
-  <div class="k">Kindle eBook · Final Preview</div>
-  <h1>365 Days of Veteran Meditations</h1>
-  <p>John H. Davis</p>
-</header>
-<div class="tabs">
-  <button id="tRead" class="on">Read the eBook</button>
-  <button id="tCover">Kindle Cover</button>
-  <button id="tSite">Book Website ✦</button>
-</div>
-<main>
-  <div class="device" id="device">
-    <div class="screen" id="screen">
-      <div id="viewer"></div>
-      
-    </div>
-    <div class="bar">
-      <button class="nav" id="prev" aria-label="Previous page">‹</button>
-      <select id="toc" aria-label="Contents"><option>Contents</option></select>
-      <div class="grp">
-        <button id="fminus" aria-label="Smaller text">A−</button>
-        <button id="fplus" aria-label="Larger text">A+</button>
-      </div>
-      <div class="grp">
-        <button class="theme-w sel" data-t="light" aria-label="White">●</button>
-        <button class="theme-s" data-t="sepia" aria-label="Sepia">●</button>
-        <button class="theme-d" data-t="dark" aria-label="Dark">●</button>
-      </div>
-      <button class="nav" id="next" aria-label="Next page">›</button>
-    </div>
-  </div>
-  <div class="cover-wrap" id="coverwrap">
-    <img src="book/OEBPS/Images/cover.jpg" alt="Kindle cover">
-    
-    <p>Kindle cover · 1600 × 2560 px (Amazon's recommended size)</p>
-  </div>
-</main>
-<div class="hint" id="hint">Tap the arrows or swipe to turn pages · change text size and White / Sepia / Dark mode below the screen</div>
-<footer>Preview only · your final files are delivered with the order</footer>
+@font-face{font-family:"EBG";src:url(assets/EBGaramond-Regular.ttf)}
+@font-face{font-family:"EBG";font-style:italic;src:url(assets/EBGaramond-Italic.ttf)}
+@font-face{font-family:"EBG";font-weight:bold;src:url(assets/EBGaramond-Bold.ttf)}
+@font-face{font-family:"PF";font-weight:bold;src:url(assets/PlayfairDisplay-Bold.ttf)}
+@font-face{font-family:"PF";font-style:italic;src:url(assets/PlayfairDisplay-Italic.ttf)}
+@font-face{font-family:"CZ";src:url(assets/Cinzel-Regular.ttf)}
+@font-face{font-family:"CZ";font-weight:bold;src:url(assets/Cinzel-SemiBold.ttf)}
+@font-face{font-family:"MS";src:url(assets/Montserrat-Regular.ttf)}
+:root{--navy:#0b1426;--navy2:#13213d;--gold:#c9a24a;--gold2:#e4c77f;--ink:#1d1d1f;--paper:#f7f3ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"EBG",Georgia,serif;color:var(--ink);background:var(--paper);font-size:19px;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,20,38,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(201,162,74,.25)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:"CZ";color:#f3ead6;letter-spacing:.12em;font-size:17px;text-decoration:none}
+.logo b{color:var(--gold)}
+.nl{display:flex;gap:22px;font:13px "MS",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.nl a{color:#d9d2c2;text-decoration:none}.nl a:hover{color:var(--gold2)}
+@media(max-width:760px){.nl{display:none}}
+.hero{background:radial-gradient(ellipse at 70% 30%,#1f3157 0%,var(--navy) 60%,#05080f 100%);color:#f1ebdd;padding:70px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}}
+.kick{font:12px "MS",Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:"CZ";font-weight:normal;font-size:clamp(36px,5.2vw,64px);line-height:1.05;margin:14px 0 10px;letter-spacing:.02em}
+.hero h1 span{display:block;font-size:.55em;color:#d8cfbd}
+.sub{font-family:"PF";font-style:italic;font-size:22px;color:#e6dcc4;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.btns{justify-content:center}}
+.btn{display:inline-block;padding:14px 24px;border-radius:40px;font:600 14px "MS",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:.2s}
+.btn.gold{background:var(--gold);color:#16120a}.btn.gold:hover{background:var(--gold2)}
+.btn.line{border:1px solid rgba(228,199,127,.7);color:#f1ebdd}.btn.line:hover{background:rgba(201,162,74,.15)}
+.book3d{perspective:1400px;display:flex;justify-content:center}
+.book3d .b{position:relative;width:min(310px,70vw);aspect-ratio:1600/2560;transform:rotateY(-24deg) rotateX(4deg);transform-style:preserve-3d;transition:transform .6s;box-shadow:30px 30px 60px rgba(0,0,0,.55)}
+.book3d .b:hover{transform:rotateY(-8deg)}
+.book3d img{width:100%;height:100%;display:block;border-radius:2px 4px 4px 2px}
+.book3d .b:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent 6%,transparent 94%,rgba(0,0,0,.25));border-radius:2px 4px 4px 2px}
+.divid{display:block;margin:0 auto 18px;width:220px}
+section{padding:80px 0}
+.sec-h{text-align:center;margin-bottom:40px}
+.sec-h h2{font-family:"PF";font-weight:bold;font-size:clamp(28px,3.6vw,40px);margin:0 0 8px;line-height:1.2}
+.sec-h p{margin:0 auto;max-width:640px;color:#55524b}
+.quote{font-family:"PF";font-style:italic;font-size:clamp(22px,2.6vw,30px);text-align:center;max-width:820px;margin:0 auto;line-height:1.45}
+.quote small{display:block;margin-top:16px;font:13px "MS",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a6d2b;font-style:normal}
+.why .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+@media(max-width:760px){.why .cols{grid-template-columns:1fr}}
+.today{background:var(--navy);color:#f1ebdd}
+.today .card{max-width:760px;margin:0 auto;text-align:center;border:1px solid rgba(201,162,74,.45);border-radius:6px;padding:46px 30px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))}
+.today .dl{font:bold 15px "EBG";letter-spacing:.35em;color:#e9e1cf}
+.today h3{font-family:"PF";font-size:clamp(26px,3vw,36px);margin:6px 0 18px}
+.today .aff{font-family:"PF";font-style:italic;font-size:22px;color:var(--gold2);margin:0 0 26px}
+.today .ctl{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.today button{background:transparent;color:#f1ebdd;border:1px solid rgba(228,199,127,.6);border-radius:30px;padding:10px 18px;font:13px "MS",Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
+.today button:hover{background:rgba(201,162,74,.18)}
+.today .hint{font:12px "MS",Arial,sans-serif;color:#9ea6b6;margin-top:16px}
+.doms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.doms{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.doms{grid-template-columns:1fr}}
+.dom{background:#fff;border:1px solid #e6dcc4;border-radius:6px;padding:28px 26px;transition:.2s}
+.dom:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,20,38,.1);border-color:var(--gold)}
+.dnum{font-family:"CZ";color:var(--gold);font-size:14px;letter-spacing:.2em}
+.dom h3{font-family:"CZ";font-weight:bold;font-size:20px;margin:8px 0 10px;letter-spacing:.02em}
+.dom p{margin:0;font-size:17px;color:#47443e}
+.yt{background:linear-gradient(135deg,#0b1426,#1c2c4f);color:#f1ebdd;text-align:center}
+.yt .play{width:76px;height:76px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
+.yt .play:after{content:"";border-left:22px solid var(--gold);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.yt h2{font-family:"CZ";font-weight:bold;font-size:clamp(26px,3.4vw,38px);margin:0 0 10px;letter-spacing:.04em}
+.yt p{max-width:620px;margin:0 auto 26px;color:#d6cfbf}
+.author .wrap{display:grid;grid-template-columns:320px 1fr;gap:50px;align-items:center}
+@media(max-width:820px){.author .wrap{grid-template-columns:1fr;text-align:center}}
+.author img{width:100%;max-width:320px;border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.2);display:block;margin:0 auto}
+.author h2{font-family:"PF";font-size:38px;margin:0 0 6px}
+.author .role{font:12px "MS",Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#8a6d2b;margin-bottom:18px}
+.books{background:#efe8d8}
+.bks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.bks{grid-template-columns:1fr 1fr}}@media(max-width:520px){.bks{grid-template-columns:1fr}}
+.bk{background:var(--paper);border-left:3px solid var(--gold);padding:20px 22px;border-radius:4px}
+.bkt{font-family:"PF";font-weight:bold;font-size:19px;line-height:1.25}
+.bkd{font-size:16px;color:#5a564d;margin-top:4px}
+.connect{text-align:center}
+.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
+.soc a{border:1px solid #cdbd95;border-radius:40px;padding:12px 20px;text-decoration:none;font:14px "MS",Arial,sans-serif;letter-spacing:.05em;background:#fff}
+.soc a:hover{border-color:var(--gold);background:#fbf6ea}
+.soc a.main{background:var(--navy);color:#f1ebdd;border-color:var(--navy)}
+.crisis{background:#fff;border:1px solid #e6dcc4;border-radius:6px;max-width:760px;margin:40px auto 0;padding:18px 22px;font-size:16px;color:#47443e}
+.crisis b{color:var(--ink)}
+footer{background:#05080f;color:#8f96a3;text-align:center;padding:30px 20px;font:13px "MS",Arial,sans-serif;letter-spacing:.04em}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+</style></head><body>
+<nav><div class="wrap"><a class="logo" href="#top">JOHN <b>H.</b> DAVIS</a>
+<div class="nl"><a href="#book">The Book</a><a href="#today">Today's Meditation</a><a href="#domains">Six Domains</a><a href="#author">About</a><a href="#connect">Connect</a></div></div></nav>
+<header class="hero" id="top"><div class="wrap">
+<div>
+<div class="kick">A Daily Companion for Veterans</div>
+<h1><span>365 Days of</span>Veteran Meditations</h1>
+<p class="sub">Daily Lessons for Life After the Military</p>
+<div class="btns">
+<a class="btn gold" href="https://www.amazon.com/s?k=365+Days+of+Veteran+Meditations+John+H.+Davis" target="_blank" rel="noopener">Get the Book on Amazon</a>
+<a class="btn line" href="https://www.youtube.com/@VeteranAffirmations" target="_blank" rel="noopener">Free Daily Affirmations</a>
+</div></div>
+<div class="book3d"><div class="b"><img src="assets/cover.jpg" alt="365 Days of Veteran Meditations cover"></div></div>
+</div></header>
 
-<script src="lib/jszip.min.js"></script>
-<script src="lib/epub.min.js"></script>
-<script>
-(function(){
-  var book = ePub("book/");
-  var rendition = book.renderTo("viewer", { width:"100%", height:"100%", flow:"paginated", spread:"none", allowScriptedContent:false });
-  var base = { "body": { "padding": "18px 20px !important" }, "a": { "color": "inherit !important" } };
-  rendition.themes.register("light", Object.assign({}, base, { "body": { "background":"#fff", "color":"#1b1b1b", "padding":"18px 20px !important" } }));
-  rendition.themes.register("sepia", Object.assign({}, base, { "body": { "background":"#f6eedb", "color":"#3d3020", "padding":"18px 20px !important" } }));
-  rendition.themes.register("dark",  Object.assign({}, base, { "body": { "background":"#111", "color":"#e2ded5", "padding":"18px 20px !important" } }));
-  rendition.themes.select("light");
-  var size = 100;
-  rendition.display();
-  book.loaded.navigation.then(function(nav){
-    var sel = document.getElementById("toc");
-    function add(items, depth){ items.forEach(function(it){ var o=document.createElement("option"); o.value=it.href; o.textContent=(depth?"   ":"")+it.label.trim(); sel.appendChild(o); if(it.subitems&&it.subitems.length) add(it.subitems, depth+1); }); }
-    add(nav.toc, 0);
-    sel.onchange = function(){ if(sel.value && sel.value!=="Contents") rendition.display(sel.value); sel.selectedIndex=0; };
-  });
-  document.getElementById("prev").onclick = function(){ rendition.prev(); };
-  document.getElementById("next").onclick = function(){ rendition.next(); };
-  document.getElementById("fplus").onclick = function(){ size=Math.min(150,size+10); rendition.themes.fontSize(size+"%"); };
-  document.getElementById("fminus").onclick = function(){ size=Math.max(80,size-10); rendition.themes.fontSize(size+"%"); };
-  document.querySelectorAll("[data-t]").forEach(function(b){ b.onclick=function(){
-    document.querySelectorAll("[data-t]").forEach(function(x){x.classList.remove("sel")}); b.classList.add("sel");
-    rendition.themes.select(b.dataset.t); var s=document.getElementById("screen"); s.className="screen "+(b.dataset.t==="light"?"":b.dataset.t); }; });
-  document.addEventListener("keyup", function(e){ if(e.key==="ArrowLeft") rendition.prev(); if(e.key==="ArrowRight") rendition.next(); });
-  rendition.on("keyup", function(e){ if(e.key==="ArrowLeft") rendition.prev(); if(e.key==="ArrowRight") rendition.next(); });
-  var sx=null;
-  rendition.on("touchstart", function(e){ sx=e.changedTouches[0].screenX; });
-  rendition.on("touchend", function(e){ if(sx===null) return; var dx=e.changedTouches[0].screenX-sx; if(Math.abs(dx)>40){ dx<0?rendition.next():rendition.prev(); } sx=null; });
-  var tR=document.getElementById("tRead"), tC=document.getElementById("tCover");
-  tR.onclick=function(){ tR.classList.add("on"); tC.classList.remove("on"); document.getElementById("device").style.display=""; document.getElementById("coverwrap").style.display="none"; document.getElementById("hint").style.display=""; };
-  tC.onclick=function(){ tC.classList.add("on"); tR.classList.remove("on"); document.getElementById("device").style.display="none"; document.getElementById("coverwrap").style.display="block"; document.getElementById("hint").style.display="none"; };
-  window.addEventListener("resize", function(){ rendition.resize(); });
-})();
-</script>
+<section class="why" id="book"><div class="wrap reveal">
+<img class="divid" src="assets/divider.png" alt="">
+<p class="quote">“This book is simple. Something that Veterans can pick up every day and use to make life a little better. Not problem-free or perfect, just better.”<small>John H. Davis</small></p>
+<div class="cols">
+<p>In the military, we knew what success looked like. After service, that changes. Winning might mean defeating PTSD, finding financial success, having happy families, building community, sleeping better, finding purpose or gaining peace.</p>
+<p>There are 365 meditations ahead. Read them in the morning or the evening, highlight things, write in the margins, read them out loud or do whatever works best for you. Each daily meditation ends with an affirmation, because the goal isn’t just to read something meaningful. It’s to live meaningfully.</p>
+</div></div></section>
 
-<div id="siteov" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(5,8,15,.92)">
-  <div style="position:absolute;inset:0;display:flex;justify-content:center">
-    <iframe id="siteframe" title="Book website sample" style="width:100%;max-width:1280px;height:100%;border:0;background:#fff"></iframe>
-  </div>
-  <div style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#c9a24a;color:#14120d;font:bold 12px Arial,sans-serif;letter-spacing:.08em;padding:6px 14px;border-radius:20px;z-index:102;white-space:nowrap">SAMPLE BOOK WEBSITE · OPTIONAL</div>
-  <button id="siteclose" aria-label="Close" style="position:fixed;top:10px;right:14px;z-index:102;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font:28px/44px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)">×</button>
+<section class="today" id="today"><div class="wrap reveal">
+<div class="card">
+<div class="kick" style="margin-bottom:18px">Today’s Meditation</div>
+<div class="dl" id="tl">DAY 001</div>
+<h3 id="tt">Be A Dysfunctional Veteran</h3>
+<p class="aff" id="ta">I don’t need to apologize for who I am.</p>
+<div class="ctl"><button id="pv">‹ Previous day</button><button id="td">Today</button><button id="nx">Next day ›</button></div>
+<div class="hint">Every day of the year has its own meditation in the book. Here’s the title and affirmation for today’s date.</div>
+</div></div></section>
+
+<section id="domains"><div class="wrap">
+<div class="sec-h reveal"><h2>The Six Domains</h2><p>The meditations move through six areas of a Veteran’s life. They aren’t separate parts of our lives. They’re interconnected.</p></div>
+<div class="doms reveal"><div class="dom"><div class="dnum">01</div><h3>Veteran Growth</h3><p>The military pushed us forward. There was always another rank, school, qualification and responsibility.</p></div><div class="dom"><div class="dnum">02</div><h3>Veteran Wellness</h3><p>Military service conditioned our minds and bodies to perform in stressful situations. We were institutionalized by military life, trained to endure and survive.</p></div><div class="dom"><div class="dnum">03</div><h3>Family and Community</h3><p>Veterans are expected to operate in civilian life as individuals. We’re told to be self-reliant.</p></div><div class="dom"><div class="dnum">04</div><h3>Faith and Spirituality</h3><p>Service exposes us to the extremes of the human experience: life and death, courage and fear, and sacrifice and selfishness. We witness terrible destruction and real acts of love.</p></div><div class="dom"><div class="dnum">05</div><h3>Veteran Relationships</h3><p>The military teaches us to relate through function. Who we are is defined by what we do.</p></div><div class="dom"><div class="dnum">06</div><h3>Service and Purpose</h3><p>Our lives were once connected to something larger than ourselves. Then civilian life can leave us feeling like we’re standing still after years of running.</p></div></div>
+</div></section>
+
+<section class="yt"><div class="wrap reveal">
+<div class="play"></div>
+<h2>Veteran Affirmations</h2>
+<p>Hear more affirmations and meditations from John on YouTube, made to go with this book.</p>
+<a class="btn gold" href="https://www.youtube.com/@VeteranAffirmations" target="_blank" rel="noopener">Watch on YouTube</a>
+</div></section>
+
+<section class="author" id="author"><div class="wrap reveal">
+<img src="assets/author.jpg" alt="John H. Davis">
+<div><div class="kick" style="color:#8a6d2b">About the Author</div><h2>John H. Davis</h2><div class="role">Army Veteran · Author · Veteran Advocate</div>
+<p>John grew up in Iowa and joined the Army after failing out of community college. He served as an infantry squad leader in the 101st Airborne Division and is a Harvard graduate.</p>
+<p>John began his Veteran advocacy work by speaking to Congress and writing legislation as a legislative fellow for the VFW and Student Veterans of America. He is a cofounder of Veterans in Paradise, an international group of Veterans helping Veterans create healthy lives abroad.</p>
+</div></div></section>
+
+<section class="books"><div class="wrap">
+<div class="sec-h reveal"><h2>More Books by John</h2><p>Written for Veterans, student Veterans and military families.</p></div>
+<div class="bks reveal"><div class="bk"><div class="bkt">365 Days of Veteran Affirmations</div><div class="bkd">A year of affirmations written for Veterans.</div></div><div class="bk"><div class="bkt">Combat To College</div><div class="bkd">John’s first book, written for student Veterans.</div></div><div class="bk"><div class="bkt">Veterans in Paradise</div><div class="bkd">The Veterans Guide To Moving Abroad.</div></div><div class="bk"><div class="bkt">Student Veteran Semester Planner</div><div class="bkd">Stay organized through every semester.</div></div><div class="bk"><div class="bkt">#FreedomChallenge</div><div class="bkd">A 90-day personal challenge, with former NFL player Pat Angerer.</div></div><div class="bk"><div class="bkt">Brave Little Hearts</div><div class="bkd">Affirmations, activities and puzzles for military kids.</div></div></div>
+<p style="text-align:center;margin-top:30px"><a class="btn gold" href="https://www.johnhdaviswriter.com" target="_blank" rel="noopener">See All Books</a></p>
+</div></section>
+
+<section class="connect" id="connect"><div class="wrap reveal">
+<div class="sec-h"><h2>Connect With John</h2><p>Reach out, share the book with a fellow Veteran and follow along.</p></div>
+<div class="soc">
+<a class="main" href="https://www.youtube.com/@VeteranAffirmations" target="_blank" rel="noopener">YouTube · Veteran Affirmations</a>
+<a href="https://www.youtube.com/@CombatVetAbroad" target="_blank" rel="noopener">YouTube · Combat Vet Abroad</a>
+<a href="https://www.instagram.com/john.h.davis.writer" target="_blank" rel="noopener">Instagram</a>
+<a href="https://www.tiktok.com/@combatvetabroad" target="_blank" rel="noopener">TikTok</a>
+<a href="https://www.johnhdaviswriter.com" target="_blank" rel="noopener">Website</a>
 </div>
+<div class="crisis"><b>Veterans Crisis Line:</b> if you or a fellow Veteran are in crisis, confidential support is available 24/7. Call 988 and press 1, text 838255 or visit <a href="https://www.VeteransCrisisLine.net" target="_blank" rel="noopener">VeteransCrisisLine.net</a>.</div>
+</div></section>
+<footer>© 2026 John H. Davis · 365 Days of Veteran Meditations</footer>
 <script>
-(function(){var ov=document.getElementById("siteov"),fr=document.getElementById("siteframe");
-document.getElementById("tSite").onclick=function(){if(!fr.src)fr.src="website/";ov.style.display="block";document.body.style.overflow="hidden";};
-document.getElementById("siteclose").onclick=function(){ov.style.display="none";document.body.style.overflow="";};
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){ov.style.display="none";document.body.style.overflow="";}});})();
-</script>
-</body>
-</html>
+var D=[["Be A Dysfunctional Veteran", "I don’t need to apologize for who I am."], ["Keep It Simple, Stupid (KISS)", "This is my year and if something doesn’t serve me – it’s gone."], ["Define Success For Yourself", "I define success on my own terms."], ["You Can’t Pour From An Empty Canteen", "I deserve the same support I give to others."], ["Let’s Find Our Rally Point", "I know where to go when life feels uncertain."], ["Avoid Toxic Veterans", "I choose who I stand next to now."], ["When It’s Time To Go – Go", "I trust myself to recognize and act when a chapter in my life ends."], ["There’s No Knight In Shining Armor", "I will stop waiting and start acting."], ["Honor Your Service", "I won’t minimize my service. I respect what I gave and what it cost."], ["Don’t Report To People Who Aren’t In Charge", "I live my life in a way that makes sense to me."], ["Bravo Six, Going Dark", "I can disconnect from the noise without disconnecting from life."], ["Your Family Doesn’t Need A Perfect You", "I’m enough when I show up with honesty, effort and presence."], ["You Deserve A Good Life", "I was meant to do more than just survive."], ["Give Yourself Time To Adjust", "I don’t need to have life figured out to make today count."], ["Keep A Short List Of What Matters", "I give what matters to me my best."], ["Courage Doesn’t Require Fearlessness", "I do not need to eliminate fear to take action."], ["The Military Is A Memory", "The military shaped me but it does not limit my future."], ["Not Every Thought Is An Order", "I will be mindful of how I speak to myself today."], ["Be Slow To Judge", "I pause and seek understanding before judgment."], ["Become A Keeper Of Names", "I will make someone feel seen today."], ["Relationships Come And Go", "I’ll value my relationships for what they are."], ["Worship Your Military Scars", "I wear my past with pride."], ["Keep The Banter", "When life gets heavy, I still make room for laughter."], ["Trust But Verify", "I allow my trust to be earned through actions, not promises."], ["Break The Chains", "My peace comes from within, not from what I own or achieve."], ["There Are Still Doors To Kick Down", "I open my eyes to the opportunities around me."], ["The Buck Stops Here", "My future is my responsibility."], ["You’re Alive – Celebrate", "I honor those no longer here by living my life to the fullest."], ["We Teach Others How To Treat Us", "I am worthy of respect from myself and from others."], ["Good Things Can Happen Today", "I greet today with possibility."], ["Carve Out Time For Reflection", "I give myself permission to step away from the world to think."], ["You’re More Than Your Service", "My service shaped me but it doesn’t define who or what I can be."], ["Don’t Win At All Costs", "I will pick and choose my battles now."], ["Don’t Fear Standing Out", "I deserve more than the background. Today I will be seen and heard."], ["Don’t Make Today Harder Than It Is", "I focus on what is real, present and within my control."], ["Start Today With An Open Heart", "I choose to meet this day with an open heart, peace and gratitude."], ["Create Your Own Sunshine", "I have the power to bring more happiness into my life, starting today."], ["You Can Forgive And Not Forget", "I release resentment without letting go of the lesson."], ["Don’t Feel Guilty For Being Comfortable", "I allow myself to enjoy comfort without guilt."], ["Go Full Auto", "When something matters to me, I have the courage to go all in."], ["Let Your Values Lead You", "My values guide me through my decisions and my life."], ["We Deserve To Be Heard", "My experience and my voice matter. I deserve to be heard."], ["Every Veteran Is Fighting Something", "I will go out of my way to show kindness to another Veteran today."], ["If You’re Angry Then You’re Suffering", "I will slow down, reflect and then react – or not react."], ["Be A Mentor And Have A Mentor", "I’m going to give and receive mentorship."], ["Walk A Little Slower", "I can slow down my mind and body. I will be present today."], ["Progress Doesn’t Get Medals", "Even when nobody notices my progress, I’ll keep moving forward."], ["Whole-Ass One Thing", "I will give my full attention to what matters most."], ["Find People Who Can Handle Your Weird", "I am worthy of genuine, uplifting and fun friendships."], ["Don’t Tell Yourself Stories", "I will respond to what is real, not the battles my mind invents."], ["Find A Place To Stand Down", "I make time for the place that brings me peace."], ["Break Free From Manipulation", "I am loyal but I will not let my loyalty be used against me."], ["Comms Check", "I will listen to understand, not to fix."], ["One Step At A Time", "I trust myself to keep marching toward my goals. Today I will take the next step."], ["Communication Leads To Community", "I will be strong enough to be vulnerable with those I love."], ["We’re Allowed To Change", "I will be the Veteran I choose to be today."], ["You’re Far From Ordinary", "I’m not ordinary and I don’t need to live an ordinary life."], ["Give Your Future Self A Fighting Chance", "I trust my vision that calls me toward a better future."], ["Die With Memories, Not Dreams", "Today I will do something my future self would thank me for."], ["Bury The Hatchet", "I release the need to fight battles that no longer serve me."], ["Use Money, Don’t Let It Use You", "I make financial decisions that build freedom, not status."], ["Appreciate What Didn’t Happen", "Surviving everything I’ve been through is a blessing."], ["Relationships Are Alive", "Today I will strengthen my relationships."], ["Loneliness Versus Solitude", "I can enjoy my own company without closing myself off to others."], ["We’re Not Finished Yet", "I still have a mission even if it looks different now. I am needed."], ["Lighten Up", "Not every situation is a battle. I can relax and enjoy the good moments."], ["Take A Stand For What Is Worthwhile", "On this day I will take a stand for what’s worthwhile to me."], ["Service Isn’t Work", "I will look to serve myself, those I love and my community in real ways."], ["Say Your Goodbyes", "I release what is no longer meant for me."], ["Don’t Judge Yourself", "I release the habit of judging myself."], ["What’s Calling To You?", "I have the courage to answer the call."], ["Don’t Hurry Up And Wait", "I have earned the freedom to live my life at my pace."], ["We Need R&R", "My energy is valuable. I will no longer run on empty."], ["Make Mistakes", "I release the need to be perfect."], ["Release The Pressure", "I perform best when I am calm, focused and present."], ["Stop Being Your Own Worst Enemy", "I will treat myself like someone worth protecting."], ["Reward Yourself", "I am worthy of good things, and I have to give them to myself."], ["Respect Your Own Timing", "My life doesn’t have to unfold according to anyone else’s timeline."], ["You’re Not Government Property Anymore", "I will make my mental, physical and spiritual health a high priority."], ["Listen To The Silence", "I create space for the silence and welcome the wisdom it brings."], ["Maximize Your Benefits", "I’ll use the benefits I’ve earned to improve my life."], ["Be Spontaneous", "Today I’ll take the chance."], ["Don’t Resent Your Service", "I can be grateful for what my service gave me without pretending like it didn’t cost me."], ["Don’t Be Afraid To Get Weird With It", "I’ll show the world who I am."], ["Sunshine Is Medicine", "Today I will step into the sunshine."], ["Study Your Triggers", "I don’t fear my emotions. I learn from them."], ["Be A Friendly Neighborhood Veteran", "My presence today will brighten someone’s day."], ["End Destructive Cycles", "Today I treat myself like a Veteran that’s worth saving."], ["Lay Down The Guilt", "I release guilt that doesn’t serve my healing."], ["Make Packing A Ritual", "I pack with purpose and leave behind what no longer serves me."], ["Make Compassion Part Of The Mission", "I will forgive two people today, myself and someone else."], ["Being A Veteran Is A Gift", "I am grateful for the benefits and challenges of military service."], ["Don’t Believe Every Thought", "I am an observer of my thoughts, not a prisoner of them."], ["Give The Gift Of Your Military Story", "I don’t need perfect words to tell my story. My lessons are valuable."], ["Sometimes Quitting Is The Mission", "I can walk away from the battles that aren’t worth winning."], ["Cut Civilians Some Slack…Occasionally", "I will try with civilians and sometimes that’s enough."], ["Go Someplace New", "Today I welcome new experiences, new people and new places."], ["Secure Your Gear", "I secure my gear by protecting myself and what I love."], ["Protect What Makes You Feel Alive", "I will make time for the things that make me feel alive."], ["Bridge The Divide", "I will set the example for my friends, family and country."], ["Do It For Them", "I will continue healing so the people I love can experience the best of me."], ["Stay Dangerous", "I will respect myself by staying ready, active and prepared."], ["Embrace The Unknown", "I am a warrior, an explorer, not a spectator in my life."], ["Nobody Wants A Drill Sergeant", "I can speak with love instead of giving orders."], ["Create Picture Perfect Moments", "I will enjoy the little moments of my life today."], ["You’re Free", "I honor my service by fully living the freedom I fought for."], ["Be A “Hell Yeah” Veteran", "I will say yes to life today."], ["Selfishness Isn’t A Sin", "I will say no to the things that don’t serve me or my goals today."], ["Don’t Forget Happiness", "I create happiness through my habits, attitude and choices."], ["Experiences Over Possessions", "My life is measured by experiences and freedom, not possessions."], ["Worship Nature", "I will let nature remind me to slow down, breathe and appreciate being alive."], ["Don’t Be Transactional", "I do not need to perform for the world."], ["See Veterans In Person", "I deserve authentic connections and people that understand me."], ["We Don’t Have To Peak In The Military", "The best version of me doesn’t have to be the one that wore the uniform."], ["Opposites Don’t Attract", "I will not be in relationships that feel like a battlefield."], ["Know What Drains You", "I protect my energy as one of my most valuable resources."], ["Don’t Be Afraid To Be Alone", "The more I value my peace, the less tolerance I have for bullshit."], ["You’re Not Under The Gun", "I give myself permission to accomplish my goals at a healthy pace."], ["Give Yourself Something To Look Forward To", "I don’t wait for life to happen to me, I create experiences."], ["Go To Church", "I will make room for reflection and the healing of my spirit."], ["You Were Never Meant To Stay The Same", "Life is calling me to become more. I will embrace the person I am becoming."], ["Veteran Healing Isn’t Linear", "A difficult day doesn’t erase my progress."], ["Don’t Grow Up", "I allow myself to loosen up, laugh again and live in the moment."], ["Stay In Touch", "I do not need to carry life alone. We heal better together."], ["We Are Allowed To Recover", "I give myself permission to recharge and recover without guilt."], ["Seek Mystery", "There is still mystery, beauty and adventure waiting for me."], ["Live Like It Matters", "I live with purpose because my life is worth fully experiencing."], ["Create More Good Days", "A good life is built one day at a time, and I can make today count."], ["The Adventure Isn’t Over", "The military was one adventure but not the last one in my life."], ["See Art In Everything", "I will slow down and open myself up to the beauty that surrounds me."], ["Don’t Hold Back", "I will give this life my very best."], ["We Aren’t Our Feelings", "No matter what feelings come and go, I remain worthy."], ["Find Neutral Ground", "Not every disagreement requires my energy."], ["Die With Zero", "I will not wait for someday."], ["Draw Your Line In The Sand", "I will remain flexible in my approach but a rock in my values."], ["If Not Now, When?", "I trust myself to begin, move forward and adjust course."], ["Our Presence Is The Gift", "I release distractions and pay attention to what truly matters."], ["Get Back To Trusting Yourself", "I trust myself and give myself permission to choose my path."], ["Give And Get Help", "I will remember that my life, like my service, is a team effort."], ["Let’s Make Something That Outlives Us", "I will leave people and places better than I found them."], ["You’re Never Too Far Gone", "I give myself permission to start over, change direction and be who I want to be."], ["Focus On The Right Ones", "I deserve relationships built on real loyalty and mutual support."], ["Love Again", "I refuse to let the past close my heart."], ["At Ease", "Not every problem is a battle that I need to fight."], ["Do Something Nice For A Vet Today", "I lift up my fellow Veterans."], ["Be Vulnerable With Yourself", "I do not need to hide or take cover from myself."], ["Feel Your Feelings", "My feelings are valid, but they do not control my actions."], ["If We Can’t Laugh, We’re Screwed", "I can take my life seriously without taking myself so seriously."], ["Win The Morning", "I don’t need a perfect day, but I will create a strong start."], ["Take Pride In The Little Victories", "Today, I take pride in the ordinary things in my life."], ["Imagine All The Possibilities", "I don’t need to place limitations on myself or my future."], ["Turn In The Gear", "I am free to leave behind the habits and identities that no longer belong in my life."], ["Create A Fresh Start", "I have started over before and I can do it again."], ["Finish Our Unfinished Business", "I will have the conversations and take the actions that bring me closure."], ["Go On A Pilgrimage", "I will search for meaning and a deeper understanding of who I am."], ["Be Ready", "I will stay ready, so I don’t need to get ready."], ["Don’t Be “Fine”", "Honesty is part of my healing."], ["Be Your Own Validator", "I do not need validation from others."], ["Honor Them By Living", "I will honor those we’ve lost by fully living the life I have."], ["Don’t Take Rejection Personally", "I don’t measure my worth by others’ acceptance or their rejection."], ["The Strength To Forgive", "I can remember the lessons without carrying the anger."], ["Work Smarter, Not Harder", "I give myself permission to step back and find a better way forward."], ["Stay Frosty", "I’ll pay attention to what my mind and body are telling me."], ["Growth Requires Honesty", "I will face reality to create a better future for myself."], ["Every Veteran Has Many Sides", "I am allowed to become someone new without abandoning who I was."], ["Stand Still And Reflect", "Being patient will show me the best path forward."], ["Protect The First Hour", "I begin my day with intention and not reaction."], ["Another Fine Military Decision", "I can laugh at my past mistakes and keep moving forward."], ["Spend Time With Older Veterans", "I honor older Veterans by listening to their stories."], ["Value Peace Where You Find It", "I don’t need to struggle to feel alive."], ["Accept The Warrior Within", "I will not fight against my nature, I accept the warrior within."], ["Relinquish Command", "I release the need to command every situation and solve every problem."], ["Be The Veteran You Are", "I embrace my freedom to be me."], ["Stop Making Everything An Operation", "Simplicity brings me peace, focus and freedom."], ["Study Great Veterans", "I remain a student of life. Today, I will learn something new."], ["Fun Is Allowed", "I deserve more than mere survival – I deserve laughter and happiness."], ["Not Every Victory Comes With A Parade", "My quiet victories deserve recognition."], ["Own Your Life", "I take ownership of my day, my week and my future."], ["Pick Your Battles", "I choose my battles with intention and use my energy for what matters."], ["You Don’t Need War To Be A Warrior", "I don’t require conflict to live with honor and courage."], ["Learn To Trust Peace", "I can remain strong and capable without living in a constant state of vigilance."], ["Stop Waiting For Orders", "My next chapter is mine."], ["Your Participation Matters", "I will take initiative and trust myself."], ["Be Hard To Kill And Easy To Love", "I am prepared for both life’s battles and life’s blessings."], ["Praise In Public, Correct In Private", "I use my words to encourage and uplift those around me."], ["Leave It Better Than You Found It", "My presence adds value to the world around me."], ["We Survived For A Reason", "My story is still unfolding, and I intend to make the next chapter count."], ["You Don’t Have To Carry It All", "I don’t have to solve every problem."], ["Stop Looking For The Fight", "I choose peace when peace is available."], ["Be The Veteran You Needed", "I use my experiences and knowledge to help other Veterans."], ["Someone Is Watching You", "I choose to be an example worth following."], ["Leave Room At Your Table", "I welcome people that inspire growth and opportunities."], ["Look Good, Feel Good", "I take pride in who I am and how I present myself."], ["Good Enough For Government Work", "I release the need to be perfect and focus on making progress."], ["Be Easy To Reach", "I make time for the people that matter to me."], ["Let People Love Us", "I deserve to be appreciated, valued and wanted."], ["The World Is Not Our Enemy", "I have earned my peace."], ["The Uniform Was Never The Full Story", "I am free to evolve. I don’t need to be who I was yesterday."], ["Pain Is Not Our Identity", "Pain is part of my story, but it will not be my identity."], ["Leave Wisdom Behind", "My experiences have value and I will leave behind more than memories."], ["Take Care Of Your Feet", "The small things I do for my health matter. I won’t skip self-care."], ["Health Is A Force Multiplier", "Today, I honor my body by making healthy decisions."], ["Stop Measuring Yourself Against Your Younger Self", "I release the need to compete with my past."], ["Live A Life That Makes Sense To You", "I’ll build a life that makes sense to me."], ["Your Mind Needs Maintenance Too", "I’ll keep my mind sharp and ready for the years ahead."], ["The Art Of Starting Over", "I’m not defined by where or who I have been. I can change direction."], ["Some Questions Don’t Have Answers", "I can’t rewrite the past, but I can focus on the next chapter."], ["You Don’t Always Need A Problem To Solve", "I don’t need a problem to solve before I’m allowed to enjoy my life."], ["Don’t Replay Old Conversations", "I close old chapters to make room for new ones."], ["Give Your Family The Best Of You", "The people I love deserve the best of me."], ["You’re Not Behind Schedule", "I trust and embrace my own timeline."], ["You’re Allowed To Outgrow People", "I’m ready to move on from what no longer serves my goals."], ["Stop Waiting For Life To Feel Normal", "I don’t need a normal life to build an extraordinary one."], ["Don’t Fight The Seasons", "I trust every season has its purpose even if I don’t understand it yet."], ["Take An Inventory", "I have the courage to honestly evaluate my life and make the necessary changes."], ["Observe Your Mind", "I observe my thoughts and refuse to let them control my life."], ["Get Your Mind In Shape", "My strongest weapon is my mind, and I choose to sharpen it today."], ["Don’t Let The World Distract You", "I create space for silence, reflection and thinking about my priorities."], ["You Have Nothing To Lose", "I trust myself to take risks and grow through my challenges."], ["Let People Be Wrong", "I know who I am and I don’t need to convince anyone else."], ["Application Of Aspirations", "I will turn something I’ve dreamed about into something I’m doing."], ["Consistency Is Clutch", "I will show up for my future self today."], ["Patience, Veteran Grasshopper", "I will keep doing my part."], ["Don’t Wait To Feel Ready", "I don’t need to know the entire route to take the next step."], ["Protect Your Inner Circle", "I will protect and cherish those closest to me."], ["Your Future Needs You More Than Your Past", "I will think more about tomorrow than yesterday."], ["Healing Doesn’t Always Look Like Therapy", "I give myself permission to heal my way."], ["We’ll Laugh Again", "I believe there is still laughter, happiness and love waiting for me."], ["Life Isn’t A To-Do List", "I choose to live my life, not manage it."], ["We’re More Than Our Wins And Losses", "My worth is not determined by my victories or my defeats."], ["Put Yourself In For An Award", "I honor my own progress and celebrate the victories nobody else sees."], ["Retire The Survival Mindset", "I will build a life that goes beyond mere survival."], ["Compare And Despair", "I release the need to compare my journey to anyone else’s."], ["You Are More Than Just Useful", "I don’t have to be needed to be worthy of love."], ["Become The Elder", "I embrace my role as a mentor and freely share what I’ve learned."], ["Healing Isn’t Linear", "A difficult day does not erase my progress."], ["Life Is A Collection Of Days", "I will create a meaningful life by creating meaningful days."], ["A Beautiful Life Is Built", "I build my life one intentional choice at a time."], ["Say Yes More Often", "I welcome adventure and connections into my life."], ["Adventure Is Medicine", "My life is meant to be experienced, not just managed."], ["The Three Gates", "Today, I will think, speak and act with intention."], ["Put Some Blank Space On Your Calendar", "My free time doesn’t always need to be productive."], ["Press Pause", "I give myself permission to pause."], ["Own Your Own Perimeter", "I am the guardian of my mind, and I protect my peace every day."], ["Get Off The X", "I will not remain stuck in places I know aren’t good for me."], ["Take A Look Inside", "Being still helps me know myself."], ["See The Good In Yourself", "I recognize the good in myself that no mirror can show me."], ["Look Ahead But Not Too Far Ahead", "I give my full attention to what’s in front of me."], ["Pain That Heals", "I will learn from what my pain is trying to teach me."], ["We’re Worthy", "I choose self-encouragement over self-criticism."], ["Happiness Grenades", "I’ll leave someone feeling better because our paths crossed today."], ["Don’t Drift", "I take intentional steps to move toward the life I want."], ["Zero Regrets", "When my final day comes, I will know I lived and didn’t just survive."], ["The Real Work", "I will not be too busy for myself."], ["Bring Better Energy Into The World", "My presence uplifts others. I will lead my life with my values."], ["Words Become Bullets", "Today, I choose my words with wisdom."], ["Don’t Debate To Conquer", "I will have the right conversations with the right people."], ["Be Your Own Friend", "I am becoming someone I respect and want to be around."], ["Recover Your Mind Like You Would Your Body", "I will give my mind the same time and care I give to my body to recover."], ["Yesterday’s War Is Over", "I release my past with gratitude and refuse to fight yesterday’s battles."], ["Let The Dust Settle", "I will let the dust settle and walk forward with confidence."], ["The Journey For Balance", "I don’t have to sacrifice one part of my life to succeed in another."], ["Mornings Are Sacred", "I begin my day with purpose. My morning habits strengthen me."], ["The Inner Battlefield", "I won’t fight battles that don’t exist."], ["Love After War", "I don’t have to wear armor around those I love."], ["You’re More Than What Happened To You", "I am much more than my struggles."], ["Spend Your Freedom", "I will respect my responsibilities without surrendering my life to them."], ["Make Your Life Bigger Than Your Problems", "Today I’ll add something good to my life."], ["Don’t Waste Your Scars", "What I know today will help another Veteran tomorrow."], ["Make Peace With Ordinary", "I give myself permission to enjoy every ordinary day."], ["Stop Volunteering For Misery", "I don’t have to suffer simply because I know how."], ["Be Allergic To Toxicity", "I will protect my peace by choosing people and environments that bring out the best in me."], ["You Can Miss It Without Wanting It Back", "I can honor where I’ve been without needing to return."], ["Don’t Stop, Keep Going", "I refuse to give up on the person I’m becoming."], ["Break Contact", "I know when to stand my ground and when to break contact."], ["Be Someone’s First Call", "I will be someone other Veterans can depend on."], ["Let’s Keep Earning Our Own Respect", "I live by my standards even when nobody is watching."], ["Get A Good Night’s Sleep", "Tonight, I give myself permission to end the day and rest."], ["Go For A Walk", "I’ll keep moving forward, one healthy step at a time."], ["Take The Long Way Home", "Today I choose my own route and will move at my own pace."], ["Start Something New", "Every new thing I learn expands my life."], ["Make Someone’s Life Better", "Wherever I go today, I will contribute to the people around me."], ["Create Room In Your Mind", "I release worries that no longer deserve my attention."], ["Add A Little Leisure", "I make room for simply enjoying life."], ["Change What’s Not Working", "I am not meant to stagnate, I will keep growing."], ["Who Matters Most", "Today I’ll let them know why I do what I do. It’s for them."], ["The Freedom Of No", "My life belongs to me."], ["Let Others Be Free", "I’ll give others the freedom to make their own mistakes."], ["Become Someone You Respect", "I will make choices today that allow me to look into the mirror with pride."], ["Don’t Let The World Make You Hard", "I will make someone else’s road a little smoother today."], ["Shift Your Mood", "I deserve the same encouragement I give to others."], ["The Way Of The Warrior", "I choose what is right over what is easy."], ["Get Ahead Of The Problem", "I will take the first step today."], ["Let Nature Remind You How To Live", "I allow nature to quiet my mind."], ["Remember The Good Ol’ Days", "I will reach out and reconnect."], ["Avoid The Haters", "I can walk away from negativity without guilt."], ["Police Your Brass", "I have the courage to clean up what I’ve left behind."], ["Maintain Situational Awareness", "I pay attention to what’s happening in me, not just around me."], ["Battle Rhythm", "My habits today are building the life I’ll live tomorrow."], ["Return To The Present", "I will show up for myself today, gratefully and with purpose."], ["Don’t Fight The Weather", "I accept what I cannot change and save my strength for what I can."], ["Change Of Mission", "I have the courage to change my direction."], ["Pay Attention To What You’re Building", "My choices today will reflect the life I want to build."], ["Be The Veteran Other Veterans Can Come To", "I am the type of Veteran other Veterans can trust."], ["Learn To Receive", "I don’t always have to carry the load alone."], ["Collect Stories, Not Just Years", "I will measure my years by the memories I make, not the time that passes."], ["Build Your Own Traditions", "I create my traditions around what matters to me."], ["Find Your Campfire", "I deserve a place where I belong."], ["Your Bank Account Isn’t Your Rank", "I don’t need to spend money to prove my success."], ["Shrink The Battlefield", "I can make progress even when life feels overwhelming."], ["Make Your Home A Place Of Peace", "I am intentional about what and who I allow into my space."], ["Make Friends Outside The Wire", "I build connections outside the Veteran community."], ["Use Your Benefits Without Apology", "I won’t feel guilty for using my benefits, I’ve earned them."], ["America Is Yours To Explore", "I’ll look beyond the headlines at the country I fought for."], ["Our Next Chapter Needs New Characters", "I’m open to meeting new people who bring new energy into my life."], ["Let Yourself Want More", "I’m grateful for my life and I still want more from it."], ["Stop Keeping Score", "I don’t need to keep a record of every wrong done to me."], ["We Still Have Some First Times Left", "I remain open to new places and possibilities."], ["Become Someone You’d Want To Know", "I will bring positive energy into the lives of the people around me."], ["Celebrate Other Veterans’ Wins", "I’ll celebrate and support my fellow Veterans."], ["Leave Some Things Unfinished", "I can move forward without having every answer."], ["Endex", "I’ll call endex on the battles that no longer deserve my energy."], ["Become Easy To Root For", "I will become someone who others are proud to know."], ["Don’t Save Everything For Later", "I don’t need a special occasion to make today meaningful."], ["Make Peace With Being Misunderstood", "I don’t need others to understand me to understand myself."], ["Keep A Little Fire In You", "I give my energy to goals worthy of my fire."], ["Spend Time With Younger Veterans", "I invest in younger Veterans without needing recognition for it."], ["Have A Third Space", "I contribute to the communities I want to belong to."], ["Keep Your Word To Yourself", "I’ll make a promise to myself today and hold myself to it."], ["Make The Introduction", "I’ll connect the people I care about to the people and resources they need."], ["Don’t Make Everything A Test", "I will let the small things remain small."], ["Work On Your Social Muscles", "I make room in my life for new connections."], ["Keep A Thing Or Two Analog", "I create memories I can hold onto."], ["Give Your Old Self A Proper Burial", "I can honor who I was without remaining who I used to be."], ["Collect Good People", "I am building a life surrounded by people worth knowing."], ["Become Better At Goodbyes", "I will have the courage to express my gratitude."], ["Become A Good Ancestor", "I am part of a legacy greater than myself and I will leave it better than I found it."], ["Know Who Gets A Vote", "I won’t allow someone else to determine my direction."], ["Say It While You Can", "I leave the people I love with kindness whenever I can."], ["Leave Every Room Better", "I bring value wherever I go."], ["Give Today A Mission", "Today, I choose my own mission and give my time to what matters to me."], ["Don’t Waste A Good Mood", "When happiness finds me, I’ll let myself enjoy it."], ["Get One Thing Out Of Your Rucksack", "Today, I will put down one burden I no longer need to carry."], ["Go To Bed Proud Of Something", "I recognize my quiet victories."], ["Don’t Turn Hobbies Into Missions", "I can enjoy things and not excel at them."], ["Borrow Wisdom", "I don’t have to learn every lesson the hard way."], ["Decide What Enough Looks Like", "I can be ambitious for what I want and appreciate what I have."], ["Don’t Let One Person Become Your Whole World", "I build my life on multiple pillars of friendship, passions and community."], ["Train For Your Seventies", "I train today for the decades to come."], ["Eat Like You Plan On Being Here A While", "I eat like there are still adventures ahead of me."], ["Be The One Who Organizes It", "I make time for the people I want to keep in my life."], ["Spend Your Strength While You Have It", "I won’t save my bucket list for someday."], ["Let Someone Else Take The Lead", "I don’t have to take charge just because I know how."], ["Practice Being Unhurried", "I give myself permission to slow down and experience the life happening around me."], ["You Don’t Have To Earn A Good Day", "I’m allowed to enjoy today without proving that I’ve earned it."], ["Don’t Confuse Familiar With Good", "I deserve more than what I’ve learned to tolerate."], ["What Would Make Today Better?", "I give myself what I need today."], ["Don’t Make Yourself Hard To Love", "I can communicate what I need instead of expecting others to figure it out."], ["Say The Good Thing Out Loud", "I’ll use my words today to build up someone I love."], ["Make Your Life Easier On Purpose", "I don’t need to struggle to prove that I am strong."], ["Not Everything Needs Our Opinion", "I save my voice for the things that truly matter to me."], ["A Bad Chapter Isn’t Our Identity", "I can learn from my past without living there."], ["We Can Have Something Just For Us", "I can give to others without giving myself away."], ["Stop Auditioning", "I don’t need to prove my worth to anyone."], ["The Mission Is To Live", "My mission is simple. Be present, love deeply and live fully."]];
+function doy(){var n=new Date(),s=new Date(n.getFullYear(),0,0),d=Math.floor((n-s)/864e5);return Math.min(Math.max(d,1),365);}
+var cur=doy();
+function show(k){cur=(k+364)%365+1;var x=D[cur-1];document.getElementById('tl').textContent='DAY '+String(cur).padStart(3,'0');document.getElementById('tt').textContent=x[0];document.getElementById('ta').textContent=x[1];}
+document.getElementById('pv').onclick=function(){show(cur-1)};document.getElementById('nx').onclick=function(){show(cur+1)};document.getElementById('td').onclick=function(){show(doy())};
+show(cur);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script><div style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#c9a24a;color:#14120d;font:bold 12px Arial,sans-serif;letter-spacing:.08em;padding:6px 14px;border-radius:20px;z-index:50;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3)">SAMPLE BOOK WEBSITE</div>
+</body></html>
