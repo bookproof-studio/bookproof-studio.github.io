@@ -318,3 +318,17 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);paddin
 .af:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .anote{margin-top:34px;font-size:13.5px;color:var(--mute)}
 #samples[hidden],.amz[hidden]{display:none}
+
+/* one-page layout: hero jump cards */
+.hjump{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:14px;margin-top:28px}
+.hjump a{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;transition:background .2s,transform .2s}
+.hjump a:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.hjump b{font-family:"Newsreader",Georgia,serif;font-size:40px;line-height:1}
+.hjump span{font-weight:600;font-size:16px;line-height:1.25}.hjump small{font-weight:400;opacity:.75;font-size:13px}
+@media (max-width:560px){.hjump{grid-template-columns:1fr}}
+#samples .kick{text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:700;color:var(--mag);margin-bottom:.6em}
+#samples .lede{color:var(--mute);font-size:18px}
+.amz{background:var(--paper);border-top:1px solid var(--line)}
+.amore{text-align:center;margin-top:34px}.amore[hidden]{display:none}
+.amore button{font:inherit;font-weight:600;padding:13px 26px;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.amore button:hover{background:var(--blue2)}
