@@ -356,3 +356,8 @@ h2{font-size:30px}
 .af{font-size:12.5px;padding:7px 11px}
 .amore button{width:100%}
 }
+.trust{display:flex;flex-direction:column;gap:4px;margin-top:22px;max-width:720px;padding:14px 18px 15px 20px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-left:4px solid #ffcf5c}
+.trust b{font-family:"Newsreader",Georgia,serif;font-size:21px;font-weight:600;color:#fff;line-height:1.25}
+.trust span{font-size:15px;color:#ddd6f0;line-height:1.5}
+.anote b{color:var(--ink)}
+@media (max-width:640px){.trust{margin-top:18px;padding:12px 14px 13px 16px}.trust b{font-size:18px}.trust span{font-size:14px}}
