@@ -332,3 +332,27 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);paddin
 .amore{text-align:center;margin-top:34px}.amore[hidden]{display:none}
 .amore button{font:inherit;font-weight:600;padding:13px 26px;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer}
 .amore button:hover{background:var(--blue2)}
+
+/* Mobile polish */
+@media (max-width:640px){
+.mhero{padding:40px 0 30px}
+.mhero h1{font-size:34px}
+.mhero p{font-size:15.5px;line-height:1.55}
+.mstats{display:none}
+.hjump{grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.hjump a{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 14px 15px}
+.hjump b{font-size:32px}
+.hjump span{font-size:14.5px}
+.band{padding:44px 18px}
+h2{font-size:30px}
+#samples .lede,.amz .lede{font-size:16px}
+.pfilter{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:2px 18px 6px}
+.pfilter::-webkit-scrollbar{display:none}
+.pfilter .chip,.pfilter>span{flex:0 0 auto;white-space:nowrap}
+.pfilter.fmt{margin-top:-18px}
+.shelf,.ashelf{gap:26px 14px;margin-top:20px}
+.bk b,.ab b{font-size:15px}
+.afs{gap:6px}
+.af{font-size:12.5px;padding:7px 11px}
+.amore button{width:100%}
+}
