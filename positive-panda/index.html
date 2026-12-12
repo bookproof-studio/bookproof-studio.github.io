@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Positive Panda · Children's Books by Pam Pom</title>
+<meta name="description" content="Private website sample for the Positive Panda children's books by Pam Pom.">
+<style>
+@font-face{font-family:'Fredoka';src:url(fonts/Fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Nunito';src:url(fonts/Nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{--navy:#1e2a6e;--ink:#2a2f4f;--sky:#e8f6ff;--sky2:#cdeeff;--sun:#ffc93c;--sun2:#ffb400;--leaf:#4cb944;--pink:#ff6fa5;--purple:#8a5cf6;--cream:#fffaf0;--muted:#5d6485}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+h1,h2,h3,.f{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.1;color:var(--navy)}
+h2{font-size:clamp(32px,4.6vw,50px);margin-bottom:14px}
+.eyebrow{display:inline-block;font-family:'Fredoka';font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--purple);padding:6px 16px;border-radius:999px;margin-bottom:16px}
+.eyebrow.g{background:var(--leaf)}.eyebrow.p{background:var(--pink)}.eyebrow.y{background:var(--sun2)}
+.rainbow{background:linear-gradient(90deg,#ff4f6d,#ff9a3c,#ffd23c,#4cc95a,#3ca8ff,#8a5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-family:'Fredoka';font-weight:600;font-size:19px;text-decoration:none;border:3px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.sun{background:var(--sun);color:var(--navy);box-shadow:0 6px 0 var(--sun2)}
+.btn.sun:hover{box-shadow:0 9px 0 var(--sun2)}
+.btn.line{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 6px 0 #e14d88}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:.3s}
+nav.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(30,42,110,.08)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:70px}
+.brand{font-family:'Fredoka';font-weight:700;font-size:24px;text-decoration:none;color:var(--navy);display:flex;align-items:center;gap:8px}
+.brand span{font-size:28px}
+nav ul{display:flex;gap:26px;list-style:none;font-family:'Fredoka';font-weight:500;font-size:18px}
+nav ul a{text-decoration:none;color:var(--navy)}nav ul a:hover{color:var(--pink)}
+.menu{display:none;background:none;border:0;color:var(--navy);font-size:28px;cursor:pointer}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 0 90px}
+.hero:before{content:"";position:absolute;inset:0;background:url(img/hero-bg.jpg) center 40%/cover;opacity:.85}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,240,.96) 0%,rgba(255,250,240,.88) 40%,rgba(255,250,240,.15) 100%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero .series{font-family:'Fredoka';font-weight:600;color:var(--purple);font-size:19px;margin-bottom:10px}
+.hero h1{font-size:clamp(44px,6.6vw,82px);font-weight:700}
+.hero h1 small{display:block;font-size:.44em;color:var(--navy);margin-top:10px}
+.hero .sub{display:inline-block;margin-top:16px;background:#c8792b;color:#fff8e6;font-family:'Fredoka';font-weight:600;padding:7px 20px;border-radius:10px;font-size:clamp(17px,1.8vw,21px);transform:rotate(-1.5deg)}
+.hero .by{font-family:'Fredoka';font-size:20px;color:var(--muted);margin-top:20px}
+.hero p.lede{font-size:clamp(19px,2vw,22px);margin:18px 0 30px;max-width:34ch;color:var(--ink)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:16px}
+.bookwrap{position:relative;display:flex;justify-content:center}
+.bookwrap img{width:min(440px,78vw);border-radius:6px 12px 12px 6px;box-shadow:-16px 24px 50px rgba(30,42,110,.35);transform:rotate(3deg);transition:transform .6s;animation:bob 5s ease-in-out infinite}
+.bookwrap:hover img{transform:rotate(0) scale(1.02)}
+@keyframes bob{50%{translate:0 -12px}}
+.float{position:absolute;z-index:1;pointer-events:none;font-size:30px;animation:fl 9s linear infinite;opacity:.9}
+@keyframes fl{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-40px) rotate(12deg)}100%{transform:translateY(0) rotate(0)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;z-index:3;width:100%;height:70px}
+/* sections */
+section{padding:100px 0;position:relative}
+.center{text-align:center}
+.lead{font-size:20px;color:var(--muted);max-width:56ch;margin:0 auto}
+/* friends */
+.friends{background:var(--cream)}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px}
+.fc{background:#fff;border-radius:26px;padding:22px 20px 26px;text-align:center;box-shadow:0 10px 30px rgba(30,42,110,.08);transition:transform .3s;border-top:8px solid var(--c)}
+.fc:hover{transform:translateY(-8px) rotate(-1deg)}
+.fc img{width:160px;height:160px;border-radius:50%;object-fit:cover;margin:0 auto 16px;border:6px solid var(--c);background:var(--c)}
+.fc h3{font-size:26px;margin-bottom:6px}
+.fc p{font-size:16px;color:var(--muted)}
+/* story */
+.story{background:var(--sky)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story .txt p{font-size:20px;margin-bottom:16px}
+.story .txt p.big{font-family:'Fredoka';font-size:26px;color:var(--navy);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;color:var(--navy);box-shadow:0 3px 0 var(--sky2)}
+.pic{border-radius:24px;box-shadow:0 20px 50px rgba(30,42,110,.22);border:8px solid #fff}
+/* sample */
+.sample{background:linear-gradient(var(--sky),#fff)}
+.fb-holder{margin:40px auto 0;height:520px;max-width:100%;display:flex;justify-content:center}
+.fp{background:#fff;overflow:hidden}
+.fp img{width:100%;height:100%;object-fit:cover}
+.fb-ctrl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:26px;font-family:'Fredoka';color:var(--navy);font-size:18px}
+.fb-ctrl button{width:54px;height:54px;border-radius:50%;border:0;background:var(--sun);color:var(--navy);font-size:30px;line-height:1;cursor:pointer;box-shadow:0 5px 0 var(--sun2);font-family:'Fredoka'}
+.fb-ctrl button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sun2)}
+/* rules */
+.rules{background:#fff}
+.rlist{list-style:none;display:grid;gap:14px;margin-top:22px}
+.rlist li{display:flex;gap:14px;align-items:flex-start;font-size:19px}
+.rlist b{font-family:'Fredoka';color:var(--navy);font-weight:600}
+.rlist .n{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:'Fredoka';font-weight:700;font-size:20px}
+.parents{margin-top:26px;background:#fff7df;border-radius:18px;padding:20px 22px;font-size:17px}
+/* books */
+.books{background:var(--cream)}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px;text-align:left}
+.bk{background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(30,42,110,.08);display:flex;flex-direction:column;gap:12px}
+.bk .cv{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--sky2)}
+.bk .cv img{width:100%;height:100%;object-fit:cover}
+.bk .ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;font-family:'Fredoka';color:var(--navy);font-size:20px;padding:20px;background:repeating-linear-gradient(45deg,#eaf6ff 0 14px,#dff1ff 14px 28px)}
+.bk .ph span{font-size:54px;display:block;margin-bottom:8px}
+.bk h3{font-size:22px}
+.bk p{font-size:16px;color:var(--muted);flex:1}
+.tag{align-self:flex-start;font-family:'Fredoka';font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;background:var(--leaf);color:#fff}
+.tag.s{background:var(--purple)}.tag.o{background:var(--sun2)}
+/* buy */
+.buy{background:linear-gradient(135deg,#8a5cf6,#3ca8ff);color:#fff}
+.buy h2{color:#fff}
+.buy .lead{color:#eef2ff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px;text-align:left}
+.card{background:#fff;color:var(--ink);border-radius:24px;padding:30px 26px;display:flex;flex-direction:column;gap:10px}
+.card .ic{font-size:40px}
+.card h3{font-size:26px}
+.card p{color:var(--muted);font-size:16px;flex:1}
+.card .btn{align-self:flex-start;margin-top:6px;font-size:17px;padding:12px 22px}
+/* author */
+.author{background:var(--cream)}
+.author .split{grid-template-columns:.75fr 1.25fr}
+.portrait{aspect-ratio:1;border-radius:50%;border:6px dashed var(--sun);display:grid;place-items:center;text-align:center;color:var(--muted);font-family:'Fredoka';font-size:19px;background:#fff;max-width:340px;margin:auto;width:100%}
+.portrait svg{width:80px;opacity:.35;margin:0 auto 10px}
+.author p{font-size:20px;margin-bottom:16px}
+.author p.note{font-size:15px;color:var(--muted);font-style:italic}
+/* contact */
+.contact{background:var(--sky)}
+.contact form{display:flex;gap:12px;max-width:540px;margin:30px auto 0;flex-wrap:wrap;justify-content:center}
+.contact input{flex:1 1 260px;padding:15px 22px;border-radius:999px;border:3px solid var(--sky2);background:#fff;font-family:inherit;font-size:17px;color:var(--ink)}
+footer{background:var(--navy);color:#c9d0f5;padding:34px 0;text-align:center;font-size:15px}
+footer b{font-family:'Fredoka';color:#fff;font-size:20px;font-weight:600}
+.reveal{opacity:0;transform:translateY(26px);transition:.9s ease}
+.reveal.in{opacity:1;transform:none}
+/* private notice */
+.pv{position:fixed;inset:0;z-index:100;background:rgba(30,42,110,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.pv[hidden]{display:none}
+.pv .box{background:#fff;border-radius:28px;max-width:470px;padding:36px 32px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.3);border-top:10px solid var(--sun)}
+.pv .em{font-size:46px;margin-bottom:6px}
+.pv h3{font-size:29px;margin-bottom:12px}
+.pv p{font-size:17px;margin-bottom:12px}
+.pv ul{list-style:none;text-align:left;margin:16px auto 24px;max-width:340px;font-size:16px;color:var(--muted)}
+.pv li{padding-left:26px;position:relative;margin:7px 0}
+.pv li:before{content:"✓";position:absolute;left:0;color:var(--leaf);font-weight:900}
+.badge{position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;border:2px solid var(--sun);color:var(--navy);border-radius:999px;padding:8px 15px;font-family:'Fredoka';font-size:14px;cursor:pointer;box-shadow:0 6px 20px rgba(30,42,110,.15)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:40;background:var(--navy);color:#fff;padding:12px 20px;border-radius:14px;font-size:16px;transition:.35s;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:980px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  body{font-size:17px}
+  nav ul{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:#fff;box-shadow:0 10px 20px rgba(30,42,110,.1)}
+  nav ul.open{display:flex}
+  nav ul li a{display:block;padding:14px 24px}
+  .menu{display:block}
+  .hero .wrap,.split,.author .split{grid-template-columns:1fr;gap:40px}
+  .hero{text-align:center;padding-top:96px}
+  .hero:after{background:linear-gradient(0deg,rgba(255,250,240,.97) 30%,rgba(255,250,240,.75))}
+  .hero p.lede{margin-inline:auto}
+  .hero .cta{justify-content:center}
+  .bookwrap img{width:min(300px,72vw)}
+  section{padding:76px 0}
+  .bgrid,.cards{grid-template-columns:1fr}
+  .story .split>div:first-child{order:2}
+  .fb-holder{height:auto}
+  .badge{font-size:12px;padding:6px 11px;right:10px;bottom:10px}
+  .float{display:none}
+}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr 1fr;gap:14px}.fc{padding:14px 10px 18px;border-radius:20px}.fc img{width:110px;height:110px}.fc h3{font-size:21px}.fc p{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.bookwrap img,.float{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvt">
+  <div class="box">
+    <div class="em">🐼</div>
+    <h3 id="pvt">Private preview, just for you</h3>
+    <p>Tony, this is a sample of your book website, made just for you from Positive Panda.</p>
+    <ul>
+      <li>It is not public and not listed on Google or anywhere else</li>
+      <li>Only someone with this exact link can open it</li>
+      <li>Nothing from your book has been published</li>
+    </ul>
+    <button class="btn sun" id="pvok">View my website</button>
+  </div>
+</div>
+<button class="badge" id="badge" hidden>🔒 Private preview</button>
+<div class="toast" id="toast"></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><span>🐼</span>Positive Panda</a>
+  <button class="menu" id="menu" aria-label="Menu">☰</button>
+  <ul id="links">
+    <li><a href="#friends">Meet the Friends</a></li>
+    <li><a href="#sample">Look Inside</a></li>
+    <li><a href="#books">Books</a></li>
+    <li><a href="#buy">Buy</a></li>
+    <li><a href="#author">About</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <span class="float" style="left:6%;top:18%">🦋</span>
+  <span class="float" style="left:44%;top:14%;animation-delay:-3s">✨</span>
+  <span class="float" style="left:38%;bottom:16%;animation-delay:-5s">💛</span>
+  <div class="wrap">
+    <div>
+      <div class="series">A Positive Panda Adventure</div>
+      <h1><span class="rainbow">Positive Panda</span><small>and the Power of Kindness</small></h1>
+      <div class="sub">The Great Forest Treasure Hunt</div>
+      <div class="by">by Pam Pom</div>
+      <p class="lede">A heartwarming picture book about kindness, teamwork and friendship, for little readers ages 3 to 7.</p>
+      <div class="cta">
+        <a class="btn sun" href="#buy">Get the Book</a>
+        <a class="btn line" href="#sample">Look Inside</a>
+      </div>
+    </div>
+    <div class="bookwrap"><img src="img/cover.jpg" alt="Positive Panda and the Power of Kindness book cover" width="1000" height="1000"></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z" fill="#fffaf0"/></svg>
+</header>
+
+<section class="friends center" id="friends">
+  <div class="wrap">
+    <div class="eyebrow p">Meet the Friends</div>
+    <h2>Say hello to the forest gang!</h2>
+    <p class="lead">Four friends, one big treasure hunt, and a lesson they will never forget.</p>
+    <div class="fgrid">
+      <div class="fc reveal" style="--c:#ffd23c"><img src="img/panda.jpg" alt="Positive Panda" loading="lazy"><h3>Panda</h3><p>Cheerful, bouncy and always ready for fun. He really, really wants to win.</p></div>
+      <div class="fc reveal" style="--c:#c9b6ff"><img src="img/bella.jpg" alt="Bella Bunny" loading="lazy"><h3>Bella Bunny</h3><p>Sweet and caring, with ears that hear everything in the forest.</p></div>
+      <div class="fc reveal" style="--c:#ffb27a"><img src="img/freddy.jpg" alt="Freddy Fox" loading="lazy"><h3>Freddy Fox</h3><p>Quick and clever, and he never wants to fall behind.</p></div>
+      <div class="fc reveal" style="--c:#a8e39b"><img src="img/pip.jpg" alt="Pip the hedgehog" loading="lazy"><h3>Pip</h3><p>A shy little hedgehog who just moved in and hopes to make new friends.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap split">
+    <div class="reveal"><img class="pic" src="img/p11.jpg" alt="A page from Positive Panda" loading="lazy"></div>
+    <div class="reveal txt">
+      <div class="eyebrow">The Story</div>
+      <h2>The greatest treasure is the kindness we share</h2>
+      <p class="big">It’s Forest Fun Day, and Panda can’t wait to win the Great Forest Treasure Hunt!</p>
+      <p>But in his hurry to win, Panda leaves a shy new friend, Pip, behind. When Panda turns back and chooses kindness, the friends discover that the greatest treasure isn’t in a chest at all.</p>
+      <div class="chips"><span class="chip">💛 Kindness</span><span class="chip">🤝 Teamwork</span><span class="chip">🌈 Friendship</span><span class="chip">👂 Listening</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sample center" id="sample">
+  <div class="wrap">
+    <div class="eyebrow g">Look Inside</div>
+    <h2>Turn the pages and take a peek!</h2>
+    <p class="lead">Read the first pages of the story, just like the printed book.</p>
+    <div class="fb-holder" id="fbh"></div>
+    <div class="fb-ctrl"><button id="prev" aria-label="Previous page">‹</button><span id="count">Tap the arrows or swipe</span><button id="next" aria-label="Next page">›</button></div>
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow y">For Parents &amp; Teachers</div>
+      <h2>Positive Panda’s Four Rules for a Happy Life</h2>
+      <ul class="rlist">
+        <li><span class="n" style="background:#ffb400">1</span><div><b>Be Positive.</b> Look for the good in every day.</div></li>
+        <li><span class="n" style="background:#ff6fa5">2</span><div><b>Tell the Truth.</b> Be honest, even when it’s hard.</div></li>
+        <li><span class="n" style="background:#4cb944">3</span><div><b>Treat Others the Way You Want to Be Treated.</b> Be kind, include others, and show respect.</div></li>
+        <li><span class="n" style="background:#3ca8ff">4</span><div><b>Listen to Others.</b> Everyone has something to share.</div></li>
+      </ul>
+      <div class="parents">📖 The book ends with a <b>Kindness Challenge</b> and <b>Let’s Talk About It</b> questions, perfect for bedtime chats or classroom story time.</div>
+    </div>
+    <div class="reveal"><img class="pic" src="img/rules.jpg" alt="Positive Panda's Four Rules page" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="books center" id="books">
+  <div class="wrap">
+    <div class="eyebrow">The Series</div>
+    <h2>More adventures with Positive Panda</h2>
+    <p class="lead">Every book in the series gets its own page here, with a look inside and buy buttons.</p>
+    <div class="bgrid">
+      <div class="bk reveal"><div class="cv"><div class="ph"><div><span>📘</span>Your first Positive Panda book</div></div></div><span class="tag">Book 1</span><h3>Your first book</h3><p>The adventure that started it all. Its cover, story and buy buttons go here.</p></div>
+      <div class="bk reveal"><div class="cv"><img src="img/cover.jpg" alt="Positive Panda and the Power of Kindness" loading="lazy"></div><span class="tag s">Book 2 · Out now</span><h3>The Power of Kindness</h3><p>The Great Forest Treasure Hunt. Panda learns that winning isn’t everything.</p></div>
+      <div class="bk reveal"><div class="cv"><div class="ph"><div><span>🎁</span>Coming soon</div></div></div><span class="tag o">Next book</span><h3>Coming soon</h3><p>A new adventure is on its way. Readers can sign up below to hear first.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="buy center" id="buy">
+  <div class="wrap">
+    <h2>Bring Positive Panda home</h2>
+    <p class="lead">Available on Amazon in paperback and Kindle.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">📗</div><h3>Paperback</h3><p>A bright 8.5 × 8.5 inch picture book, full color on every page. Printed and shipped by Amazon.</p><a class="btn sun demo" href="#">Buy on Amazon</a></div>
+      <div class="card"><div class="ic">📱</div><h3>Kindle eBook</h3><p>Read together instantly on a Kindle, tablet or phone, with every page just like the print book.</p><a class="btn sun demo" href="#">Buy on Kindle</a></div>
+      <div class="card"><div class="ic">✍️</div><h3>Signed Gift Copy</h3><p>A copy signed by Pam Pom with a personal note, a lovely gift for birthdays and holidays.</p><a class="btn pink demo" href="#">Request a Signed Copy</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="author" id="author">
+  <div class="wrap split">
+    <div class="reveal"><div class="portrait"><div><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.3 4.2-7 8.5-7s7.7 2.7 8.5 7z"/></svg>Your photo here</div></div></div>
+    <div class="reveal">
+      <div class="eyebrow p">About the Author</div>
+      <h2>Hi, I’m Pam Pom!</h2>
+      <p>I write the Positive Panda books for my grandchildren, to remind them that kindness is the greatest treasure.</p>
+      <p>Each story is a little adventure with a big heart, filled with friends who learn to be positive, honest, kind and good listeners. I hope Panda and his friends bring as many smiles to your family as they bring to mine.</p>
+      <p class="note">This is sample text. Your own words and photo go here.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact center" id="contact">
+  <div class="wrap reveal">
+    <div class="eyebrow g">Stay in Touch</div>
+    <h2>Be the first to meet Panda’s next adventure</h2>
+    <p class="lead">Parents, grandparents and teachers can sign up to hear about new books.</p>
+    <form id="news"><input type="text" placeholder="Your name or contact" aria-label="Your contact"><button class="btn sun" type="submit">Keep Me Posted</button></form>
+  </div>
+</section>
+
+<footer><b>🐼 Positive Panda</b><br>© Pam Pom · Children’s books about kindness</footer>
+
+<script src="page-flip.browser.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function closePv(){ $('pv').hidden=true; $('badge').hidden=false; try{sessionStorage.setItem('pvseen','1')}catch(e){} }
+$('pvok').onclick=closePv;
+$('badge').onclick=()=>{ $('pv').hidden=false; $('badge').hidden=true; };
+try{ if(sessionStorage.getItem('pvseen')) closePv(); }catch(e){}
+let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2600); }
+document.querySelectorAll('.demo').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('In your live website, this button opens the real page.')}));
+$('news').addEventListener('submit',e=>{e.preventDefault();toast('In your live website, readers can sign up here.')});
+const nav=$('nav'); addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+$('menu').onclick=()=>$('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('links').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+(function(){
+ const pages=['p0','p2','p3','p4','p5','p6','p7','p8','p9','p10'];
+ const holder=$('fbh'); let pf;
+ function mount(){
+  if(pf){try{pf.destroy()}catch(e){}pf=null}
+  holder.innerHTML='';
+  const root=document.createElement('div'); holder.appendChild(root);
+  root.innerHTML=pages.map(p=>`<div class="fp"><img src="img/${p}.jpg" alt="Sample page" draggable="false"></div>`).join('');
+  const mob=innerWidth<760;
+  let ps=mob?Math.round(Math.min(innerWidth-40,420)):Math.min(500,Math.round((Math.min(innerWidth,1140)-60)/2));
+  holder.style.height=ps+'px';
+  pf=new St.PageFlip(root,{width:ps,height:ps,size:'fixed',showCover:false,usePortrait:mob,maxShadowOpacity:.4,flippingTime:850,showPageCorners:true,mobileScrollSupport:true,autoSize:true});
+  pf.loadFromHTML(root.querySelectorAll('.fp'));
+  const upd=()=>{const i=pf.getCurrentPageIndex(),n=pages.length; $('count').textContent=(pf.getOrientation()==='portrait'?`Page ${i+1} of ${n}`:`Pages ${i+1}–${Math.min(i+2,n)} of ${n}`)};
+  pf.on('flip',upd); upd();
+ }
+ $('prev').onclick=()=>pf&&pf.flipPrev();
+ $('next').onclick=()=>pf&&pf.flipNext();
+ mount(); holder.dataset.m=innerWidth<760?'1':'0';
+ let r; addEventListener('resize',()=>{clearTimeout(r);r=setTimeout(()=>{const m=innerWidth<760?'1':'0';if(m!==holder.dataset.m){holder.dataset.m=m;mount()}},250)});
+})();
+</script>
+</body>
+</html>
