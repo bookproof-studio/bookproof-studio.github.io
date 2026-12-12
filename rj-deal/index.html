@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>R.J. Deal · Honest Help. Honest Faith.</title>
+<meta name="description" content="Books by R.J. Deal: Caring Without Disappearing and 30 Days of Prayer & Devotion. Published by Spirit Over Might.">
+<style>
+@font-face{font-family:Disp;src:url(fonts/SS4-DisplayBold.ttf);font-weight:700}
+@font-face{font-family:Disp;src:url(fonts/SS4-DisplayBoldItalic.ttf);font-weight:700;font-style:italic}
+@font-face{font-family:Serif;src:url(fonts/SS4-Regular.ttf)}
+@font-face{font-family:Serif;src:url(fonts/SS4-Italic.ttf);font-style:italic}
+@font-face{font-family:Serif;src:url(fonts/SS4-Semibold.ttf);font-weight:600}
+@font-face{font-family:Sans;src:url(fonts/Lato-Regular.ttf)}
+@font-face{font-family:Sans;src:url(fonts/Lato-Bold.ttf);font-weight:700}
+:root{--navy:#0d1730;--navy2:#14213f;--ink:#1d2433;--cream:#f6efe1;--paper:#fbf8f1;--gold:#d9a441;--gold2:#e8bf6a;--amber:#c9762c;--soft:#c9c2b2;--line:rgba(217,164,65,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Serif,Georgia,serif;color:var(--ink);background:var(--paper);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.eyebrow{font-family:Sans;font-weight:700;font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:Disp,Georgia,serif;font-weight:700;line-height:1.12}
+h2{font-size:clamp(30px,4.2vw,46px);margin:.35em 0 .5em}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:Sans;font-weight:700;font-size:15px;letter-spacing:.03em;padding:14px 24px;border-radius:999px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:#1a1405}
+.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{border-color:rgba(246,239,225,.55);color:var(--cream);background:transparent}
+.btn.ghost:hover{background:rgba(246,239,225,.1)}
+.btn.line{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn.line:hover{background:var(--navy);color:var(--cream)}
+.btn.sm{padding:10px 18px;font-size:14px}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(13,23,48,.94);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{font-family:Disp;font-size:24px;color:var(--cream);text-decoration:none;letter-spacing:.02em}
+.brand span{color:var(--gold)}
+#links{display:flex;gap:28px;font-family:Sans;font-size:14.5px;letter-spacing:.06em}
+#links a{color:var(--cream);text-decoration:none;opacity:.88}
+#links a:hover{opacity:1;color:var(--gold2)}
+#menu{display:none;background:none;border:0;color:var(--cream);font-size:28px;cursor:pointer}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:var(--cream);overflow:hidden;background:var(--navy)}
+.hero .bg{position:absolute;inset:0;background:url(img/hero1.jpg) center 62%/cover;opacity:.32;filter:saturate(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,23,48,.97) 30%,rgba(13,23,48,.55) 70%,rgba(13,23,48,.85))}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:120px 0 70px}
+.hero h1{font-size:clamp(42px,6vw,74px);margin:.25em 0 .35em}
+.hero h1 em{color:var(--gold2)}
+.hero p.lead{font-size:clamp(18px,1.8vw,21px);color:#e6ddca;max-width:31em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.books3d{position:relative;height:min(560px,60vw)}
+.books3d img{position:absolute;bottom:0;height:92%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));transition:transform .5s}
+.books3d .b1{left:2%;z-index:2}
+.books3d .b2{right:0;height:84%;bottom:4%}
+.books3d:hover .b1{transform:translateY(-6px) rotate(-1deg)}
+.books3d:hover .b2{transform:translateY(-6px) rotate(1deg)}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;font-family:Sans;font-size:12px;letter-spacing:.25em;color:var(--soft);text-decoration:none}
+/* intro strip */
+.strip{background:var(--navy2);color:var(--cream);padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.strip b{font-family:Disp;font-size:22px;display:block;color:var(--gold2)}
+.strip span{font-family:Sans;font-size:14px;color:var(--soft);letter-spacing:.04em}
+/* book features */
+section{padding:100px 0}
+.book{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+.book+.book{margin-top:120px}
+.book.rev{grid-template-columns:1.15fr .85fr}
+.book.rev .cv{order:2}
+.cv{position:relative}
+.cv img{border-radius:4px;box-shadow:0 30px 60px -18px rgba(13,23,48,.55),0 8px 18px rgba(13,23,48,.2)}
+.cv .tag{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--gold);color:#1a1405;font-family:Sans;font-weight:700;font-size:12px;letter-spacing:.16em;padding:7px 14px;border-radius:3px;text-transform:uppercase}
+.book h3{font-size:clamp(30px,3.6vw,42px);margin:.3em 0 .2em}
+.book .sub{font-style:italic;color:#5b6274;margin-bottom:1.1em}
+.book .hook{font-family:Disp;font-size:22px;color:var(--amber);margin-bottom:.6em}
+.book p{margin-bottom:1em}
+.inside{list-style:none;margin:1.2em 0 1.6em;display:grid;gap:8px}
+.inside li{padding-left:28px;position:relative}
+.inside li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.formats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
+.fmt{border:1px solid #d8cfbd;border-radius:12px;padding:12px 16px;min-width:150px;background:#fff}
+.fmt small{display:block;font-family:Sans;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7a7f8c}
+.fmt a{font-family:Sans;font-weight:700;font-size:14.5px;color:var(--navy);text-decoration:none}
+.fmt a:hover{color:var(--amber)}
+.verse{border-left:3px solid var(--gold);padding:6px 0 6px 18px;font-style:italic;color:#4a5163;margin:1.2em 0}
+/* look inside */
+.inside-sec{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+.inside-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(217,164,65,.18),transparent 60%)}
+.inside-sec .wrap{position:relative;text-align:center}
+.tabs{display:inline-flex;gap:6px;background:rgba(255,255,255,.07);padding:6px;border-radius:999px;margin:10px 0 34px;flex-wrap:wrap;justify-content:center}
+.tabs button{font-family:Sans;font-weight:700;font-size:14px;border:0;background:none;color:var(--cream);padding:11px 20px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#1a1405}
+#fbh{margin:0 auto;display:flex;justify-content:center}
+.fp{background:#fff}
+.fp img{width:100%;height:100%;object-fit:cover}
+.fbnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px;font-family:Sans;font-size:14px;color:var(--soft)}
+.fbnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(246,239,225,.5);background:none;color:var(--cream);font-size:20px;cursor:pointer}
+.fbnav button:hover{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.fbnote{margin-top:14px;font-family:Sans;font-size:13.5px;color:var(--soft)}
+/* reader promises */
+.prom{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.card{background:#fff;border:1px solid #e6dcc8;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -20px rgba(13,23,48,.35)}
+.card img{aspect-ratio:970/600;object-fit:cover}
+.card div{padding:20px 22px 24px}
+.card h4{font-family:Disp;font-size:21px;margin-bottom:6px}
+.card p{font-size:16px;color:#4b5264}
+/* signed */
+.signed{background:linear-gradient(180deg,#f3e9d3,#fbf8f1)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+form.order{background:#fff;border:1px solid #e0d4bb;border-radius:18px;padding:30px;box-shadow:0 24px 50px -30px rgba(13,23,48,.45)}
+form.order label{display:block;font-family:Sans;font-weight:700;font-size:13px;letter-spacing:.06em;color:#59606f;margin:14px 0 6px}
+form.order select,form.order input,form.order textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid #d6ccb8;border-radius:10px;background:#fdfbf6}
+form.order .row{display:grid;grid-template-columns:1fr 110px;gap:12px}
+form.order .tot{display:flex;justify-content:space-between;align-items:center;margin:20px 0 16px;font-family:Sans;font-size:15px}
+form.order .tot b{font-family:Disp;font-size:24px}
+.secure{font-family:Sans;font-size:12.5px;color:#7a7f8c;margin-top:12px;text-align:center}
+/* about */
+.about{background:var(--navy);color:var(--cream)}
+.agrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:18px;background:radial-gradient(circle at 50% 35%,#2a3a63,#101a35);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.portrait b{font-family:Disp;font-size:86px;color:var(--gold2);line-height:1}
+.portrait span{font-family:Sans;font-size:13px;letter-spacing:.14em;color:var(--soft);text-transform:uppercase}
+.about p{color:#e3dac7;margin-bottom:1em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-family:Sans;font-size:13.5px;color:var(--gold2)}
+/* quote */
+.quote{text-align:center;padding:90px 0;background:url(img/hero2.jpg) center 40%/cover;position:relative;color:var(--cream)}
+.quote::before{content:"";position:absolute;inset:0;background:rgba(13,23,48,.72)}
+.quote .wrap{position:relative;max-width:820px}
+.quote blockquote{font-family:Disp;font-style:italic;font-size:clamp(26px,3.4vw,38px);line-height:1.3}
+.quote cite{display:block;margin-top:18px;font-family:Sans;font-style:normal;font-size:14px;letter-spacing:.2em;color:var(--gold2)}
+/* newsletter */
+.news{text-align:center}
+.news form{display:flex;gap:10px;max-width:520px;margin:26px auto 0}
+.news input{flex:1;font:inherit;font-size:16px;padding:14px 18px;border:1px solid #d6ccb8;border-radius:999px;background:#fff}
+footer{background:#0a1226;color:var(--soft);padding:46px 0;font-family:Sans;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+footer b{font-family:Disp;color:var(--cream);font-size:20px;font-weight:700}
+/* sample notice + toast */
+.pv{position:fixed;inset:0;z-index:90;background:rgba(6,10,22,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+.pv[hidden]{display:none}
+.pv .box{background:var(--paper);max-width:520px;border-radius:18px;padding:34px 32px;text-align:center;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.pv h3{font-size:28px;margin:.3em 0 .5em}
+.pv p{font-size:16.5px;color:#4b5264;margin-bottom:.8em}
+#badge{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--gold);color:#1a1405;font-family:Sans;font-weight:700;font-size:12.5px;letter-spacing:.08em;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:95;background:var(--navy);color:var(--cream);font-family:Sans;font-size:15px;padding:14px 22px;border-radius:12px;border:1px solid var(--line);transition:.35s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){
+ #links{position:fixed;top:74px;left:0;right:0;flex-direction:column;gap:0;background:rgba(13,23,48,.98);padding:8px 0;display:none}
+ #links.open{display:flex}
+ #links a{padding:14px 6vw}
+ #menu{display:block}
+ .hero .wrap,.book,.book.rev,.sgrid,.agrid{grid-template-columns:1fr}
+ .book.rev .cv{order:0}
+ .hero .wrap{padding-top:110px;gap:10px}
+ .books3d{height:78vw;max-height:440px}
+ .cv{max-width:340px;margin:0 auto}
+ .prom{grid-template-columns:1fr}
+ .strip .wrap{grid-template-columns:1fr;gap:16px}
+ .portrait{max-width:320px;margin:0 auto}
+ .scrollcue{display:none}
+ .tabs{border-radius:22px}
+ section{padding:72px 0}
+ .book{gap:36px}
+}
+@media (max-width:520px){ body{font-size:17px} .news form{flex-direction:column} form.order{padding:22px} }
+</style>
+</head>
+<body>
+
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvt">
+ <div class="box">
+  <div class="eyebrow">Sample website</div>
+  <h3 id="pvt">Made for R.J. Deal</h3>
+  <p>This is a private sample of what an author website for your books could look like. It is not published or listed anywhere.</p>
+  <p>Everything works as a preview: flip through the sample pages, try the signed-copy form, and tap the buttons to see what each one would do on your live site.</p>
+  <button class="btn gold" id="pvok">View the sample</button>
+ </div>
+</div>
+<button id="badge" hidden>SAMPLE WEBSITE · PREVIEW ONLY</button>
+<div id="toast"></div>
+
+<nav id="nav"><div class="wrap">
+ <a class="brand" href="#top">R.J. <span>Deal</span></a>
+ <div id="links"><a href="#books">Books</a><a href="#inside">Look Inside</a><a href="#signed">Signed Copies</a><a href="#about">About</a><a href="#news">Free Planner</a></div>
+ <button id="menu" aria-label="Menu">&#9776;</button>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="bg"></div>
+ <div class="wrap">
+  <div>
+   <div class="eyebrow">Books by R.J. Deal · Spirit Over Might</div>
+   <h1>Honest help.<br><em>Honest faith.</em></h1>
+   <p class="lead">Practical, heartfelt books for the people carrying a lot: adult children caring for a parent with dementia, and anyone who wants to pray with the honesty of the men and women of the Bible.</p>
+   <div class="cta"><a class="btn gold" href="#books">Explore the books</a><a class="btn ghost" href="#inside">Read a sample</a></div>
+  </div>
+  <div class="books3d" aria-hidden="true">
+   <img class="b2" src="img/book2_3d.webp" alt="">
+   <img class="b1" src="img/book1_3d.webp" alt="">
+  </div>
+ </div>
+ <a class="scrollcue" href="#books">SCROLL ▾</a>
+</header>
+
+<div class="strip"><div class="wrap">
+ <div><b>Written by a family caregiver</b><span>Not a clinician. Someone who has been there.</span></div>
+ <div><b>Scripts you can actually say</b><span>Word-for-word help for the hardest conversations</span></div>
+ <div><b>30 stories of answered prayer</b><span>From Genesis to Revelation, one day at a time</span></div>
+</div></div>
+
+<section id="books"><div class="wrap">
+ <div style="text-align:center;max-width:720px;margin:0 auto 70px" class="reveal">
+  <div class="eyebrow">The Books</div>
+  <h2>Two books, one heart</h2>
+  <p>One walks with you through the hardest season of caregiving. The other sits you beside the people of the Bible at the moment they cried out to God.</p>
+ </div>
+
+ <article class="book reveal">
+  <div class="cv"><span class="tag">Hardcover · Paperback · Kindle</span><img src="img/cover1.jpg" alt="Caring Without Disappearing book cover" width="720" height="1080"></div>
+  <div>
+   <div class="eyebrow">For caregivers</div>
+   <h3>Caring Without Disappearing</h3>
+   <div class="sub">Practical Help and Honest Faith for Adult Children Caring for a Parent With Dementia or Alzheimer’s</div>
+   <div class="hook">You didn’t apply for this job. You’re doing it anyway.</div>
+   <p>Caring for a parent with Alzheimer’s or another dementia can quietly take over everything: your calendar, your sleep, your friendships, your sense of who you are. This practical, honest guide gives adult children scripts for hard conversations, routines that cut the chaos, and permission to have a life while you care for someone you love.</p>
+   <ul class="inside">
+    <li>Set boundaries without guilt, with real scripts</li>
+    <li>Build a weekly rhythm and take real breaks</li>
+    <li>Respond when a parent wanders or lashes out</li>
+    <li>Handle siblings who don’t help, work, and money</li>
+    <li>Face placement guilt and grief before the goodbye</li>
+   </ul>
+   <div class="formats">
+    <div class="fmt"><small>Hardcover</small><a class="demo" href="#">Buy on Amazon →</a></div>
+    <div class="fmt"><small>Paperback</small><a class="demo" href="#">Buy on Amazon →</a></div>
+    <div class="fmt"><small>Kindle eBook</small><a class="demo" href="#">Buy on Amazon →</a></div>
+   </div>
+   <a class="btn line sm" href="#inside" data-tab="0">Read a sample</a>
+  </div>
+ </article>
+
+ <article class="book rev reveal">
+  <div class="cv"><span class="tag">Paperback · Kindle</span><img src="img/cover2.jpg" alt="30 Days of Prayer and Devotion book cover" width="720" height="1080"></div>
+  <div>
+   <div class="eyebrow">For your prayer life</div>
+   <h3>30 Days of Prayer &amp; Devotion</h3>
+   <div class="sub">Scriptures, Stories &amp; Answered Prayers from the Men and Women of the Bible</div>
+   <div class="hook">What if your prayers could move heaven the way theirs did?</div>
+   <p>Abraham bargained for a city. Hannah wept until a priest thought she was drunk. Elijah prayed seven times for rain. Daniel kept his window open with lions waiting. These were not superheroes. They were ordinary, struggling, sometimes broken people who talked to an extraordinary God, and He answered.</p>
+   <ul class="inside">
+    <li>30 powerful stories of prayer from Genesis to Revelation</li>
+    <li>A key verse, heartfelt devotional and written prayer for every day</li>
+    <li>Reflection questions and one practical step each day</li>
+    <li>A full journal page for every day, plus prayer-list pages</li>
+   </ul>
+   <div class="verse">“The effectual fervent prayer of a righteous man availeth much.” — James 5:16</div>
+   <div class="formats">
+    <div class="fmt"><small>Paperback</small><a class="demo" href="#">Buy on Amazon →</a></div>
+    <div class="fmt"><small>Kindle eBook</small><a class="demo" href="#">Buy on Amazon →</a></div>
+   </div>
+   <a class="btn line sm" href="#inside" data-tab="1">Look inside</a>
+  </div>
+ </article>
+</div></section>
+
+<section class="inside-sec" id="inside"><div class="wrap">
+ <div class="eyebrow">Look Inside</div>
+ <h2>Flip through before you buy</h2>
+ <div class="tabs" role="tablist"><button class="on" data-t="0">Caring Without Disappearing</button><button data-t="1">30 Days of Prayer &amp; Devotion</button></div>
+ <div id="fbh"></div>
+ <div class="fbnav"><button id="prev" aria-label="Previous page">‹</button><span id="count"></span><button id="next" aria-label="Next page">›</button></div>
+ <div class="fbnote" id="fbnote">Tap the page corners or drag to turn pages.</div>
+</div></section>
+
+<section><div class="wrap">
+ <div style="text-align:center;max-width:700px;margin:0 auto" class="reveal">
+  <div class="eyebrow">What readers find inside</div>
+  <h2>Help you can use the same day</h2>
+ </div>
+ <div class="prom">
+  <div class="card reveal"><img src="img/ap_caring_without_disappearing_2.jpg" alt="" loading="lazy"><div><h4>Words you can actually say</h4><p>Word-for-word scripts for boundaries, siblings, and your manager.</p></div></div>
+  <div class="card reveal"><img src="img/ap_caring_without_disappearing_3.jpg" alt="" loading="lazy"><div><h4>A week that has a shape</h4><p>A weekly rhythm, real breaks, and a free printable planner and daily care log.</p></div></div>
+  <div class="card reveal"><img src="img/ap_30_days_of_prayer_and_devotion_2.jpg" alt="" loading="lazy"><div><h4>Prayer for ordinary people</h4><p>A key verse, a devotional, a written prayer and a journal page for every one of the 30 days.</p></div></div>
+ </div>
+</div></section>
+
+<section class="signed" id="signed"><div class="wrap sgrid">
+ <div class="reveal">
+  <div class="eyebrow">Signed Copies</div>
+  <h2>A personal copy, signed by R.J. Deal</h2>
+  <p>Order a signed copy for yourself, or as a gift for a caregiver, a pastor, a small group, or someone who needs encouragement. Add a name and R.J. will write a personal note inside before it ships.</p>
+  <ul class="inside">
+   <li>Signed and personalised by the author</li>
+   <li>Lovely gift for caregivers and church groups</li>
+   <li>Bundle both books together</li>
+  </ul>
+ </div>
+ <form class="order reveal" id="order">
+  <label for="obk">Choose your book</label>
+  <select id="obk">
+   <option value="0">Caring Without Disappearing (hardcover)</option>
+   <option value="1">Caring Without Disappearing (paperback)</option>
+   <option value="2">30 Days of Prayer &amp; Devotion (paperback)</option>
+   <option value="3">Both books, signed bundle</option>
+  </select>
+  <div class="row">
+   <div><label for="onm">Sign it to (optional)</label><input id="onm" placeholder="e.g. For Mary"></div>
+   <div><label for="oq">Quantity</label><input id="oq" type="number" min="1" value="1"></div>
+  </div>
+  <label for="ont">A note for the author (optional)</label>
+  <textarea id="ont" rows="2" placeholder="e.g. It's for my sister, who is caring for our dad"></textarea>
+  <div class="tot"><span>Your total</span><b id="otot">Set by you</b></div>
+  <button class="btn gold" style="width:100%;justify-content:center" type="submit">Order signed copy</button>
+  <div class="secure">Secure checkout by card or PayPal on your live site</div>
+ </form>
+</div></section>
+
+<section class="about" id="about"><div class="wrap agrid">
+ <div class="portrait reveal"><b>R.J.</b><span>Your author photo here</span></div>
+ <div class="reveal">
+  <div class="eyebrow">About the Author</div>
+  <h2>R.J. Deal</h2>
+  <p>R.J. Deal is a husband of thirty-six years, father of six, grandfather of five, musician, songwriter, and business owner. He and his wife run their own commercial business.</p>
+  <p>From 2019 to 2022 his wife’s mother, who had dementia, lived with them, and the family cared for her at home until a care facility became the best choice for everyone. He wrote <em>Caring Without Disappearing</em> for the family members still in the middle of it.</p>
+  <p><em>30 Days of Prayer &amp; Devotion</em> grew out of his conviction that prayer is not reserved for the super-spiritual. It is an open door for ordinary people with real lives, real burdens, and real hopes.</p>
+  <div class="facts"><span>Husband · 36 years</span><span>Father of six</span><span>Musician &amp; songwriter</span><span>Family caregiver</span></div>
+ </div>
+</div></section>
+
+<div class="quote"><div class="wrap">
+ <blockquote>“That you would close this journal knowing that God hears, God answers, and God remembers.”</blockquote>
+ <cite>R.J. DEAL · HIS PRAYER FOR EVERY READER</cite>
+</div></div>
+
+<section class="news" id="news"><div class="wrap" style="max-width:720px">
+ <div class="eyebrow">Free for caregivers</div>
+ <h2>Get the free weekly care planner</h2>
+ <p>A printable weekly planner and daily care log to bring a little shape back to your week. Enter your name and you’ll get it right away, plus an occasional note of encouragement from R.J.</p>
+ <form id="newsf"><input type="text" placeholder="Your first name" aria-label="Your first name"><button class="btn gold" type="submit">Send me the planner</button></form>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b>R.J. Deal</b><br>Published by Spirit Over Might</div>
+ <div>© 2026 R.J. Deal · Sample website, preview only</div>
+</div></footer>
+
+<script src="page-flip.browser.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function closePv(){ $('pv').hidden=true; $('badge').hidden=false; try{sessionStorage.setItem('pvseen','1')}catch(e){} }
+$('pvok').onclick=closePv;
+$('badge').onclick=()=>{ $('pv').hidden=false; $('badge').hidden=true; };
+try{ if(sessionStorage.getItem('pvseen')) closePv(); }catch(e){}
+let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),3000); }
+document.querySelectorAll('.demo').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('On your live website, this opens the book’s Amazon page.')}));
+$('order').addEventListener('submit',e=>{e.preventDefault();toast('On your live website, readers complete their signed-copy order here.')});
+$('newsf').addEventListener('submit',e=>{e.preventDefault();toast('On your live website, the free planner is sent to the reader automatically.')});
+const nav=$('nav'); addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+$('menu').onclick=()=>$('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('links').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// flipbook
+const SETS=[
+ {pages:['cover1','p6','p7','p8','p9','p10','p11','p12','p13','p18','p19','back1'],note:'Tap the page corners or drag to turn pages.'},
+ {pages:['cover2','back2'],note:'Front and back cover. Inside pages appear here once the devotional is published.'}
+];
+let cur=0,pf; const holder=$('fbh');
+function mount(){
+ if(pf){try{pf.destroy()}catch(e){}pf=null}
+ holder.innerHTML='';
+ const root=document.createElement('div'); holder.appendChild(root);
+ const P=SETS[cur].pages;
+ root.innerHTML=P.map(p=>`<div class="fp"><img src="img/${p}.jpg" alt="Sample page" draggable="false"></div>`).join('');
+ const mob=innerWidth<760;
+ let ph=mob?Math.round(Math.min(innerWidth-48,380)*1.5):540, pw=Math.round(ph/1.5);
+ holder.style.height=ph+'px';
+ pf=new St.PageFlip(root,{width:pw,height:ph,size:'fixed',showCover:true,usePortrait:mob,maxShadowOpacity:.45,flippingTime:850,showPageCorners:true,mobileScrollSupport:true,autoSize:true});
+ pf.loadFromHTML(root.querySelectorAll('.fp'));
+ const upd=()=>{const i=pf.getCurrentPageIndex(),n=P.length; $('count').textContent=(pf.getOrientation()==='portrait'||i===0||i===n-1)?`Page ${i+1} of ${n}`:`Pages ${i+1}–${Math.min(i+2,n)} of ${n}`};
+ pf.on('flip',upd); upd();
+ $('fbnote').textContent=SETS[cur].note;
+ holder.dataset.m=mob?'1':'0';
+}
+function setTab(t){cur=t; document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.t===t)); mount();}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(+b.dataset.t));
+document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>setTab(+a.dataset.tab)));
+$('prev').onclick=()=>pf&&pf.flipPrev();
+$('next').onclick=()=>pf&&pf.flipNext();
+mount();
+let r; addEventListener('resize',()=>{clearTimeout(r);r=setTimeout(()=>{if((innerWidth<760)!==(holder.dataset.m==='1'))mount()},250)});
+</script>
+</body>
+</html>
