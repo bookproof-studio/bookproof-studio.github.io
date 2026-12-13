@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Three Dots · Dear Emotions, I Hear You · Nouran Bahaa</title>
+<meta name="description" content="Three Dots: Dear Emotions, I Hear You. A little book of poetry and psychology by Nouran Bahaa.">
+<style>
+@font-face{font-family:Mar;src:url(fonts/Marcellus-Regular.ttf)}
+@font-face{font-family:Pop;src:url(fonts/Poppins-Regular.ttf)}
+@font-face{font-family:Pop;src:url(fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:Pop;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+:root{--wine:#4f1420;--wine2:#62202c;--wine3:#7a2a38;--olive:#5d5023;--olive2:#8a7a3e;--sand:#d9c08a;--pink:#f3b4c6;--blush:#fbe8ee;--cream:#faf5ee;--ink:#341319;--soft:#cdb9ae;--line:rgba(217,192,138,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pop,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.eyebrow{font-family:Pop;font-weight:500;font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--olive2)}
+h1,h2,h3,h4{font-family:Mar;font-weight:400;line-height:1.15;letter-spacing:.02em}
+h2{font-size:clamp(30px,4vw,44px);margin:.3em 0 .5em}
+.dots{display:flex;flex-direction:column;align-items:center;gap:7px;margin:18px 0}
+.dots i{display:block;border-radius:50%;background:var(--olive)}
+.dots i:nth-child(1){width:15px;height:15px}.dots i:nth-child(2){width:10px;height:10px}.dots i:nth-child(3){width:5px;height:5px}
+.dots.light i{background:var(--sand)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:Pop;font-weight:500;font-size:15.5px;letter-spacing:.04em;padding:13px 26px;border-radius:999px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sand{background:var(--sand);color:var(--wine)}
+.btn.ghost{border-color:rgba(250,245,238,.55);color:var(--cream);background:transparent}
+.btn.ghost:hover{background:rgba(250,245,238,.1)}
+.btn.line{border-color:var(--wine2);color:var(--wine2);background:transparent}
+.btn.line:hover{background:var(--wine2);color:var(--cream)}
+.btn.sm{padding:9px 18px;font-size:14.5px}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(79,20,32,.96);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:Mar;font-size:22px;color:var(--cream);text-decoration:none;letter-spacing:.12em}
+#links{display:flex;gap:26px;font-size:14.5px;letter-spacing:.06em}
+#links a{color:var(--cream);text-decoration:none;opacity:.88}
+#links a:hover{opacity:1;color:var(--sand)}
+#menu{display:none;background:none;border:0;color:var(--cream);font-size:28px;cursor:pointer}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:var(--cream);overflow:hidden;background:var(--wine)}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) center/cover;opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 45%,rgba(79,20,32,.15),rgba(52,12,20,.85) 75%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:120px 0 80px}
+.hero h1{font-size:clamp(46px,7vw,86px);letter-spacing:.08em;margin:.15em 0 .05em;color:#f1e3c4}
+.hero .tag{font-family:Mar;font-size:clamp(18px,2vw,23px);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+.hero p.lead{font-size:clamp(16px,1.5vw,18px);color:#ead7cf;max-width:31em;margin-top:22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero .dots{align-items:flex-start;margin:22px 0 0}
+.stage{justify-self:center;perspective:1600px}
+.book3d{position:relative;width:min(340px,70vw);transform:rotateY(-24deg) rotateX(3deg);transform-style:preserve-3d;transition:transform .7s}
+.book3d:hover{transform:rotateY(-10deg) rotateX(2deg)}
+.book3d img{border-radius:2px 5px 5px 2px;box-shadow:30px 40px 60px -20px rgba(0,0,0,.6)}
+.book3d::before{content:"";position:absolute;top:1%;bottom:1%;right:-10px;width:12px;background:repeating-linear-gradient(90deg,#f4ece0 0 1px,#ded3c3 1px 2px);transform:rotateY(90deg) translateZ(-6px);transform-origin:left}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.3em;color:var(--soft);text-decoration:none}
+/* strip */
+.strip{background:var(--olive);color:var(--cream);padding:28px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.strip b{font-family:Mar;font-weight:400;font-size:20px;display:block;color:#f1e3c4;letter-spacing:.05em}
+.strip span{font-size:14.5px;color:#e4dcc0}
+section{padding:96px 0}
+/* book */
+.book{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.cv{position:relative}
+.cv img{border-radius:3px;box-shadow:0 30px 60px -18px rgba(79,20,32,.55),0 8px 18px rgba(79,20,32,.2)}
+.cv .badge{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--olive);color:var(--cream);font-size:11.5px;letter-spacing:.16em;padding:7px 14px;border-radius:3px}
+.book h3{font-size:clamp(32px,3.8vw,46px);letter-spacing:.08em;color:var(--wine)}
+.book .sub{font-family:Mar;letter-spacing:.14em;text-transform:uppercase;color:var(--olive2);margin-bottom:1.1em;font-size:15px}
+.book p{margin-bottom:1em}
+.pull{font-family:Mar;font-size:23px;line-height:1.45;color:var(--wine3);margin:.2em 0 1em}
+.ticks{list-style:none;margin:1.1em 0 1.5em;display:grid;gap:7px}
+.ticks li{padding-left:26px;position:relative}
+.ticks li::before{content:"";position:absolute;left:6px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--olive2)}
+.formats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
+.fmt{border:1px solid #e5d6cb;border-radius:12px;padding:11px 16px;min-width:165px;background:#fff}
+.fmt small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#8d7c74}
+.fmt a{font-weight:500;font-size:15.5px;color:var(--wine2);text-decoration:none}
+.fmt a:hover{color:var(--olive2)}
+.fmt.soon a{color:#9c8b83}
+/* letter */
+.letter{background:linear-gradient(180deg,var(--blush),var(--cream))}
+.lcard{max-width:760px;margin:0 auto;background:#fff;border-radius:22px;padding:54px 56px;box-shadow:0 30px 60px -40px rgba(79,20,32,.45);text-align:center;border:1px solid #f1dbe2}
+.lcard .hi{font-family:Mar;font-size:30px;color:var(--wine)}
+.lcard p{color:#5a3b40;margin-top:1em;text-align:left}
+.lcard .sig{font-family:Mar;font-size:20px;color:var(--olive);margin-top:1.4em;text-align:right}
+/* poems */
+.poems{background:var(--wine);color:var(--cream);position:relative;overflow:hidden}
+.poems::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(217,192,138,.16),transparent 60%)}
+.poems .wrap{position:relative}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:34px 0 36px}
+.tabs button{font:inherit;font-size:14px;letter-spacing:.06em;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#ecdccf;cursor:pointer}
+.tabs button.on{background:var(--sand);color:var(--wine);border-color:var(--sand)}
+.pset{display:none;grid-template-columns:repeat(3,1fr);gap:26px}
+.pset.on{display:grid}
+.poem{background:rgba(250,245,238,.06);border:1px solid var(--line);border-radius:18px;padding:30px 28px}
+.poem h4{font-size:22px;color:#f1e3c4;margin-bottom:.6em;letter-spacing:.04em}
+.poem p{font-size:16px;line-height:1.85;color:#ead7cf}
+.readme{font-family:Mar;text-align:center;color:var(--sand);font-size:19px;margin-top:-8px;margin-bottom:26px;min-height:1.6em}
+/* inside */
+.inside-sec{background:var(--olive);color:var(--cream)}
+.inside-sec .wrap{text-align:center}
+#fbh{margin:26px auto 0;display:flex;justify-content:center}
+.fp{background:#fff}
+.fp img{width:100%;height:100%;object-fit:cover}
+.fbnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px;font-size:15px;color:#e4dcc0}
+.fbnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(250,245,238,.5);background:none;color:var(--cream);font-size:20px;cursor:pointer}
+.fbnav button:hover{background:var(--sand);color:var(--wine);border-color:var(--sand)}
+.fbnote{margin-top:12px;font-size:14px;color:#e4dcc0}
+/* signed */
+.signed .sg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+form.f{background:#fff;border:1px solid #ecdcd2;border-radius:18px;padding:28px;box-shadow:0 24px 50px -32px rgba(79,20,32,.5)}
+form.f label{display:block;font-weight:500;font-size:14px;letter-spacing:.03em;color:#6b4c50;margin:12px 0 5px}
+form.f select,form.f input,form.f textarea{width:100%;font:inherit;font-size:15.5px;padding:10px 13px;border:1px solid #e3d2c8;border-radius:10px;background:#fffaf7}
+form.f .row{display:grid;grid-template-columns:1fr 110px;gap:12px}
+.secure{font-size:13px;color:#8d7c74;margin-top:12px;text-align:center}
+/* about */
+.about{background:var(--pink);color:var(--ink)}
+.agrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.apage{border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(79,20,32,.5);max-width:380px;justify-self:center}
+.about h2{color:var(--wine)}
+.about p{color:#4a2a2f;margin-bottom:1em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.facts span{border:1px solid rgba(79,20,32,.3);border-radius:999px;padding:6px 15px;font-size:14px;color:var(--wine)}
+.quote{text-align:center;padding:96px 0;background:var(--wine2);color:var(--cream)}
+.quote blockquote{font-family:Mar;font-size:clamp(26px,3.4vw,40px);line-height:1.35;max-width:820px;margin:0 auto;color:#f1e3c4}
+.quote cite{display:block;margin-top:16px;font-style:normal;font-size:12.5px;letter-spacing:.26em;color:var(--sand)}
+.news{text-align:center}
+.news form{display:flex;gap:10px;max-width:540px;margin:24px auto 0}
+.news input{flex:1;font:inherit;font-size:15.5px;padding:13px 18px;border:1px solid #e3d2c8;border-radius:999px;background:#fff}
+.news .btn.sand{background:var(--wine);color:var(--cream)}
+footer{background:#2c0b12;color:var(--soft);padding:44px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+footer b{font-family:Mar;font-weight:400;color:var(--cream);font-size:20px;letter-spacing:.1em}
+/* sample notice */
+.pv{position:fixed;inset:0;z-index:90;background:rgba(30,6,12,.74);display:flex;align-items:center;justify-content:center;padding:20px}
+.pv[hidden]{display:none}
+.pv .box{position:relative;background:var(--cream);max-width:520px;border-radius:18px;padding:34px 32px;text-align:center;box-shadow:0 40px 80px rgba(0,0,0,.45);border-top:4px solid var(--olive)}
+.pv h3{font-size:26px;margin:.4em 0 .5em;color:var(--wine)}
+.pv p{font-size:15.5px;color:#5a3b40;margin-bottom:.8em}
+.pv .x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:26px;color:#8d7c74;cursor:pointer}
+#badge{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--olive);color:var(--cream);font-size:11px;letter-spacing:.12em;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:95;background:var(--wine);color:var(--cream);font-size:15px;padding:14px 22px;border-radius:12px;border:1px solid var(--line);transition:.35s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){
+ #links{position:fixed;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(79,20,32,.98);padding:8px 0;display:none}
+ #links.open{display:flex}
+ #links a{padding:14px 6vw}
+ #menu{display:block}
+ .hero .wrap,.book,.agrid,.signed .sg{grid-template-columns:1fr}
+ .hero .wrap{padding-top:110px;gap:36px;text-align:center}
+ .hero .cta{justify-content:center}.hero .dots{align-items:center}
+ .hero p.lead{margin-left:auto;margin-right:auto}
+ .book3d{width:min(250px,62vw)}
+ .cv{max-width:320px;margin:0 auto}
+ .pset{grid-template-columns:1fr}
+ .strip .wrap{grid-template-columns:1fr;gap:14px}
+ .scrollcue{display:none}
+ section{padding:70px 0}
+ .book{gap:40px}
+ .lcard{padding:36px 26px}
+}
+@media (max-width:520px){ body{font-size:16px} .news form{flex-direction:column} form.f{padding:22px} }
+</style>
+</head>
+<body>
+
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvt">
+ <div class="box">
+  <button class="x" id="pvx" aria-label="Close">&times;</button>
+  <div class="eyebrow">Sample website</div>
+  <h3 id="pvt">Made for Nouran Bahaa</h3>
+  <p>This is a private sample of what a website for <em>Three Dots</em> could look like. It is not published or listed anywhere.</p>
+  <p>Everything works as a preview: read the poems, flip through the pages, try the signed-copy form, and tap the buttons to see what each one would do on your live site.</p>
+  <button class="btn sand" id="pvok" style="background:var(--wine);color:var(--cream)">View the sample</button>
+ </div>
+</div>
+<button id="badge" hidden>SAMPLE WEBSITE · PREVIEW ONLY</button>
+<div id="toast"></div>
+
+<nav id="nav"><div class="wrap">
+ <a class="brand" href="#top">THREE DOTS</a>
+ <div id="links"><a href="#book">The Book</a><a href="#letter">A Message</a><a href="#poems">Poems</a><a href="#inside">Look Inside</a><a href="#signed">Signed Copies</a><a href="#about">About Nouran</a></div>
+ <button id="menu" aria-label="Menu">&#9776;</button>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="bg"></div>
+ <div class="wrap">
+  <div>
+   <div class="eyebrow" style="color:var(--sand)">Poetry · Psychology · Nouran Bahaa</div>
+   <h1>THREE DOTS</h1>
+   <div class="tag">Dear Emotions, I Hear You</div>
+   <p class="lead">A little book that is your safe corner. A place to read, feel, and maybe even write. Inspired by Plutchik’s Wheel of Emotions, where feelings first speak to you, and then bloom into poems.</p>
+   <div class="cta"><a class="btn sand" href="#book">Get the book</a><a class="btn ghost" href="#poems">Read a few poems</a></div>
+   <div class="dots light"><i></i><i></i><i></i></div>
+  </div>
+  <div class="stage"><div class="book3d"><img src="img/front.jpg" alt="Three Dots book cover" width="900" height="1276"></div></div>
+ </div>
+ <a class="scrollcue" href="#book">SCROLL ▾</a>
+</header>
+
+<div class="strip"><div class="wrap">
+ <div><b>Part I · Let’s Speak</b><span>Emotions talking to you, like a close friend</span></div>
+ <div><b>Part II · Poetry Blooming</b><span>Where emotions become soft little poems</span></div>
+ <div><b>Express Yourself</b><span>Pages left for your own words</span></div>
+</div></div>
+
+<section id="book"><div class="wrap">
+ <article class="book reveal">
+  <div class="cv"><span class="badge">PAPERBACK · KINDLE</span><img src="img/front.jpg" alt="Three Dots cover" width="900" height="1276"></div>
+  <div>
+   <div class="eyebrow">The Book</div>
+   <h3>THREE DOTS</h3>
+   <div class="sub">Dear Emotions, I Hear You</div>
+   <div class="pull">What if the reason you feel overwhelmed isn’t because you’re “too emotional,” but because no one ever taught you how to read what you feel?</div>
+   <p>We are fluent in logic, trained in achievement. But emotionally? This book is not about fixing yourself. It’s about understanding yourself: a small, safe space to meet yourself without judgment.</p>
+   <ul class="ticks">
+    <li>Emotions that speak to you in their own words</li>
+    <li>Poems for grief, joy, fear, trust, anger and more</li>
+    <li>“Read me when…” guides for the moment you need them</li>
+    <li>Pages to express yourself, on paper</li>
+   </ul>
+   <div class="formats">
+    <div class="fmt"><small>Paperback</small><a class="demo" data-s="Amazon" href="#">Buy on Amazon →</a></div>
+    <div class="fmt"><small>Kindle eBook</small><a class="demo" data-s="Amazon Kindle" href="#">Buy on Amazon →</a></div>
+    <div class="fmt soon"><small>Paperback</small><a class="demo" data-s="Lulu" href="#">Lulu · coming soon</a></div>
+    <div class="fmt soon"><small>Bookstores</small><a class="demo" data-s="Barnes &amp; Noble and other bookstores" href="#">Bookstores · coming soon</a></div>
+   </div>
+   <a class="btn line sm" href="#inside">Look inside</a>
+  </div>
+ </article>
+</div></section>
+
+<section class="letter" id="letter"><div class="wrap">
+ <div class="lcard reveal">
+  <div class="eyebrow">A Message for You</div>
+  <div class="dots"><i></i><i></i><i></i></div>
+  <div class="hi">Hey you,</div>
+  <p>Emotions can be confusing, right? But what if I told you you have always known how to name them… you just didn’t realize it? This little book is your safe corner. A place to read, feel, and maybe even write.</p>
+  <p>One day, I decided to mix my love for poetry and psychology and something clicked. Part I feels like a conversation, like your closest friend trying to put feelings into words. Part II? That is where emotions become poems, echoing things we all feel but rarely say out loud.</p>
+  <p>Some pages may seem like a mirror. Others, like a hug. And “Three Dots”? They are a clue. About pause, depth, and everything we leave unsaid.</p>
+  <div class="sig">Nouran</div>
+ </div>
+</div></section>
+
+<section class="poems" id="poems"><div class="wrap">
+ <div style="text-align:center" class="reveal">
+  <div class="eyebrow" style="color:var(--sand)">Poetry Blooming</div>
+  <h2 style="color:#f1e3c4">Read me when…</h2>
+  <p style="color:#ead7cf;max-width:640px;margin:0 auto">Pick a feeling. Every chapter of Part II opens with a little note telling you when to read it.</p>
+ </div>
+ <div class="tabs" id="tabs"><button class="on" data-k="g">Grief &amp; Sadness</button><button data-k="j">Joy &amp; Serenity</button><button data-k="f">Fear &amp; Doubt</button><button data-k="t">Trust &amp; Admiration</button></div>
+ <div class="readme" id="readme"></div>
+ <div class="pset on" data-k="g" data-r="the ache doesn’t have a name.">
+  <div class="poem"><h4>Mourning Whispers</h4><p>Silent whispers of grief fill the air,<br>Sorrow’s melody, heavy with despair.<br>Yet within the pain, strength begins to rise,<br>Guiding tears to solace, where healing lies.</p></div>
+  <div class="poem"><h4>Fragments of Sadness</h4><p>Broken pieces of sadness scatter and fall,<br>A shattered heart’s tale, revealing it all.<br>Yet from the fragments, strength starts to grow,<br>Mending the soul, with resilience to show.</p></div>
+  <div class="poem"><h4>Pensive Reflections</h4><p>In the mirror’s gaze, reflections of pain,<br>Eyes that have witnessed sadness remain.<br>But in each tear, a story unfolds,<br>A journey of healing, where strength unfolds.</p></div>
+ </div>
+ <div class="pset" data-k="j" data-r="you are smiling at the ceiling and your heart is louder than your thoughts.">
+  <div class="poem"><h4>Ecstasy’s Embrace</h4><p>In the realm of ecstasy, hearts take flight,<br>Pure happiness, like a soaring kite.<br>Laughter’s melody, in overjoy release,<br>Savoring moments, where worries cease.</p></div>
+  <div class="poem"><h4>Radiant Joy</h4><p>In the depths of joy, smiles shine bright,<br>Radiant beams, like rays of light.<br>Heart’s laughter echoes, in joyful refrain,<br>Bathing in happiness, free from all pain.</p></div>
+  <div class="poem"><h4>Serene Tranquility</h4><p>In the stillness of serenity’s embrace,<br>Peaceful whispers, a gentle grace.<br>Soul finds comfort, in tranquil repose,<br>Amidst life’s chaos, serenity flows.</p></div>
+ </div>
+ <div class="pset" data-k="f" data-r="your mind turns against you and calls it logic.">
+  <div class="poem"><h4>Shadows of Terror</h4><p>In the depths of darkness, terror takes form,<br>Fear’s chilling whispers, a relentless storm.<br>Heart racing, breath fleeting, in shadows we tread,<br>Haunted by the echoes of dread.</p></div>
+  <div class="poem"><h4>Shivers</h4><p>Chilling whispers, down the spine they crawl,<br>Fear’s icy grip, casting a dark morale,<br>Heart pounds fast, in terror’s domain,<br>Shivers of fear, like an endless refrain.</p></div>
+  <div class="poem"><h4>Doubtful Whispers</h4><p>Whispers of doubt, in the background hum,<br>Apprehension’s grip, making us feel numb.<br>But we listen to our hearts and trust the day,<br>Pushing through the worry, finding our way.</p></div>
+ </div>
+ <div class="pset" data-k="t" data-r="admiration turns into curiosity, and curiosity turns into something deeper.">
+  <div class="poem"><h4>Painted in Awe</h4><p>Like a painting that takes our breath away,<br>Admiration colors the moments of our day.<br>When we look up to someone with love so true,<br>Admiration’s sweet feeling, in everything they do.</p></div>
+  <div class="poem"><h4>Anchor of the Heart</h4><p>Trust is a promise, a hand to hold,<br>It’s worth more than silver, more precious than gold.<br>With trust in our hearts, we can conquer any test,<br>A bond that’s unbreakable, standing the toughest quest.</p></div>
+  <div class="poem"><h4>The Thrill of Acceptance</h4><p>Anticipation is like a drumroll’s beat,<br>It quickens our pulse, it’s oh so neat.<br>It fills us with dreams, with spirits so bright,<br>Anticipation’s joy, like a kite in flight.</p></div>
+ </div>
+ <div style="text-align:center;margin-top:40px"><a class="btn sand" href="#book">Read the whole book</a></div>
+</div></section>
+
+<section class="inside-sec" id="inside"><div class="wrap">
+ <div class="eyebrow" style="color:var(--sand)">Look Inside</div>
+ <h2>Flip through before you buy</h2>
+ <div id="fbh"></div>
+ <div class="fbnav"><button id="prev" aria-label="Previous page">‹</button><span id="count"></span><button id="next" aria-label="Next page">›</button></div>
+ <div class="fbnote">Tap the page corners or drag to turn pages.</div>
+</div></section>
+
+<section class="signed" id="signed"><div class="wrap sg">
+ <div class="reveal">
+  <div class="eyebrow">Signed Copies</div>
+  <h2 style="color:var(--wine)">A copy signed by Nouran</h2>
+  <p>Order a signed copy for yourself, or as a gift for someone who feels a lot and says little. Add a name and Nouran will write a personal note inside before it ships.</p>
+  <ul class="ticks">
+   <li>Signed and personalised by the author</li>
+   <li>A thoughtful gift for friends, students and book clubs</li>
+   <li>Group orders for workshops and events</li>
+  </ul>
+ </div>
+ <form class="f reveal" id="order">
+  <label for="obk">Choose</label>
+  <select id="obk"><option>Three Dots, signed paperback</option><option>Group order (5 or more copies)</option></select>
+  <div class="row">
+   <div><label for="onm">Sign it to (optional)</label><input id="onm" placeholder="e.g. For Lina"></div>
+   <div><label for="oq">Quantity</label><input id="oq" type="number" min="1" value="1"></div>
+  </div>
+  <label for="ont">A note for Nouran (optional)</label>
+  <textarea id="ont" rows="2" placeholder="e.g. It’s a birthday gift for my sister"></textarea>
+  <button class="btn sand" style="width:100%;justify-content:center;margin-top:18px;background:var(--wine);color:var(--cream)" type="submit">Order signed copy</button>
+  <div class="secure">Secure checkout by card or PayPal on your live site</div>
+ </form>
+</div></section>
+
+<section class="about" id="about"><div class="wrap agrid">
+ <div class="apage reveal"><img src="img/p36.jpg" alt="About the author page from Three Dots" width="760" height="1078"></div>
+ <div class="reveal">
+  <div class="eyebrow" style="color:var(--wine3)">About the Author</div>
+  <h2>I am Nouran</h2>
+  <p>My name means “light,” which inspired me to always chase the light, even in complete darkness. Especially on days when feelings do not come with instructions.</p>
+  <p>I am proudly Egyptian, but I have spent most of my life in Slovenia. Growing up between cultures makes you a Third Culture Kid: confusing, enriching, and grounding. A beautiful kind of complicated.</p>
+  <p>Now back to you: ready, set, feel! May this journey gently guide you toward knowing and loving yourself just a little bit more.</p>
+  <div class="facts"><span>Poetry &amp; psychology</span><span>Egyptian in Slovenia</span><span>Third Culture Kid</span></div>
+ </div>
+</div></section>
+
+<div class="quote"><div class="wrap">
+ <div class="dots light" style="margin-bottom:26px"><i></i><i></i><i></i></div>
+ <blockquote>“Some pages may seem like a mirror. Others, like a hug.”</blockquote>
+ <cite>NOURAN BAHAA · THREE DOTS</cite>
+</div></div>
+
+<section class="news" id="news"><div class="wrap" style="max-width:740px">
+ <div class="eyebrow">Stay close</div>
+ <h2 style="color:var(--wine)">Notes from Nouran</h2>
+ <p>Leave your first name to hear about new poems, readings and the next book.</p>
+ <form id="newsf"><input type="text" placeholder="Your first name" aria-label="Your first name"><button class="btn sand" type="submit">Keep me posted</button></form>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b>THREE DOTS</b><br>Dear Emotions, I Hear You · by Nouran Bahaa</div>
+ <div>© 2026 Nouran Bahaa · Sample website, preview only</div>
+</div></footer>
+
+<script src="page-flip.browser.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function closePv(){ $('pv').hidden=true; $('badge').hidden=false; try{sessionStorage.setItem('pvseen','1')}catch(e){} }
+$('pvok').onclick=closePv; $('pvx').onclick=closePv;
+$('badge').onclick=()=>{ $('pv').hidden=false; $('badge').hidden=true; };
+try{ if(sessionStorage.getItem('pvseen')) closePv(); }catch(e){}
+let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),3400); }
+document.querySelectorAll('.demo').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('On your live website, this opens the book on '+a.dataset.s.replace('&amp;','&')+'.')}));
+$('order').addEventListener('submit',e=>{e.preventDefault();toast('On your live website, readers complete their signed-copy order here.')});
+$('newsf').addEventListener('submit',e=>{e.preventDefault();toast('On your live website, readers join your list here.')});
+const nav=$('nav'); addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+$('menu').onclick=()=>$('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('links').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// poems tabs
+function showSet(k){ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k)); let r=''; document.querySelectorAll('.pset').forEach(s=>{const on=s.dataset.k===k; s.classList.toggle('on',on); if(on) r=s.dataset.r}); $('readme').textContent='Read me when '+r; }
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showSet(b.dataset.k)); showSet('g');
+// flipbook
+const P=['front','p1','p3','p4','p5','p7','p8','p16','p17','p19','p25','p30','p36','back'];
+let pf; const holder=$('fbh'); const R=1.4185;
+function mount(){
+ if(pf){try{pf.destroy()}catch(e){}pf=null}
+ holder.innerHTML='';
+ const root=document.createElement('div'); holder.appendChild(root);
+ root.innerHTML=P.map(p=>`<div class="fp"><img src="img/${p}.jpg" alt="Page from Three Dots" draggable="false"></div>`).join('');
+ const mob=innerWidth<760;
+ let ph=mob?Math.round(Math.min(innerWidth-48,380)*R):560, pw=Math.round(ph/R);
+ holder.style.height=ph+'px';
+ pf=new St.PageFlip(root,{width:pw,height:ph,size:'fixed',showCover:true,usePortrait:mob,maxShadowOpacity:.45,flippingTime:850,showPageCorners:true,mobileScrollSupport:true,autoSize:true});
+ pf.loadFromHTML(root.querySelectorAll('.fp'));
+ const upd=()=>{const i=pf.getCurrentPageIndex(),n=P.length; $('count').textContent=(pf.getOrientation()==='portrait'||i===0||i===n-1)?`Page ${i+1} of ${n}`:`Pages ${i+1}–${Math.min(i+2,n)} of ${n}`};
+ pf.on('flip',upd); upd();
+ holder.dataset.m=mob?'1':'0';
+}
+$('prev').onclick=()=>pf&&pf.flipPrev();
+$('next').onclick=()=>pf&&pf.flipNext();
+mount();
+let r; addEventListener('resize',()=>{clearTimeout(r);r=setTimeout(()=>{if((innerWidth<760)!==(holder.dataset.m==='1'))mount()},250)});
+</script>
+</body>
+</html>
