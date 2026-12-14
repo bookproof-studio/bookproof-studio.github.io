@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stories · LINGER</title>
+<meta name="description" content="Rooted in Road and documentary films by Farzad Farhadi.">
+<link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/linger.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="top plain" id="top"><div class="wrap">
+  <a class="brand" href="index.html"><b>LINGER</b><small>Farzad Farhadi</small></a>
+  <button class="menu" id="menu" aria-label="Open menu">Menu</button>
+  <ul class="nav" id="links"><li><a href="idea.html">The Idea</a></li><li><a href="journeys.html">Journeys</a></li><li><a href="photographs.html">Photographs</a></li><li><a href="stories.html" class="on">Stories</a></li><li><a href="about.html">About</a></li></ul>
+</div></header>
+<section style="padding-top:170px"><div class="wrap">
+  <div class="text reveal">
+    <div class="eyebrow">Stories</div>
+    <h1 style="margin-top:18px">Some journeys<span class="hand">become stories.</span></h1>
+    <p class="lead" style="margin-top:24px">After many years on the road, some of the journeys found their way into a book and into films.</p>
+  </div>
+</div></section>
+
+<section class="t-cream" id="book"><div class="wrap book">
+  <img class="cov reveal" src="img/cover.jpg" alt="Rooted in Road by Farzad Farhadi" width="800" height="1280" loading="lazy">
+  <div class="text reveal">
+    <div class="eyebrow">The book</div>
+    <h2 style="margin-top:16px">Rooted in Road</h2>
+    <p style="font-style:italic;color:var(--muted);margin-top:8px">How forty years of nomadic life taught me the meaning of home, freedom and belonging</p>
+    <div class="line"></div>
+    <p>Born in Iran and later starting over in Denmark, Farzad Farhadi crossed borders as a refugee before setting out on a lifelong journey across the world. Traveling slowly, simply, and on an ordinary income, he crossed high mountain passes, shared simple meals with strangers and lived among the Kogi people in the cloud forests of Colombia.</p>
+    <p>It is not a guidebook or a list of famous sights, but a true, deeply human story about curiosity, survival, and learning to question the rules we are handed in life.</p>
+    <div class="buys"><a class="more demo" href="#">Paperback</a><a class="more demo" href="#">Hardcover</a><a class="more demo" href="#">Kindle</a><a class="more demo" href="#" data-msg="On the live website, readers can request a signed copy here.">Signed copy</a></div>
+  </div>
+</div>
+<div class="wrap center" style="margin-top:110px">
+  <div class="eyebrow">Look inside</div>
+  <h3 style="margin-top:14px">Turn the first pages</h3>
+  <div class="fb" id="fbh"></div>
+  <div class="fbc"><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></div>
+</div></section>
+
+<section id="films"><div class="wrap">
+  <div class="text reveal">
+    <div class="eyebrow">Films</div>
+    <h2 style="margin-top:16px">Stories in motion</h2>
+    <p class="lead" style="margin-top:22px">Documentary films about the communities that stayed with Farzad most.</p>
+  </div>
+  <div class="films">
+    <div class="film demo reveal" data-msg="On the live website, the film plays here."><div class="f" style="background-image:url(img/l-kuna.jpg)"></div><h3>The Kuna</h3><p>An island people and their way of keeping traditions alive.</p></div>
+    <div class="film demo reveal" data-msg="On the live website, the film plays here."><div class="f" style="background-image:url(img/l-machu.jpg)"></div><h3>The Andes</h3><p>Mountain roads, old stones and the people who live among them.</p></div>
+    <div class="film demo reveal" data-msg="On the live website, the film plays here."><div class="f" style="background-image:url(img/l-iguana.jpg)"></div><h3>Gal&aacute;pagos</h3><p>Islands where time still moves at its own pace.</p></div>
+  </div>
+</div></section>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="index.html"><b>LINGER</b><small>Farzad Farhadi</small></a>
+      <p style="margin-top:22px;max-width:400px">A small space dedicated to the idea that travel is better when it is slower, deeper, and truly your own, at any age.</p>
+    </div>
+    <div><h4>Explore</h4><ul>
+      <li><a href="idea.html#philosophy">Philosophy</a></li><li><a href="idea.html#why">Why Slow Travel</a></li>
+      <li><a href="idea.html#for-you">For Older Travelers</a></li><li><a href="idea.html#begin">How to Begin</a></li>
+      <li><a href="journeys.html">Journeys</a></li></ul></div>
+    <div><h4>Remember</h4><ul><li>Stay longer</li><li>Rush less</li><li>Feel more</li><li>Come home different</li></ul></div>
+  </div>
+  <div class="base"><span>&copy; 2026 Linger. Made for people who prefer depth to distance.</span><span class="hand">Travel is time for yourself.</span></div>
+</div></footer>
+<div class="pvnote">Private preview</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+document.querySelectorAll('.demo').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast(a.dataset.msg||'On the live website, this opens the real page.')}));
+const hdr=$('top');if(!hdr.classList.contains('plain')){const f=()=>hdr.classList.toggle('solid',scrollY>60);addEventListener('scroll',f,{passive:true});f()}
+$('menu').onclick=()=>$('links').classList.toggle('open');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
+</script>
+<script src="page-flip.browser.js"></script>
+<script>
+(function(){const P=['p1','p6','p7','p8','p9','p86','p87','p88','p89','p90','p91'];const h=$('fbh');let pf;
+function mount(){if(pf){try{pf.destroy()}catch(e){}}h.innerHTML='';const r=document.createElement('div');h.appendChild(r);
+r.innerHTML=P.map(p=>`<div class="fp"><img src="img/${p}.jpg" alt="Sample page" draggable="false"></div>`).join('');
+const mob=innerWidth<760;const ph=mob?Math.round(Math.min(innerWidth-64,360)*1.5):500,pw=Math.round(ph/1.5);h.style.height=ph+'px';
+pf=new St.PageFlip(r,{width:pw,height:ph,size:'fixed',showCover:true,usePortrait:mob,maxShadowOpacity:.35,flippingTime:900,showPageCorners:true,mobileScrollSupport:true});
+pf.loadFromHTML(r.querySelectorAll('.fp'));const u=()=>{const i=pf.getCurrentPageIndex();$('count').textContent=`Page ${i+1} of ${P.length}`};pf.on('flip',u);u()}
+$('prev').onclick=()=>pf&&pf.flipPrev();$('next').onclick=()=>pf&&pf.flipNext();mount();h.dataset.m=innerWidth<760?'1':'0';
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const m=innerWidth<760?'1':'0';if(m!==h.dataset.m){h.dataset.m=m;mount()}},250)})})();
+</script>
+</body>
+</html>

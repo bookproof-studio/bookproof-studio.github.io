@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>About Farzad Farhadi · LINGER</title>
+<meta name="description" content="Farzad Farhadi, a traveller of forty-two years.">
+<link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/linger.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="top plain" id="top"><div class="wrap">
+  <a class="brand" href="index.html"><b>LINGER</b><small>Farzad Farhadi</small></a>
+  <button class="menu" id="menu" aria-label="Open menu">Menu</button>
+  <ul class="nav" id="links"><li><a href="idea.html">The Idea</a></li><li><a href="journeys.html">Journeys</a></li><li><a href="photographs.html">Photographs</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html" class="on">About</a></li></ul>
+</div></header>
+<section style="padding-top:170px"><div class="wrap split narrowimg">
+  <figure class="ph reveal"><img src="img/l-traveller.jpg" alt="Farzad Farhadi in Patagonia" width="1000" height="1776"><figcaption>Patagonia, Argentina</figcaption></figure>
+  <div class="text reveal">
+    <div class="eyebrow">About</div>
+    <h1 style="margin-top:18px;font-size:clamp(44px,5.4vw,72px)">Farzad Farhadi</h1>
+    <div class="line"></div>
+    <p class="lead">A traveller who has spent the last forty-two years exploring the world: its places, its people, its cultures and its ways of life.</p>
+    <p>A childhood love for old maps and human history carried him across continents, from the mountains of Lesotho and the quiet landscapes of Iceland to the islands of Indonesia, the cloud forests of Colombia and the peaceful town of Izamal, Mexico.</p>
+    <p>Travelling simply and on an ordinary budget, he has always looked past the headlines to sit with everyday people, listen to their stories and understand how history shapes their lives.</p>
+    <p>Today he shares that way of travelling through Linger: slow journeys for people who would rather go deeper than further.</p>
+    <div class="mores"><a class="more" href="journeys.html">Travel with Farzad</a><a class="more" href="stories.html">His stories</a></div>
+  </div>
+</div></section>
+
+<section class="t-cream"><div class="wrap center">
+  <p class="quote reveal">&ldquo;What happens when you leave behind fear, labels, and fixed plans, and let the road teach you how to see?&rdquo;</p>
+  <div class="by">Farzad Farhadi</div>
+</div></section>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="index.html"><b>LINGER</b><small>Farzad Farhadi</small></a>
+      <p style="margin-top:22px;max-width:400px">A small space dedicated to the idea that travel is better when it is slower, deeper, and truly your own, at any age.</p>
+    </div>
+    <div><h4>Explore</h4><ul>
+      <li><a href="idea.html#philosophy">Philosophy</a></li><li><a href="idea.html#why">Why Slow Travel</a></li>
+      <li><a href="idea.html#for-you">For Older Travelers</a></li><li><a href="idea.html#begin">How to Begin</a></li>
+      <li><a href="journeys.html">Journeys</a></li></ul></div>
+    <div><h4>Remember</h4><ul><li>Stay longer</li><li>Rush less</li><li>Feel more</li><li>Come home different</li></ul></div>
+  </div>
+  <div class="base"><span>&copy; 2026 Linger. Made for people who prefer depth to distance.</span><span class="hand">Travel is time for yourself.</span></div>
+</div></footer>
+<div class="pvnote">Private preview</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+document.querySelectorAll('.demo').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast(a.dataset.msg||'On the live website, this opens the real page.')}));
+const hdr=$('top');if(!hdr.classList.contains('plain')){const f=()=>hdr.classList.toggle('solid',scrollY>60);addEventListener('scroll',f,{passive:true});f()}
+$('menu').onclick=()=>$('links').classList.toggle('open');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
+</script>
+</body>
+</html>
