@@ -224,9 +224,9 @@ section{padding:clamp(72px,10vw,128px) 0}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* linger specific */
 .linger-hero h1{font-family:var(--display);font-weight:400}

@@ -9,6 +9,7 @@
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
@@ -58,10 +59,9 @@
 const $=id=>document.getElementById(id);
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
 document.querySelectorAll('.demo').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast(a.dataset.msg||'In your live website, this opens the real page.')}));
-const top=$('top');if(!top.classList.contains('plain')){const f=()=>top.classList.toggle('solid',scrollY>60);addEventListener('scroll',f,{passive:true});f()}
+const hdr=$('top');if(!hdr.classList.contains('plain')){const f=()=>hdr.classList.toggle('solid',scrollY>60);addEventListener('scroll',f,{passive:true});f()}
 $('menu').onclick=()=>$('links').classList.toggle('open');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
 </script>
 <script>const G=[["Machu Picchu, Peru", "Chapter XV"], ["Among the Kogi, Colombia", "Chapter XVIII"], ["Blue-footed boobies, Galápagos", "Chapter XII"], ["Toward Potosí, Bolivia", "Chapter XIV"], ["Kuna women, San Blas Islands", "Chapter XIX"], ["The White Boundary", "Chapter XXVII"], ["Teotihuacan, Mexico", "Chapter XXII"], ["Vilcabamba, Ecuador", "Chapter XVII"], ["What does “native” really mean?", "Chapter XXVIII"], ["Ancient stone heads", "Chapter XIII"], ["Beyond the tourist trail", "Chapter XXIII"], ["A cold morning in Ushuaia", "Chapter XXX"], ["Through my daughter’s eyes", "Chapter XII"], ["El Salvador, beyond the headlines", "Chapter XX"], ["The call of the Americas", "Chapter X"], ["Bangkok, before the world opened", "Chapter IV"]];
 let cur=0;function show(i){cur=(i+G.length)%G.length;$('lbi').src=`img/g${cur+1}.jpg`;$('lbi').alt=G[cur][0];$('lbc').textContent=G[cur][0]+', '+G[cur][1];$('lb').hidden=false}
