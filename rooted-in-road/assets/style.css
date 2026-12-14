@@ -285,3 +285,4 @@ body.v2{font-family:Jost,Helvetica,Arial,sans-serif;font-weight:300;font-size:18
 .discover .go{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--rust)}
 @media (max-width:760px){.discover{grid-template-columns:1fr}}
 .rule.thin{height:1px;width:80px;opacity:.7}
+@media (max-width:760px){.hero .bg.book-bg{background-position:88% center}}
