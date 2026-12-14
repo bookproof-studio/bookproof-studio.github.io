@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>About Farzad Farhadi</title>
+<meta name="description" content="Farzad Farhadi: writer, documentary filmmaker and lifelong traveller.">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top plain" id="top"><div class="wrap">
+  <a class="brand" href="index.html">Farzad <span>Farhadi</span></a>
+  <button class="menu" id="menu" aria-label="Open menu">Menu</button>
+  <ul class="nav" id="links"><li><a href="index.html">Home</a></li><li><a href="book.html">The Book</a></li><li><a href="linger.html">Linger</a></li><li><a href="journeys.html">Journeys</a></li><li><a href="films.html">Films &amp; Photographs</a></li><li><a href="about.html" class="on">About</a></li></ul>
+</div></header>
+<section style="padding-top:160px"><div class="wrap">
+  <div class="split">
+    <figure class="media reveal"><img src="img/author.jpg" alt="Farzad Farhadi in Patagonia" width="700" height="1244" style="max-height:720px;object-fit:cover"><figcaption>Patagonia, Argentina</figcaption></figure>
+    <div class="reveal">
+      <div class="label">About</div>
+      <h1 style="margin-top:14px;font-size:clamp(44px,5.4vw,72px)">Farzad Farhadi</h1>
+      <div class="rule"></div>
+      <p class="lead">An Iranian-born writer, documentary filmmaker and lifelong traveller who has spent more than forty years exploring the world on foot, by bus and by riverboat.</p>
+      <p style="margin-top:1.1em">A childhood love for old maps and human history carried him across continents, from the mountains of Lesotho and the quiet landscapes of Iceland to the islands of Indonesia, the cloud forests of Colombia, and the peaceful town of Izamal, Mexico, where he sat down to write his book.</p>
+      <p>Traveling simply and on an ordinary budget, he has always looked past the headlines to sit with everyday people, listen to their stories, and understand how history shapes their lives.</p>
+      <div class="btns"><a class="btn" href="book.html">Rooted in Road</a><a class="btn solid" href="journeys.html">Travel with Farzad</a></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="band"><div class="bg" style="background-image:url(img/g14.jpg)"></div><div class="wrap reveal">
+  <p class="quote">&ldquo;What happens when you leave behind fear, labels, and fixed plans, and let the road teach you how to see?&rdquo;</p>
+  <div class="cite">Farzad Farhadi</div>
+</div></div>
+
+<section class="t-cream"><div class="wrap">
+  <div class="center reveal"><div class="label">Along the way</div><h2 style="margin-top:14px">Places that shaped the story</h2></div>
+  <p class="center narrow reveal" style="margin-top:28px;font-family:var(--display);font-size:clamp(22px,2.4vw,30px);line-height:1.6;color:var(--brown)">Iran &middot; Bangkok &middot; Denmark &middot; South Korea &middot; Gal&aacute;pagos &middot; Colombia &middot; Peru &middot; Bolivia &middot; Ecuador &middot; Venezuela &middot; Panama &middot; El Salvador &middot; Mexico &middot; Patagonia &middot; Antarctica</p>
+</div></section>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="index.html">Farzad <span>Farhadi</span></a>
+      <p style="margin-top:16px;max-width:420px">Writer, documentary filmmaker and slow traveller. Forty years on the road, told in one book, many films and a quieter way to see the world.</p>
+    </div>
+    <div><h4>Explore</h4><ul>
+      <li><a href="book.html">Rooted in Road</a></li><li><a href="linger.html">Linger</a></li><li><a href="journeys.html">Journeys</a></li>
+      <li><a href="films.html">Films &amp; Photographs</a></li><li><a href="about.html">About</a></li></ul></div>
+    <div><h4>Stay in touch</h4><ul>
+      <li><a href="journeys.html#request">Plan a journey</a></li><li><a href="#" class="demo">Newsletter</a></li><li><a href="#" class="demo">Instagram</a></li><li><a href="#" class="demo">YouTube</a></li></ul></div>
+  </div>
+  <div class="base"><span>&copy; 2026 Farzad Farhadi</span><span class="tag">Travel is time for yourself.</span></div>
+</div></footer>
+<div class="pvnote">Private preview</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+document.querySelectorAll('.demo').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast(a.dataset.msg||'In your live website, this opens the real page.')}));
+const top=$('top');if(!top.classList.contains('plain')){const f=()=>top.classList.toggle('solid',scrollY>60);addEventListener('scroll',f,{passive:true});f()}
+$('menu').onclick=()=>$('links').classList.toggle('open');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
