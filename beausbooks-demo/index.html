@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Beau's SAR Valley Rescue™ · Website Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Delius&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E3F7A;--navy2:#142B55;--orange:#E8792B;--orange2:#C95F17;--red:#D7322B;--sky:#CFEAF8;--sky2:#EAF6FD;--cream:#FFF8EE;--forest:#2F5D3A;--ink:#233149}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Delius,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px}
+img{max-width:100%;display:block}
+h1,h2,h3,.btn,.nav a,.kick{font-family:"Baloo 2",system-ui,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.demo{background:var(--navy2);color:#fff;font-size:13.5px;text-align:center;padding:8px 14px}
+.demo b{color:#FFC48F}
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid #f0e3cf}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1}
+.logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--orange);color:#fff;font-style:normal;font-size:20px;box-shadow:0 4px 0 var(--orange2)}
+.logo small{display:block;font-size:11.5px;color:var(--orange2);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;color:var(--navy);font-weight:600;font-size:15.5px;padding:8px 12px;border-radius:10px}
+.nav a:hover{background:#F6E6CF}
+.nav .btn{margin-left:6px}
+.menu{display:none;background:none;border:0;font-size:28px;color:var(--navy);cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:16.5px;padding:12px 22px;border-radius:999px;background:var(--orange);color:#fff !important;box-shadow:0 5px 0 var(--orange2);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--orange2)}
+.btn.ghost{background:#fff;color:var(--navy) !important;box-shadow:0 5px 0 #c9d6ea;border:2px solid var(--navy)}
+.btn.navyb{background:var(--navy);box-shadow:0 5px 0 var(--navy2)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#BFE3F7 0%,#E3F3FC 55%,var(--cream) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:70px}
+.kick{display:inline-block;background:#fff;color:var(--orange2);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;box-shadow:0 2px 0 #f1d9bd}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;color:var(--navy);margin:18px 0 14px;font-weight:800}
+.hero h1 span{color:var(--red)}
+.hero p.lead{font-size:19px;max-width:520px;color:#2b3c5c}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.badges{display:flex;gap:18px;margin-top:28px;flex-wrap:wrap;font-size:14px;color:#3b4d6d}
+.badges div{display:flex;align-items:center;gap:8px}
+.badges b{font-size:20px}
+.bookwrap{position:relative;display:flex;justify-content:center}
+.book{width:min(400px,80%);border-radius:6px 14px 14px 6px;box-shadow:-10px 0 0 -4px #0b1e3d,0 30px 60px rgba(20,43,85,.35),0 8px 18px rgba(20,43,85,.25);transform:rotate(-3deg);transition:transform .4s}
+.book:hover{transform:rotate(0) scale(1.02)}
+.sticker{position:absolute;right:4%;top:6%;background:var(--red);color:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;text-align:center;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;line-height:1.05;font-size:17px;transform:rotate(10deg);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.leaf{position:absolute;opacity:.85;pointer-events:none;animation:fall 14s linear infinite}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(720px) rotate(360deg)}}
+/* sections */
+section{padding:84px 0}
+.sh{text-align:center;max-width:720px;margin:0 auto 42px}
+.sh h2{font-size:clamp(30px,3.6vw,44px);color:var(--navy);line-height:1.1;margin:12px 0 10px;font-weight:800}
+.sh p{color:#4a5a76;font-size:17.5px}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.story .pg{border-radius:18px;overflow:hidden;box-shadow:0 20px 40px rgba(20,43,85,.18)}
+.story h3{font-size:30px;color:var(--navy);line-height:1.15;margin-bottom:14px}
+.story p{margin-bottom:14px}
+.story .quote{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;color:var(--orange2);font-size:22px;border-left:5px solid var(--orange);padding-left:16px;margin:18px 0}
+/* team */
+.team{background:var(--sky2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 24px rgba(20,43,85,.08);border:2px solid #e2eef8}
+.card{text-align:center;transition:transform .25s}.card:hover{transform:translateY(-6px)}
+.card .ch{height:190px;width:auto;margin:0 auto 8px;border-radius:14px;mix-blend-mode:multiply}
+.card h3{color:var(--navy);font-size:22px;margin:6px 0 4px}
+.card p{font-size:15.5px;color:#4a5a76}
+.teamimg{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+.teamimg figure{background:#fff;border-radius:20px;padding:12px;box-shadow:0 10px 24px rgba(20,43,85,.1)}
+.teamimg img{border-radius:12px}
+.teamimg figcaption{text-align:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;color:var(--navy);padding-top:10px}
+/* peek */
+.peek{background:linear-gradient(180deg,var(--cream),#FCEBD6)}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px}
+.strip figure{flex:0 0 260px;scroll-snap-align:start;cursor:zoom-in}
+.strip img{border-radius:14px;box-shadow:0 12px 26px rgba(20,43,85,.2);transition:transform .25s}
+.strip img:hover{transform:translateY(-6px)}
+.hint{text-align:center;font-size:14px;color:#7a6a55}
+/* real beau */
+.real .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.photo{position:relative}
+.photo img{border-radius:26px;box-shadow:0 26px 50px rgba(20,43,85,.25);max-height:560px;margin:0 auto;object-fit:cover}
+.photo .tag{position:absolute;left:-10px;bottom:26px;background:var(--orange);color:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;padding:8px 16px;border-radius:12px;box-shadow:0 5px 0 var(--orange2)}
+.real h2{font-size:clamp(30px,3.6vw,44px);color:var(--navy);line-height:1.1;margin:12px 0 16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.facts div{background:#fff;border-radius:16px;padding:14px;text-align:center;border:2px solid #f3e1c8}
+.facts b{display:block;font-family:"Baloo 2",system-ui,sans-serif;font-size:20px;color:var(--orange2)}
+.facts span{font-size:13.5px;color:#5a6780}
+/* shop */
+.shop{background:var(--navy);color:#fff}
+.shop .sh h2{color:#fff}.shop .sh p{color:#cdd9ef}
+.shop .kick{background:rgba(255,255,255,.12);color:#FFC48F;box-shadow:none}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.opt{background:#fff;color:var(--ink);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;position:relative}
+.opt.hl{outline:4px solid var(--orange)}
+.opt .rib{position:absolute;top:-14px;left:22px;background:var(--orange);color:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+.opt h3{color:var(--navy);font-size:23px}
+.opt ul{list-style:none;font-size:15.5px;color:#4a5a76;flex:1}
+.opt li{padding:5px 0 5px 26px;position:relative}
+.opt li:before{content:"🐾";position:absolute;left:0;font-size:14px;top:6px}
+.opt .btn{justify-content:center}
+.note{text-align:center;color:#cdd9ef;font-size:14px;margin-top:22px}
+/* map/activities */
+.acts .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.acts img{border-radius:20px;box-shadow:0 20px 44px rgba(20,43,85,.2)}
+.list{display:grid;gap:14px;margin:20px 0 26px}
+.list div{display:flex;gap:14px;background:#fff;border-radius:16px;padding:14px 16px;border:2px solid #e2eef8}
+.list i{font-style:normal;font-size:26px}
+.list b{color:var(--navy);font-family:"Baloo 2",system-ui,sans-serif;font-size:18px;display:block;line-height:1.2}
+.list span{font-size:15px;color:#5a6780}
+/* series */
+.series{background:var(--sky2)}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:end}
+.bk{text-align:center}
+.bk .c{aspect-ratio:8/10;border-radius:6px 12px 12px 6px;box-shadow:0 16px 30px rgba(20,43,85,.2);overflow:hidden;background:linear-gradient(160deg,#9fd0ee,#e8f5fd);display:grid;place-items:center;color:var(--navy);font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:44px;border:3px dashed #9fc3e2}
+.bk .c img{width:100%;height:100%;object-fit:cover}
+.bk h3{font-size:18px;color:var(--navy);margin-top:12px;line-height:1.2}
+.bk p{font-size:14px;color:#6a7892}
+/* signup */
+.join{background:linear-gradient(135deg,var(--orange),#F3A65B);color:#fff;border-radius:30px;padding:46px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;box-shadow:0 24px 50px rgba(201,95,23,.3)}
+.join h2{font-size:clamp(28px,3vw,38px);line-height:1.1}
+.join form{display:flex;flex-direction:column;gap:12px}
+.join input{font:inherit;padding:14px 18px;border-radius:14px;border:0;font-size:16px}
+.join .btn{background:var(--navy);box-shadow:0 5px 0 var(--navy2);justify-content:center}
+.ok{display:none;background:#fff;color:var(--navy);border-radius:14px;padding:14px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;text-align:center}
+footer{background:var(--navy2);color:#c3cfe6;padding:44px 0 30px;font-size:14.5px}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+footer a{color:#fff}
+footer .tm{margin-top:22px;border-top:1px solid #2c4777;padding-top:16px;font-size:13px;color:#9fb1d1}
+/* lightbox + toast */
+.lb{position:fixed;inset:0;background:rgba(10,20,40,.88);display:none;place-items:center;z-index:50;padding:20px}
+.lb.on{display:grid}
+.lb img{max-height:88vh;border-radius:12px}
+.lb button{position:absolute;top:16px;right:20px;background:#fff;border:0;border-radius:999px;padding:8px 16px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;cursor:pointer}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140%);background:var(--navy);color:#fff;padding:14px 22px;border-radius:14px;z-index:60;transition:transform .3s;max-width:92vw;text-align:center;font-size:15px}
+.toast.on{visibility:visible;transform:translateX(-50%) translateY(0)}
+@media(max-width:920px){
+ .nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);flex-direction:column;padding:12px;border-bottom:1px solid #eee}
+ .nav.open{display:flex}.menu{display:block}
+ .hero .wrap,.story,.real .grid,.acts .grid,.join{grid-template-columns:1fr}
+ .cards,.opts{grid-template-columns:1fr}
+ .books{grid-template-columns:repeat(2,1fr)}
+ .facts{grid-template-columns:1fr 1fr 1fr}
+ section{padding:60px 0}.join{padding:30px}
+ .sticker{width:92px;height:92px;font-size:14px}
+}
+@media(max-width:560px){.teamimg{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.strip figure{flex-basis:210px}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Website preview</b> · a sample design for BeausBooks.com. Buttons and forms are for demonstration only.</div>
+<header><div class="wrap bar">
+ <a class="logo" href="#top"><i>🐾</i><div>Beau's Books<small>SAR Valley Rescue™</small></div></a>
+ <button class="menu" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+ <nav class="nav">
+  <a href="#book">The Book</a><a href="#team">Meet the Team</a><a href="#real">The Real Beau</a><a href="#activities">Activities</a><a href="#series">Series</a>
+  <a class="btn" href="#buy">Get the Book</a>
+ </nav>
+</div></header>
+
+<div class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <span class="kick">Beau's SAR Valley Rescue™ · Book 1</span>
+   <h1>Every hero starts as a <span>puppy in training.</span></h1>
+   <p class="lead">Meet Beau, a brave little search-and-rescue pup with big dreams, a nose for adventure… and a soft spot for muddy puddles.</p>
+   <div class="cta">
+    <a class="btn" href="#buy">🛒 Get A Pup Named Beau™</a>
+    <a class="btn ghost" href="#peek">👀 Peek inside</a>
+   </div>
+   <div class="badges">
+    <div><b>📖</b> For young readers</div><div><b>🎨</b> Full-color picture book</div><div><b>🧭</b> Learning word &amp; questions inside</div>
+   </div>
+  </div>
+  <div class="bookwrap">
+   <img class="book" src="img/cover.jpg" alt="A Pup Named Beau book cover">
+   <div class="sticker">Inspired<br>by a real<br>SAR dog!</div>
+  </div>
+ </div>
+</div>
+
+<section id="book"><div class="wrap story">
+ <div class="pg"><img src="img/p06.jpg" alt="Beau in SAR Valley"></div>
+ <div>
+  <span class="kick">About the book</span>
+  <h2 class="sr" style="font-size:clamp(30px,3.6vw,44px);color:var(--navy);line-height:1.1;margin:12px 0 16px;font-weight:800">Beau hears the call.</h2>
+  <p>A hiker is lost on the hardest trail in SAR Valley, and Beau knows he can help. There's just one problem: he's still in training. So Beau sneaks out of Base Camp on a secret rescue mission to find the missing hiker… until a muddy puddle distracts him.</p>
+  <p>By the time the search ends, Beau is muddy from nose to tail. He worries he'll never earn his compass or become a Ranger like his dad. Then Ranger Scout tells him about a mistake he made as a puppy, too.</p>
+  <div class="quote">A woodland story about big dreams, adventure, friendship, and the courage to try again.</div>
+  <a class="btn navyb" href="#buy">Bring Beau home</a>
+ </div>
+</div></section>
+
+<section class="team" id="team"><div class="wrap">
+ <div class="sh"><span class="kick">Meet the SAR Valley Rescue Team</span><h2>Friends who never give up</h2><p>SAR stands for search and rescue. Every adventure is better with a team, and here are the friends young readers meet in Book 1.</p></div>
+ <div class="cards">
+  <div class="card"><img class="ch" src="img/c-beau.jpg" alt="Beau"><h3>Beau</h3><p>A playful search-and-rescue puppy in training who tries hard to be as good as his dad. Very curious, he often tilts his head, ears flopped back.</p></div>
+  <div class="card"><img class="ch" src="img/c-scout.jpg" alt="Ranger Scout"><h3>Ranger Scout</h3><p>Beau's dad: tall, brave and confident, with a heart of gold. One of the valley's best search-and-rescue dogs.</p></div>
+  <div class="card"><img class="ch" src="img/c-piper.jpg" alt="Piper"><h3>Piper</h3><p>The youngest Ranger at Base Camp, who always carries her compass. She calls Beau her Little Ranger.</p></div>
+  <div class="card"><img class="ch" src="img/c-dougie.jpg" alt="Dougie the Beaver"><h3>Dougie the Beaver</h3><p>Lives under the bridge at Windy Creek and loves building things. You can hear him tapping away all day long.</p></div>
+  <div class="card"><img class="ch" src="img/c-winston.jpg" alt="Winston the Moose"><h3>Winston the Moose</h3><p>The tallest of the friends and the first to spot a clue high in the trees, usually with twigs in his antlers.</p></div>
+  <div class="card"><img class="ch" src="img/c-olive.jpg" alt="Olive the Turtle"><h3>Olive the Turtle</h3><p>Never in a hurry. She photographs every item she finds so no one on the team misses a clue.</p></div>
+ </div>
+ <div class="teamimg">
+  <figure><img src="img/p04.jpg" alt="Meet the SAR Valley Rescue Team page"><figcaption>The whole crew</figcaption></figure>
+  <figure><img src="img/p05.jpg" alt="Map of SAR Valley"><figcaption>Explore the map of SAR Valley</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="peek" id="peek"><div class="wrap">
+ <div class="sh"><span class="kick">Peek inside</span><h2>Turn a few pages</h2><p>Bright woodland art, gentle humor and a big lesson about patience and practice.</p></div>
+ <div class="strip">
+  <figure><img src="img/p08.jpg" alt="Inside page"></figure>
+  <figure><img src="img/p11.jpg" alt="Inside page"></figure>
+  <figure><img src="img/p17.jpg" alt="Inside page"></figure>
+  <figure><img src="img/p18.jpg" alt="Inside page"></figure>
+  <figure><img src="img/p26.jpg" alt="Inside page"></figure>
+  <figure><img src="img/p31.jpg" alt="Inside page"></figure>
+  <figure><img src="img/p32.jpg" alt="Inside page"></figure>
+ </div>
+ <p class="hint">Swipe or scroll sideways · tap a page to see it larger</p>
+</div></section>
+
+<section class="real" id="real"><div class="wrap grid">
+ <div class="photo"><img src="img/beau-real2.jpg" alt="The real Beau, a Dutch Shepherd in his search dog vest"><div class="tag">The real Beau 🧡</div></div>
+ <div>
+  <span class="kick">Meet the real Beau &amp; the author</span>
+  <h2>A true search-and-rescue story at heart</h2>
+  <p>Rebecca Stewart is the author and creator of the SAR Valley Rescue series. She volunteers in canine search-and-rescue with her Dutch Shepherd, Beau, the real pup who inspired her book.</p>
+  <p style="font-family:'Baloo 2',system-ui,sans-serif;font-weight:600;color:var(--navy);font-size:19px;margin:16px 0">“Training with Beau has shown me the value of patience while learning something new and feeling the sense of accomplishment when your practice begins to produce results.”</p>
+  <p>Her stories show young readers that mistakes are part of getting better.</p>
+  <div class="facts"><div><b>Dutch Shepherd</b><span>Beau's breed</span></div><div><b>Search Dog</b><span>in training, just like the book</span></div><div><b>Canine SAR</b><span>volunteer team</span></div></div>
+ </div>
+</div></section>
+
+<section class="shop" id="buy"><div class="wrap">
+ <div class="sh"><span class="kick">Get the book</span><h2>Choose how Beau comes home</h2><p>Buy from your favorite store, or order a copy signed by the author straight from this site.</p></div>
+ <div class="opts">
+  <div class="opt"><h3>📦 Paperback</h3><ul><li>8 × 10 in full-color picture book</li><li>Ships from Amazon</li><li>Great for classrooms and gifts</li></ul><a class="btn" href="#" data-t="Your Amazon paperback link will go here once the book is live.">Buy on Amazon</a></div>
+  <div class="opt hl"><span class="rib">Only here</span><h3>✍️ Signed copy</h3><ul><li>Signed by Rebecca, with an optional personal note</li><li>Perfect for birthdays and holidays</li><li>Secure checkout right on this site</li></ul><a class="btn" href="#" data-t="Demo only: the signed-copy checkout is set up when the site is built.">Order a signed copy</a></div>
+  <div class="opt"><h3>📱 Kindle eBook</h3><ul><li>Read on Kindle, tablets and phones</li><li>Every illustration kept as designed</li><li>Instant download</li></ul><a class="btn" href="#" data-t="Your Kindle link will go here once the eBook is live.">Read on Kindle</a></div>
+ </div>
+ <p class="note">Hardcover edition and wholesale orders for schools, libraries and SAR teams can be added here too.</p>
+</div></section>
+
+<section class="acts" id="activities"><div class="wrap grid">
+ <div>
+  <span class="kick">For parents &amp; teachers</span>
+  <h2 style="font-size:clamp(30px,3.6vw,44px);color:var(--navy);line-height:1.1;margin:12px 0 10px;font-weight:800">Learn and play with Beau</h2>
+  <p>Every book ends with a learning word and talk-about-it questions. Free printables help kids keep the adventure going.</p>
+  <div class="list">
+   <div><i>🧭</i><p><b>Learning word: Compass</b><span>Find north, south, east and west with Beau.</span></p></div>
+   <div><i>🖍️</i><p><b>Coloring pages</b><span>Free printable pages of Beau, Piper and the Rangers.</span></p></div>
+   <div><i>🗺️</i><p><b>SAR Valley map hunt</b><span>Spot Base Camp, Whispering Forest and Windy Creek.</span></p></div>
+   <div><i>💬</i><p><b>Story questions</b><span>"How can you help a friend who is learning something new?"</span></p></div>
+  </div>
+  <a class="btn" href="#" data-t="Demo only: printables can be added as free downloads.">Download free activities</a>
+ </div>
+ <img src="img/p34.jpg" alt="Learning word page">
+</div></section>
+
+<section class="series" id="series"><div class="wrap">
+ <div class="sh"><span class="kick">The series</span><h2>More adventures ahead!</h2><p>Beau and his team of friends will go through many adventures together, growing closer as friends and learning to face their fears and overcome obstacles.</p></div>
+ <div class="books">
+  <div class="bk"><div class="c"><img src="img/cover.jpg" alt="Book 1"></div><h3>Book 1: A Pup Named Beau™</h3><p>Available now</p></div>
+  <div class="bk"><div class="c">2</div><h3>Book 2</h3><p>Coming soon</p></div>
+  <div class="bk"><div class="c">3</div><h3>Book 3</h3><p>Coming soon</p></div>
+  <div class="bk"><div class="c">4</div><h3>Book 4</h3><p>Coming soon</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+ <div class="join">
+  <div><h2>Be the first to hear about Book 2 🐾</h2><p style="margin-top:10px">Join the SAR Valley Rescue Club for new book news, free printables and behind-the-scenes stories from the real Beau's training.</p></div>
+  <form onsubmit="event.preventDefault();this.style.display='none';document.querySelector('.ok').style.display='block'">
+   <input type="text" placeholder="Your first name" required>
+   <input type="email" placeholder="Your address for book news" required>
+   <button class="btn" type="submit">Join the club</button>
+  </form>
+  <div class="ok">Welcome to the club! (Demo: sign-ups connect to your mailing list when the site is built.)</div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="row">
+  <div><div class="logo" style="color:#fff"><i>🐾</i><div>Beau's Books<small style="color:#FFC48F">SAR Valley Rescue™</small></div></div><p style="margin-top:12px;max-width:380px">Stories about big dreams, brave puppies and the courage to try again.</p></div>
+  <div><b style="color:#fff">Explore</b><br><a href="#book">The Book</a> · <a href="#team">Meet the Team</a> · <a href="#real">The Real Beau</a><br><a href="#activities">Activities</a> · <a href="#series">Series</a> · <a href="#buy">Get the Book</a></div>
+  <div><b style="color:#fff">Contact</b><br>info@BeausBooks.com<br>BeausBooks.com</div>
+ </div>
+ <div class="tm">© 2026 Rebecca And Beau LLC. All rights reserved. A Pup Named Beau™, Beau's SAR Valley Rescue™, and SAR Valley Rescue™ are trademarks of Rebecca And Beau LLC.</div>
+</div></footer>
+
+<div class="lb" id="lb"><button onclick="lb.classList.remove('on')">× Close</button><img alt=""></div>
+<div class="toast" id="toast"></div>
+<script>
+const lb=document.getElementById('lb'),toast=document.getElementById('toast');
+document.querySelectorAll('.strip img,.teamimg img').forEach(i=>i.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')}));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+let tt;document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast.textContent=a.dataset.t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav').classList.remove('open')));
+// falling leaves in hero
+const h=document.querySelector('.hero'),cols=['#E8792B','#D7322B','#F2B134','#8E3B8C'];
+for(let k=0;k<9;k++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 20 20');s.classList.add('leaf');s.style.cssText=`width:${14+Math.random()*16}px;left:${Math.random()*100}%;top:-30px;animation-delay:${-Math.random()*14}s;animation-duration:${10+Math.random()*8}s`;s.innerHTML=`<path d="M10 1C15 5 17 11 10 19 3 11 5 5 10 1Z" fill="${cols[k%4]}"/>`;h.appendChild(s)}
+</script>
+</body>
+</html>
