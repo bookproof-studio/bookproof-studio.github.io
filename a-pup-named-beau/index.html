@@ -519,8 +519,8 @@ body.fsopen{overflow:hidden}
     <div class="holder" id="holder"></div>
     <button class="nav" id="next" aria-label="Next">›</button>
     <div class="wrapview" id="wrapview">
-      <div class="wrap"><img src="img/back.jpg" alt="Back cover" style="width:49.77%"><img src="img/spine.jpg" alt="Spine" title="Spine" style="width:0.47%;aspect-ratio:0.075/10"><img src="img/front.jpg" alt="Front cover" style="width:49.77%"></div>
-      <div class="dims"><div><b>8 × 10 in</b><span>trim size</span></div><div><b>0.075 in</b><span>spine (32 pages)</span></div><div><b>0.125 in</b><span>bleed all round</span></div><div><b>No spine text</b><span>under 79 pages</span></div></div>
+      <div class="wrap"><img src="img/back.jpg" alt="Back cover" style="width:49.735%"><img src="img/spine.jpg" alt="Spine" title="Spine" style="width:0.53%;aspect-ratio:0.085/10"><img src="img/front.jpg" alt="Front cover" style="width:49.735%"></div>
+      <div class="dims"><div><b>8 × 10 in</b><span>trim size</span></div><div><b>0.085 in</b><span>spine (36 pages)</span></div><div><b>0.125 in</b><span>bleed all round</span></div><div><b>No spine text</b><span>under 79 pages</span></div></div>
     </div>
   </div>
   <div class="tools">
@@ -542,7 +542,7 @@ body.fsopen{overflow:hidden}
 const BOOK={
   title:'A Pup Named Beau', author:'Rebecca Ann Stewart',
   trim:'8 × 10 in', interior:'Full-color interior', binding:'Paperback',
-  pages:32,
+  pages:36,
   blank:[],
   coverInOrder:true,
   front:'img/front.jpg', back:'img/back.jpg',
@@ -682,7 +682,7 @@ const BOOK={
     bi.innerHTML=`<b>Why ${BOOK.blank.length>1?'are pages':'is page'} ${BOOK.blank.join(', ')} blank?</b> In a printed book, every new part opens on a right-hand page with a clean page behind it, so a few pages around the part openers are left blank on purpose. Look for the red notes in the preview (they are not printed).`;}
   function setInfo(){
     const i=$('info'); i.className='info';
-    if(mode==='flat') i.textContent='The full wrap as it goes to print: back cover, spine and front cover in one piece. At 500 pages the spine carries the title and author name, so the book is easy to spot on a shelf.';
+    if(mode==='flat') i.textContent='The full wrap as it goes to print: back cover, spine and front cover in one piece. At 36 pages the spine is too thin for printed text, so it is kept clean, as KDP requires for books under 79 pages.';
     else if(!BOOK.coverInOrder && mode==='book'){ i.className='info warn'; i.innerHTML='<b>Your order covers the interior only</b>, so the book is shown with a plain stand-in cover. Your own cover design will wrap around these pages when you upload it.'; }
     else if(mode==='book') i.textContent='Drag a page corner to turn it, like a real book, or tap › ‹. Pages are shown at true 8 × 10 in proportions.';
     else i.textContent='The interior pages on their own, spread by spread, exactly as they are laid out for print. Drag a corner to turn.';
