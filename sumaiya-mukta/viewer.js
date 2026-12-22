@@ -115,7 +115,7 @@
     const w = W.find(x => x.slug === slug); if (!w) return; wake();
     book = w;
     $('#vt').textContent = w.title; $('#vs').textContent = w.kind + ' · ' + w.spec;
-    $('#vchips').innerHTML = (w.formats || []).concat(w.platforms || []).map(x => '<span>' + x + '</span>').join('');
+    $('#vchips').innerHTML = (w.formats || []).concat(w.platforms || []).map(x => '<span>' + x + '</span>').join('') + (w.amz || []).map(l => '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + ' on Amazon</a>').join('');
     const T = (w.pages.length ? [['flip', 'Flip the book']] : []).concat(w.wrap ? [['wrap', w.wraphc ? 'Paperback cover' : 'Full cover']] : []).concat(w.wraphc ? [['wraphc', w.wrap ? 'Hardcover' : 'Full cover']] : []).concat(w.ebook ? [['ebook', 'eBook']] : []);
     tabs.innerHTML = T.map(([k, n]) => '<button role="tab" data-t="' + k + '">' + n + '</button>').join('');
     tabs.hidden = T.length < 2;
