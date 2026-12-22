@@ -11,6 +11,7 @@
   const img = (p, alt) => { const i = new Image(); i.src = p.src; i.width = p.w; i.height = p.h; i.alt = alt; i.decoding = 'async'; return i; };
 
   /* Page-turn sound, made in the browser (no audio file). The choice is remembered on this device. */
+  const plat = w => { const p = w.platforms || []; return p.includes('KDP') ? 'Amazon KDP' + (p.includes('IngramSpark') ? ' and IngramSpark' : p.includes('Lulu') ? ' and Lulu' : '') : p.includes('IngramSpark') ? 'IngramSpark' : p.includes('Lulu') ? 'Lulu' : 'print'; };
   let snd = true, ac = null, buf = null;
   try { snd = localStorage.getItem('flipSound') !== 'off'; } catch (_) {}
   const wake = () => { if (!snd) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (_) {} };
@@ -61,7 +62,7 @@
         const wantRight = n % 2 === 1, isRight = pages.length % 2 === 0;
         if (wantRight !== isRight) pg(gap(n - prev > 1 && prev ? '\u2026 pages skipped in this sample \u2026' : ''), 'filler');
       }
-      pg(img(p, 'Page ' + n + ' of ' + w.title));
+      pg(img(p, 'Page ' + n + ' of ' + w.title + ', ' + w.kind.toLowerCase() + ' interior formatted for ' + plat(w)));
       prev = n;
     });
     const end = el('div', 'fend', '<b>End of sample</b><span>' + w.pages.length + ' sample pages shown. The full book belongs to its author.</span>');
@@ -99,7 +100,8 @@
   function ebook() {
     killFlip(); stage.innerHTML = ''; nav.hidden = true;
     const e = book.ebook, row = el('div', 'erow' + (e.fixed ? ' fixed' : ''));
-    e.pages.forEach((p, i) => { const ph = el('div', 'phone'), sc = el('div', 'scr'); sc.appendChild(img(p, 'eBook screen ' + (i + 1) + ' of ' + book.title)); ph.appendChild(sc); row.appendChild(ph); });
+    const lead = !book.pages.length && !book.nocover ? [{ src: book.cover, w: book.cw, h: book.ch, cov: 1 }] : [];
+    lead.concat(e.pages).slice(0, 3).forEach((p, i) => { const ph = el('div', 'phone'), sc = el('div', p.cov ? 'scr scov' : 'scr'); sc.appendChild(img(p, p.cov ? 'eBook cover of ' + book.title : 'Kindle eBook screen of ' + book.title + ', formatted as a ' + (e.fixed ? 'fixed-layout' : 'reflowable') + ' EPUB')); ph.appendChild(sc); row.appendChild(ph); });
     stage.appendChild(row);
     stage.appendChild(el('p', 'enote', e.fixed ? 'Fixed-layout Kindle eBook: every page keeps its artwork and text placement.' : 'Reflowable Kindle / EPUB eBook, shown on a phone screen. Text resizes on any device.'));
   }
@@ -114,13 +116,13 @@
     book = w;
     $('#vt').textContent = w.title; $('#vs').textContent = w.kind + ' · ' + w.spec;
     $('#vchips').innerHTML = (w.formats || []).concat(w.platforms || []).map(x => '<span>' + x + '</span>').join('');
-    const T = [['flip', 'Flip the book']].concat(w.wrap ? [['wrap', w.wraphc ? 'Paperback cover' : 'Full cover']] : []).concat(w.wraphc ? [['wraphc', w.wrap ? 'Hardcover' : 'Full cover']] : []).concat(w.ebook ? [['ebook', 'eBook']] : []);
+    const T = (w.pages.length ? [['flip', 'Flip the book']] : []).concat(w.wrap ? [['wrap', w.wraphc ? 'Paperback cover' : 'Full cover']] : []).concat(w.wraphc ? [['wraphc', w.wrap ? 'Hardcover' : 'Full cover']] : []).concat(w.ebook ? [['ebook', 'eBook']] : []);
     tabs.innerHTML = T.map(([k, n]) => '<button role="tab" data-t="' + k + '">' + n + '</button>').join('');
     tabs.hidden = T.length < 2;
     tabs.querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.t));
     if (!dlg.open) dlg.showModal();
     document.documentElement.style.overflow = 'hidden';
-    requestAnimationFrame(() => show('flip'));
+    requestAnimationFrame(() => show(T[0][0]));
     history.replaceState(null, '', '#' + slug);
   }
 
