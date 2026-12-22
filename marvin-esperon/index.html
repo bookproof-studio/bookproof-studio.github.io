@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Aloha on a Budget · Marvin Esperon</title><meta name="description" content="Aloha on a Budget: Building Small in Paradise, by Marvin Esperon.">
+<style>
+@font-face{font-family:'Fred';src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Fred';src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Nun';src:url(fonts/nunito-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Nun';src:url(fonts/nunito-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;overflow-x:hidden}img{max-width:100%;height:auto;display:block}a{color:inherit}button,input,textarea{font:inherit}.w{width:min(1120px,90vw);margin:0 auto}:focus-visible{outline:3px solid currentColor;outline-offset:3px}section{scroll-margin-top:70px}
+.smp{position:relative;z-index:60;font-size:13.5px;line-height:1.45;padding:9px 5vw;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;flex-wrap:wrap}.top nav{display:flex;gap:24px;flex-wrap:wrap}.top a{text-decoration:none}
+.btn{display:inline-block;text-decoration:none;cursor:pointer;border:0;padding:14px 26px;font-weight:700;line-height:1.2}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+form.f{display:grid;gap:12px;max-width:520px}form.f input,form.f textarea{width:100%;padding:13px 15px;border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:var(--rad,6px)}form.f label{font-size:15px;display:grid;gap:5px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);background:#111;color:#fff;padding:14px 20px;border-radius:10px;font:500 15.5px/1.45 system-ui,sans-serif;max-width:min(440px,90vw);transition:transform .3s;z-index:99;text-align:center;visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:760px){body{font-size:17px}.top{padding:14px 0;gap:10px 18px}.top nav{gap:6px 18px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+body{font-family:Nun,sans-serif;background:#f3faf6;color:#12352a}.smp{background:#f6c445;color:#2b2203}
+h1,h2{font-family:Fred;font-weight:700;line-height:1.05}h2{font-size:clamp(32px,4.8vw,54px)}
+.top b{font:700 23px Fred}.hero{background:#0d3d26;color:#fff}.hero .g{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center;padding:36px 0 80px}.hero h1{font-size:clamp(44px,6.4vw,84px)}.hero p{font-size:20px;margin:20px 0 28px;max-width:28em}.hero img{border-radius:8px;box-shadow:0 24px 50px #0006}
+.btn{background:#f6c445;color:#2b2203;border-radius:12px}.btn.t{background:#0b8f95;color:#fff}
+.bld{padding:90px 0}.stage{position:relative;margin:36px 0 20px;border-radius:16px;overflow:hidden;background:#0d3d26;aspect-ratio:16/10;max-height:640px;width:100%}.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.stage img.on{opacity:1}.stage span{position:absolute;left:18px;bottom:18px;background:#fff;color:#12352a;font:700 22px Fred;padding:8px 18px;border-radius:10px}
+input[type=range]{width:100%;accent-color:#0b8f95;height:34px;cursor:pointer}.ends{display:flex;justify-content:space-between;font-weight:700}
+.why{background:#0b8f95;color:#fff;padding:85px 0}.why .g{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.why .big{font:700 clamp(60px,10vw,130px)/1 Fred}.why p{font-size:20px}
+.in{padding:90px 0}.in ol{columns:2;column-gap:50px;margin-top:28px;padding-left:1.3em}.in li{padding:10px 0;font-size:19px;break-inside:avoid;font-weight:700}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:50px}.pics img{border-radius:12px;width:100%;height:260px;object-fit:cover}
+.ab{background:#e0f1e8;padding:85px 0}.ab .g{display:grid;grid-template-columns:1fr 1fr;gap:60px}.ab p{margin:14px 0}form.f{--rad:12px}footer{padding:28px 0;font-size:15px}
+@media(max-width:800px){.hero .g,.why .g,.ab .g{grid-template-columns:1fr;gap:32px}.hero img{max-width:260px}.in ol{columns:1}.pics{grid-template-columns:1fr 1fr}.pics img{height:170px}.pics img:last-child{grid-column:1/-1;height:220px}.bld,.why,.in,.ab{padding:60px 0}.stage{aspect-ratio:4/3}}
+</style></head><body>
+<div class="smp">Sample website made for Marvin Esperon. Shared by link only, not listed in search engines.</div>
+<header class="hero"><div class="w top"><b>Marvin Esperon</b><nav><a href="#build">The build</a><a href="#inside">Inside the book</a><a href="#marvin">About Marvin</a></nav></div><div class="w g"><div><h1>I built my own house in Hawaii.</h1><p>Aloha on a Budget is the diary of how: the lot, the loan, the mishaps, and every week of construction.</p><a class="btn" href="#" data-say="On the live site, this button opens your book on Amazon.">Get it on Kindle</a></div><img src="img/cover.jpg" alt="Cover of Aloha on a Budget by Marvin Esperon"></div></header>
+<section class="bld" id="build"><div class="w"><h2>From jungle to front porch</h2><p>Drag the slider to watch the house go up.</p><div class="stage"><img src="img/h01.jpg" alt="The lot" class="on"><img src="img/h05.jpg" alt="Cleared" class=""><img src="img/h11.jpg" alt="Formwork" class=""><img src="img/h21.jpg" alt="The slab" class=""><img src="img/h24.jpg" alt="Framing" class=""><img src="img/h27.jpg" alt="Roof and walls" class=""><img src="img/h35.jpg" alt="Drywall" class=""><img src="img/h42.jpg" alt="Choosing the color" class=""><img src="img/h49.jpg" alt="The kitchen" class=""><img src="img/h59.jpg" alt="Home" class=""><span id="lab">The lot</span></div><input type="range" min="0" max="9" value="0" step="1" id="rg" aria-label="Stage of the build"><div class="ends"><span>The lot</span><span>Home</span></div></div></section>
+<section class="why"><div class="w g"><div class="big">$200,000</div><p>That was the budget, all in, in Hilo on the Big Island, where the average two-bedroom home costs about half a million dollars. Marvin shares the planning, the research and the fees, so you can see what it really takes.</p></div></section>
+<section class="in" id="inside"><div class="w"><h2>Inside the book</h2><ol><li>The Decision</li><li>My Wishlist</li><li>My Budget</li><li>Model and Design</li><li>The A-Team</li><li>Research, Research, and More Research</li><li>Stay Organized</li><li>Fee Schedule</li><li>Timeline: Planning and Setting Up</li><li>Timeline: Construction</li></ol><div class="pics"><img src="img/h62.jpg" alt="Finished blue kitchen" loading="lazy"><img src="img/h58.jpg" alt="The finished teal house" loading="lazy"><img src="img/h64.jpg" alt="Finished room with wood floor" loading="lazy"></div></div></section>
+<section class="ab" id="marvin"><div class="w g"><div><h2>Aloha, I’m Marvin</h2><p>I moved to Hawaii from the Philippines in 2002 and fell in love with it. After 21 years of renting, I felt it was time for a home of my own.</p><p>“It is possible to build a house on your own, on a budget. If I can do it, so can you.”</p></div><form class="f"><label>Your name<input required></label><label>Ask Marvin about building<textarea rows="4" required></textarea></label><button class="btn t">Send</button></form></div></section>
+<footer><div class="w">© 2026 Marvin Esperon</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const T=document.getElementById('toast');let tt;function say(m){T.textContent=m;T.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>T.classList.remove('on'),3800)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.preventDefault();say(b.dataset.say)}});
+document.querySelectorAll('form.f').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();say('Sample only, nothing was sent. On the live site this message goes straight to you.')}));
+const S=[...document.querySelectorAll('.stage img')],l=document.getElementById('lab');document.getElementById('rg').oninput=e=>S.forEach((s,i)=>{const o=i==e.target.value;s.classList.toggle('on',o);if(o)l.textContent=s.alt});
+</script></body></html>
