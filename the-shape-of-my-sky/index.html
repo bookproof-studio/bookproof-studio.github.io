@@ -519,8 +519,8 @@ body.fsopen{overflow:hidden}
     <div class="holder" id="holder"></div>
     <button class="nav" id="next" aria-label="Next">›</button>
     <div class="wrapview" id="wrapview">
-      <div class="wrap"><img src="img/back.jpg" alt="Back cover" style="width:45.71%"><img src="img/spine.jpg" alt="Spine" title="Spine" style="width:8.58%;aspect-ratio:1.126/9"><img src="img/front.jpg" alt="Front cover" style="width:45.71%"></div>
-      <div class="dims"><div><b>6 × 9 in</b><span>trim size</span></div><div><b>1.126 in</b><span>spine (500 pages)</span></div><div><b>0.125 in</b><span>bleed all round</span></div><div><b>Title + author</b><span>on the spine</span></div></div>
+      <div class="wrap"><img src="img/back.jpg" alt="Back cover" style="width:45.84%"><img src="img/spine.jpg" alt="Spine" title="Spine" style="width:8.33%;aspect-ratio:1.113/9"><img src="img/front.jpg" alt="Front cover" style="width:45.84%"></div>
+      <div class="dims"><div><b>6 × 9 in</b><span>trim size</span></div><div><b>1.113 in</b><span>spine (494 pages)</span></div><div><b>0.125 in</b><span>bleed all round</span></div><div><b>Title + author</b><span>on the spine</span></div></div>
     </div>
   </div>
   <div class="tools">
@@ -542,8 +542,8 @@ body.fsopen{overflow:hidden}
 const BOOK={
   title:'The Shape of My Sky', author:'Lenitta Jeyaretnam',
   trim:'6 × 9 in', interior:'Black &amp; white interior · white paper', binding:'Paperback',
-  pages:500,
-  blank:[6, 8, 26, 88, 134, 166, 192, 258, 272, 284, 326, 344, 352, 374, 400, 422, 434, 444, 460, 476, 484, 492, 496],
+  pages:494,
+  blank:[6, 8, 16, 26, 88, 100, 134, 190, 210, 268, 280, 322, 340, 348, 360, 370, 382, 396, 418, 430, 454, 470, 478, 490],
   coverInOrder:true,
   front:'img/front.jpg', back:'img/back.jpg',
   page:i=>`img/p${String(i).padStart(3,'0')}.jpg`
@@ -682,7 +682,7 @@ const BOOK={
     bi.innerHTML=`<b>Why ${BOOK.blank.length>1?'are pages':'is page'} ${BOOK.blank.join(', ')} blank?</b> In a printed book, every new part opens on a right-hand page with a clean page behind it, so a few pages around the part openers are left blank on purpose. Look for the red notes in the preview (they are not printed).`;}
   function setInfo(){
     const i=$('info'); i.className='info';
-    if(mode==='flat') i.textContent='The full wrap as it goes to print: back cover, spine and front cover in one piece. At 500 pages the spine carries the title and author name, so the book is easy to spot on a shelf.';
+    if(mode==='flat') i.textContent='The full wrap as it goes to print: back cover, spine and front cover in one piece. At 494 pages the spine carries the title and author name, so the book is easy to spot on a shelf.';
     else if(!BOOK.coverInOrder && mode==='book'){ i.className='info warn'; i.innerHTML='<b>Your order covers the interior only</b>, so the book is shown with a plain stand-in cover. Your own cover design will wrap around these pages when you upload it.'; }
     else if(mode==='book') i.textContent='Drag a page corner to turn it, like a real book, or tap › ‹. Pages are shown at true 6 × 9 in proportions.';
     else i.textContent='The interior pages on their own, spread by spread, exactly as they are laid out for print. Drag a corner to turn.';
