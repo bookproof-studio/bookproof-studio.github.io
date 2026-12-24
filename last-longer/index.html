@@ -68,6 +68,7 @@ h2{font-size:clamp(28px,3.6vw,38px);color:var(--navy);line-height:1.15;margin:10
 .store:hover{border-color:var(--teal);transform:translateY(-2px)}
 .store small{display:block;font:400 13px Lora,serif;color:var(--mute)}
 .store i{font-style:normal;color:var(--teal);font-size:20px}
+.store.soon{opacity:.6;pointer-events:none}
 .note{font-size:14px;color:var(--mute);margin-top:22px}
 .quote{max-width:760px;margin:0 auto;font-size:clamp(20px,2.4vw,25px);font-style:italic;color:var(--navy);line-height:1.5}
 .quote small{display:block;font:500 13px Poppins,sans-serif;letter-spacing:3px;color:var(--teal);font-style:normal;margin-top:18px}
@@ -90,10 +91,10 @@ footer b{color:#fff}
 </style>
 </head>
 <body>
-<div class="demo"><b>Landing page preview</b> · Demo made for your eBook. Store links will be added once you share them.</div>
+<div class="demo"><b>Landing page preview</b> · Demo made for your eBook. The buy button now opens your store page; the Amazon link will be added next.</div>
 <header><div class="wrap bar">
   <a class="logo" href="#top">LAST <span>LONGER</span></a>
-  <nav class="nav"><a href="#inside">Inside</a><a href="#preview">Preview</a><a href="#contents">Contents</a><a class="btn sm" href="#get">Get the eBook</a></nav>
+  <nav class="nav"><a href="#inside">Inside</a><a href="#preview">Preview</a><a href="#contents">Contents</a><a class="btn sm" href="https://payhip.com/b/cgVOf" target="_blank" rel="noopener">Get the eBook</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
@@ -103,7 +104,7 @@ footer b{color:#fff}
     <div class="sub">Understanding and Overcoming Premature Ejaculation</div>
     <div class="by">BY BRJ</div>
     <p class="lead">A clear, practical guide to what causes premature ejaculation and what you can do about it: mind and body techniques, exercises, breathing methods, products, supplements and everyday foods, all in one place.</p>
-    <div class="cta"><a class="btn" href="#get">Get the eBook</a><a class="btn ghost" href="#preview">Look inside</a></div>
+    <div class="cta"><a class="btn" href="https://payhip.com/b/cgVOf" target="_blank" rel="noopener">Get the eBook</a><a class="btn ghost" href="#preview">Look inside</a></div>
     <div class="facts"><div><b>9</b>chapters</div><div><b>5</b>illustrated guides</div><div><b>EPUB + PDF</b>read on any device</div></div>
   </div>
   <img class="cover" src="img/cover.jpg" alt="Last Longer eBook cover by BRJ">
@@ -158,12 +159,10 @@ footer b{color:#fff}
 <section class="buy" id="get"><div class="wrap center">
   <div class="kick" style="color:var(--teal)">Get your copy</div>
   <h2>Start reading today</h2>
-  <p class="intro">Available as an eBook for Kindle, Apple Books, Kobo, Google Play and Barnes &amp; Noble, or as a PDF you can read on any phone, tablet or computer.</p>
+  <p class="intro">Get your copy now as an instant download and read it on any phone, tablet or computer. Kindle edition coming soon.</p>
   <div class="buybox">
-    <a class="store" href="#get"><span>Amazon Kindle<small>Read on Kindle or the Kindle app</small></span><i>→</i></a>
-    <a class="store" href="#get"><span>Apple Books<small>iPhone, iPad and Mac</small></span><i>→</i></a>
-    <a class="store" href="#get"><span>Kobo &amp; Google Play<small>Android and e-readers</small></span><i>→</i></a>
-    <a class="store" href="#get"><span>PDF Download<small>Read on any device</small></span><i>→</i></a>
+    <a class="store" href="https://payhip.com/b/cgVOf" target="_blank" rel="noopener"><span>Buy the eBook<small>Instant download, read on any device</small></span><i>→</i></a>
+    <a class="store soon" href="#get" aria-disabled="true"><span>Amazon Kindle<small>Link coming soon</small></span><i>·</i></a>
   </div>
   <p class="note">This book is for educational purposes only and is not a substitute for professional medical advice.</p>
 </div></section>
